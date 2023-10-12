@@ -58,7 +58,6 @@ export const Login = () => {
           />
         </p>
         <input type="submit" value="Log in" />
-        {formik.errors && <p>something is not quite right</p>}
       </fieldset>
     </form>
   );
