@@ -12,7 +12,7 @@ export const Login = () => {
   };
 
   const validationSchema = yup.object({
-    email: yup.string().required("required"),
+    email: yup.string().email().required("required"),
     password: yup.string().required("required"),
   });
 
@@ -58,6 +58,7 @@ export const Login = () => {
           />
         </p>
         <input type="submit" value="Log in" />
+        {formik.errors && <p>something is not quite right</p>}
       </fieldset>
     </form>
   );
