@@ -11,8 +11,15 @@ import { FacilityDataType } from "node-simconnect/dist/enums/FacilityDataType";
 // enum EVENTS {
 //   AircraftLoaded = 0,
 // }
-
 const api = new MSFS_API();
+class MSFS {
+  connected = false;
+  planeModal = "";
+
+  get isConnected() {
+    return this.connected;
+  }
+}
 
 export function tryConnect() {
   api.connect({
