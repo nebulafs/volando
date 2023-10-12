@@ -1,0 +1,18 @@
+.login {
+  fieldset {
+    border:none;
+    background-color: aliceblue;
+  }
+
+  label {
+    display: block;
+  }
+
+  input {
+    height: 24px;
+  }
+
+  input[type="submit"] {
+    cursor: pointer;
+  }
+}
