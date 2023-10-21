@@ -1,5 +1,6 @@
+import axios from 'axios';
 import { ILogin } from '../types/auth';
-import { base } from './base';
+import { BASE_URL, base } from './base';
 
 type LoginResponse = {
   token: string;
@@ -7,4 +8,4 @@ type LoginResponse = {
 };
 
 export const login = (data: ILogin) =>
-  base.post<LoginResponse>('/v1/signIn', data);
+  axios.post<LoginResponse>(`${BASE_URL}/v1/signIn`, data);
