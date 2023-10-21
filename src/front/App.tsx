@@ -1,5 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/authContext/AuthProvider';
 import { Router } from './Router';
+
+const queryClient = new QueryClient();
 
 export function App() {
   // useEffect(() => {
@@ -9,12 +12,11 @@ export function App() {
   //   })();
   // }, [api]);
 
-  const page = window.location;
-  console.log(page);
-
   return (
-    <AuthProvider>
-      <Router />
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <Router />
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
