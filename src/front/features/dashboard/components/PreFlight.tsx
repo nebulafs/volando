@@ -89,6 +89,7 @@ export const PreFlight = () => {
         <Alert status='info' mt={4}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
+          <Button onClick={handleRefresh}>Refresh</Button>
         </Alert>
       ) : (
         <>

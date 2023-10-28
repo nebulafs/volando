@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getUser } from '../../../api/user';
 import { numberFormat } from '../../../helpers/currency';
 import { useAuth } from '../../auth/authContext/useAuth';
+import { Box, Button, Flex, Heading, Spacer, Text } from '@chakra-ui/react';
 
 export const UserData = () => {
   const { logout } = useAuth();
@@ -31,13 +32,18 @@ export const UserData = () => {
   }
 
   return (
-    <div>
-      <h1>Goodie, {data.data.displayName}</h1>
-      <p>Balance: v${numberFormat.format(data.data.Wallet[0].amount)}</p>
-      <p>{JSON.stringify(data.data)}</p>
-      <p>
-        <button onClick={handleLogout}>Log out</button>
-      </p>
-    </div>
+    <Flex>
+      <Box>
+        <Heading size='md'>Goodie, {data.data.displayName}</Heading>
+        <Text>
+          Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
+        </Text>
+      </Box>
+      <Spacer />
+
+      <Button variant='solid' onClick={handleLogout}>
+        Log out
+      </Button>
+    </Flex>
   );
 };
