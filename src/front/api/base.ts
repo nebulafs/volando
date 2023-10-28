@@ -1,14 +1,15 @@
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
+import { readToken } from '../features/auth/helpers/storage';
 
 export const BASE_URL = 'http://localhost:5000';
 
 export const base = axios.create({
-  baseURL: BASE_URL,
+  baseURL: `${BASE_URL}/api`,
 });
 
 base.interceptors.request.use(
   async (config) => {
-    const token = localStorage.getItem('token');
+    const token = readToken();
     config.headers.Authorization = `Bearer ${token}`;
 
     return config;
