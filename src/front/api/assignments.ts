@@ -1,0 +1,7 @@
+import { base } from './base';
+
+export const getPilotAssignments = () =>
+  base.get(`/assignments/v1/assignments`);
+
+export const cancelAssignment = async (id: string) =>
+  await base.delete(`/assignments/v1/assignment/${id}/cancel`);

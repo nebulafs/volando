@@ -1,6 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/authContext/AuthProvider';
 import { Router } from './Router';
+import { Provider } from 'react-redux';
+import { store } from './store';
+import { ChakraProvider } from '@chakra-ui/react';
+import theme from './theme';
 
 const queryClient = new QueryClient();
 
@@ -14,9 +18,13 @@ export function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Router />
-      </AuthProvider>
+      <Provider store={store}>
+        <ChakraProvider theme={theme}>
+          <AuthProvider>
+            <Router />
+          </AuthProvider>
+        </ChakraProvider>
+      </Provider>
     </QueryClientProvider>
   );
 }

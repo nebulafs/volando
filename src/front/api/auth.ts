@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { ILogin } from '../types/auth';
-import { BASE_URL, base } from './base';
+import { BASE_URL } from './base';
 
 type LoginResponse = {
   token: string;

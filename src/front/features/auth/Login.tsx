@@ -1,19 +1,24 @@
 import { FormEvent, useState } from 'react';
+import {
+  VStack,
+  FormControl,
+  FormLabel,
+  Input,
+  InputGroup,
+  InputRightElement,
+  Button,
+} from '@chakra-ui/react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import { useNavigate } from 'react-router-dom';
 import { ILogin } from '../../types/auth';
-import { login } from '../../api/auth';
-import styles from './Login.module.scss';
-import { storeTokens } from './helpers/storage';
-import { useAuth } from './authContext/useAuth';
-
-import { screenroutes } from '../../routes/screenroutes';
+import { useAuthActions } from '../app/appHooks';
 
 export const Login = () => {
-  const { setAuth } = useAuth();
-  const navigate = useNavigate();
-  const [formError, setFormError] = useState(false);
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState('');
+  const handleClick = () => setShow(!show);
+  const { signIn } = useAuthActions();
+
   const initialValues: ILogin = {
     email: '',
     password: '',
@@ -27,56 +32,70 @@ export const Login = () => {
   const formik = useFormik({
     initialValues,
     validationSchema,
-    onSubmit: async (values) => {
-      await handleLogin(values);
+    onSubmit: async (values, { setSubmitting }) => {
+      await handleLogin(values, setSubmitting);
     },
     validateOnBlur: true,
     validateOnChange: false,
   });
 
   const handleSubmit = (e: FormEvent) => {
-    setFormError(false);
+    setError('');
     e.preventDefault();
     formik.submitForm();
   };
 
-  const handleLogin = async (values: ILogin) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleLogin = async (values: ILogin, setSubmitting: any) => {
     try {
-      const { data } = await login(values);
-      storeTokens(data.token, data.refreshToken);
-      setAuth(true);
-      navigate(screenroutes.DASHBOARD);
+      setError('');
+      const resp = await signIn(values);
+      if (resp === 400) {
+        setError('Something is not quite right.');
+      }
+      setSubmitting(false);
+      signIn(values);
     } catch (error) {
-      setFormError(true);
+      setError('something is not quite right');
     }
   };
 
-  const { touched, values, errors, handleChange } = formik;
+  const { errors, touched, handleChange, isSubmitting, values } = formik;
   return (
-    <form onSubmit={handleSubmit} className={styles.login}>
-      <fieldset>
-        <p>
-          <label htmlFor='email'>Email address</label>
-          <input
-            type='text'
+    <form onSubmit={handleSubmit}>
+      <VStack spacing={4} align='flex-start'>
+        <FormControl>
+          <FormLabel>Email</FormLabel>
+          <Input
+            type='email'
             name='email'
-            value={values.email}
             onChange={handleChange}
+            value={values.email}
           />
           {errors.email && touched && <span>Something is not quite right</span>}
-        </p>
-        <p>
-          <label htmlFor='password'>Password</label>
-          <input
-            type='password'
-            name='password'
-            value={values.password}
-            onChange={handleChange}
-          />
-        </p>
-        <input type='submit' value='Log in' />
-        {formError && <p>Those details didn't work.</p>}
-      </fieldset>
+        </FormControl>
+        <FormControl>
+          <FormLabel>Password</FormLabel>
+          <InputGroup>
+            <Input
+              type={show ? 'text' : 'password'}
+              name='password'
+              autoComplete='true'
+              value={values.password}
+              onChange={handleChange}
+            />
+            <InputRightElement width='4.5rem'>
+              <Button h='1.75rem' size='sm' onClick={handleClick}>
+                {show ? 'Hide' : 'Show'}
+              </Button>
+            </InputRightElement>
+          </InputGroup>
+        </FormControl>
+        <Button mt={4} colorScheme='teal' type='submit' disabled={isSubmitting}>
+          Sign in
+        </Button>
+        {error && <p>{error}</p>}
+      </VStack>
     </form>
   );
 };
