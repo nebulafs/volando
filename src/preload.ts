@@ -5,8 +5,6 @@ import { contextBridge, ipcRenderer } from "electron";
 
 const API = {
   message: () => "hola",
-  // planeData: (callback: any) =>
-  //   ipcRenderer.on("aircraftData", (event, args = "none") => callback(args)),
   planeData: () => ipcRenderer.invoke("aircraftData"),
   simStatus: () => ipcRenderer.invoke("simStatus"),
 };

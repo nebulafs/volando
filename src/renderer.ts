@@ -26,15 +26,4 @@
  * ```
  */
 
-// import { ipcRenderer } from "electron";
 import "./reactEntry";
-
-// console.log(api.message());
-(async function () {
-  const api = window.api;
-  const response = await api.planeData();
-  console.log(response);
-})();
-
-// export const planeData = () =>
-//   window.api.planeData((data: any) => data._events.aircraftData);

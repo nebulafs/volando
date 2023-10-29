@@ -5,33 +5,37 @@
 //   Protocol,
 // } from "node-simconnect";
 import { SystemEvents, MSFS_API } from "msfs-simconnect-api-wrapper";
-import { simStatus } from "./data/simStatus";
 import { FacilityDataType } from "node-simconnect/dist/enums/FacilityDataType";
 
 // enum EVENTS {
 //   AircraftLoaded = 0,
 // }
 const api = new MSFS_API();
-class MSFS {
-  connected = false;
-  planeModal = "";
+// class MSFS {
+//   connected = false;
+//   planeModal = "";
 
-  get isConnected() {
-    return this.connected;
-  }
-}
+//   get isConnected() {
+//     return this.connected;
+//   }
+// }
 
 export function tryConnect() {
   api.connect({
     retries: Infinity,
     retryInterval: 5,
-    onConnect: (nodeSimconnectHandle) => connectToSim(nodeSimconnectHandle),
+    onConnect: connectToSim,
     onRetry: (_retries, interval) =>
       console.log(`Connection failed: retrying in ${interval} seconds.`),
   });
 }
 
-async function connectToSim(handle) {
+export const simStatus = () => {
+  // return "status";
+  return api.get("SIM ON GROUND");
+};
+
+async function connectToSim() {
   const pauseOff = api.on(SystemEvents.PAUSED, () => {
     pauseOff();
     console.log(`sim paused`);
