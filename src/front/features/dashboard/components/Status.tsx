@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
-import { Box, Text } from "@chakra-ui/react";
+import { useEffect, useState } from 'react';
+import { Box, Text } from '@chakra-ui/react';
 
 const styles = {
   wrapper: {
     marginTop: 2,
     paddingTop: 1,
-    borderTop: "1px solid #ccc",
+    borderTop: '1px solid #ccc',
   },
 };
 
 export const Status = () => {
-  const [planeInfo, setPlaneInfo] = useState<string>("");
+  const [planeInfo, setPlaneInfo] = useState<string>('');
   const [simStatus, setSimStatus] = useState<boolean>(false);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export const Status = () => {
 
   return (
     <Box sx={styles.wrapper}>
-      <Text>Connected: {simStatus ? "TRUE" : "NOPE"}</Text>
+      <Text>Connected: {simStatus ? 'TRUE' : 'NOPE'}</Text>
       <Text>Plane model: {planeInfo} </Text>
     </Box>
   );

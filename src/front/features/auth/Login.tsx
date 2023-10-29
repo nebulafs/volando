@@ -63,12 +63,12 @@ export const Login = () => {
   const { errors, touched, handleChange, isSubmitting, values } = formik;
   return (
     <form onSubmit={handleSubmit}>
-      <VStack spacing={4} align='flex-start'>
+      <VStack spacing={4} align="flex-start">
         <FormControl>
           <FormLabel>Email</FormLabel>
           <Input
-            type='email'
-            name='email'
+            type="email"
+            name="email"
             onChange={handleChange}
             value={values.email}
           />
@@ -79,19 +79,19 @@ export const Login = () => {
           <InputGroup>
             <Input
               type={show ? 'text' : 'password'}
-              name='password'
-              autoComplete='true'
+              name="password"
+              autoComplete="true"
               value={values.password}
               onChange={handleChange}
             />
-            <InputRightElement width='4.5rem'>
-              <Button h='1.75rem' size='sm' onClick={handleClick}>
+            <InputRightElement width="4.5rem">
+              <Button h="1.75rem" size="sm" onClick={handleClick}>
                 {show ? 'Hide' : 'Show'}
               </Button>
             </InputRightElement>
           </InputGroup>
         </FormControl>
-        <Button mt={4} colorScheme='teal' type='submit' disabled={isSubmitting}>
+        <Button mt={4} colorScheme="teal" type="submit" disabled={isSubmitting}>
           Sign in
         </Button>
         {error && <p>{error}</p>}

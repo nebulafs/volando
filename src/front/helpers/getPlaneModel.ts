@@ -1,5 +1,5 @@
-import { selectPlaneModels } from "../features/planes/planesSlice";
-import { useAppSelector } from "../store";
+import { selectPlaneModels } from '../features/planes/planesSlice';
+import { useAppSelector } from '../store';
 
 export const getPlaneModel = (id: string) => {
   const planeModels = useAppSelector(selectPlaneModels);

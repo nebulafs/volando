@@ -1,1 +1,1 @@
-declare module "msfs-simconnect-api-wrapper";
+declare module 'msfs-simconnect-api-wrapper';

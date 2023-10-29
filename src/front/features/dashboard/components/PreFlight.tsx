@@ -86,14 +86,14 @@ export const PreFlight = () => {
     <Box p={4}>
       <Heading>Your assignments</Heading>
       {!data?.data.length ? (
-        <Alert status='info' mt={4}>
+        <Alert status="info" mt={4}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
           <Button onClick={handleRefresh}>Refresh</Button>
         </Alert>
       ) : (
         <>
-          <Alert status='info' mt={4}>
+          <Alert status="info" mt={4}>
             <AlertIcon />
             <AlertTitle>Just finished a flight?</AlertTitle>
             <AlertDescription>
@@ -114,15 +114,15 @@ export const PreFlight = () => {
               assignment.planeModelId && getPlaneModel(assignment.planeModelId);
             return (
               <Box key={key} sx={styles.preFlightWrapper}>
-                <Grid templateColumns='repeat(3, 1fr)' gap={6}>
+                <Grid templateColumns="repeat(3, 1fr)" gap={6}>
                   <GridItem>
                     <SimpleGrid columns={2}>
                       <GridItem>
-                        <Text fontSize='xs'>From</Text>
+                        <Text fontSize="xs">From</Text>
                         <Text>{assignment.originIcao}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize='xs'>To</Text>
+                        <Text fontSize="xs">To</Text>
                         <Text>{assignment.destinationIcao}</Text>
                       </GridItem>
                     </SimpleGrid>
@@ -130,7 +130,7 @@ export const PreFlight = () => {
                   <GridItem colSpan={2}>
                     <Button
                       mt={2}
-                      ml='auto'
+                      ml="auto"
                       onClick={() => handleCancelAssignment(assignment.id)}
                     >
                       Cancel flight
@@ -141,13 +141,13 @@ export const PreFlight = () => {
                   </GridItem>
                   {company && (
                     <GridItem>
-                      <Text fontSize='xs'>Flown for</Text>
+                      <Text fontSize="xs">Flown for</Text>
                       <Text>{company.name}</Text>
                     </GridItem>
                   )}
                   {planeModel && (
                     <GridItem>
-                      <Text fontSize='xs'>Booked plane</Text>
+                      <Text fontSize="xs">Booked plane</Text>
                       <Text>{planeModel?.name}</Text>
                     </GridItem>
                   )}
@@ -155,25 +155,25 @@ export const PreFlight = () => {
                     <hr />
                   </GridItem>
                   <GridItem>
-                    <Text fontSize='xs'>Payment</Text>
+                    <Text fontSize="xs">Payment</Text>
                     <Text>v{numberFormat.format(assignment.fee)}</Text>
                   </GridItem>
                   <GridItem>
-                    <Text fontSize='xs'>Expires</Text>
+                    <Text fontSize="xs">Expires</Text>
                     <Text>{expires}</Text>
                   </GridItem>
                   <GridItem>
-                    <Text fontSize='xs'>Distance</Text>
+                    <Text fontSize="xs">Distance</Text>
                     <Text>{assignment.distance.toFixed(1)} nm</Text>
                   </GridItem>
 
                   <GridItem>
-                    <Text fontSize='xs'>Pax</Text>
+                    <Text fontSize="xs">Pax</Text>
                     <Text>{assignment.pax}</Text>
                   </GridItem>
 
                   <GridItem>
-                    <Text fontSize='xs'>Cargo</Text>
+                    <Text fontSize="xs">Cargo</Text>
                     <Text>{assignment.cargo} lbs</Text>
                   </GridItem>
                 </Grid>

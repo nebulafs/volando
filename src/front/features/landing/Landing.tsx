@@ -1,4 +1,4 @@
-import { Login } from "../auth";
+import { Login } from '../auth';
 
 export const Landing = () => {
   return (

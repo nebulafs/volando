@@ -1,4 +1,4 @@
-import { Assignment } from "./assignments";
+import { Assignment } from './assignments';
 
 export interface FlyLog {
   id: string;

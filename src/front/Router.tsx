@@ -7,8 +7,8 @@ import { screenroutes } from './routes/screenroutes';
 
 const Root = () => {
   return (
-    <div className='main'>
-      <div className='outlet'>
+    <div className="main">
+      <div className="outlet">
         <Outlet />
       </div>
     </div>

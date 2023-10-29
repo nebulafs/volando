@@ -4,8 +4,8 @@
 //   open as openSim,
 //   Protocol,
 // } from "node-simconnect";
-import { SystemEvents, MSFS_API } from "msfs-simconnect-api-wrapper";
-import { FacilityDataType } from "node-simconnect/dist/enums/FacilityDataType";
+import { SystemEvents, MSFS_API } from 'msfs-simconnect-api-wrapper';
+import { FacilityDataType } from 'node-simconnect/dist/enums/FacilityDataType';
 
 // enum EVENTS {
 //   AircraftLoaded = 0,
@@ -32,7 +32,7 @@ export function tryConnect() {
 
 export const simStatus = () => {
   // return "status";
-  return api.get("SIM ON GROUND");
+  return api.get('SIM ON GROUND');
 };
 
 async function connectToSim() {
@@ -52,13 +52,13 @@ async function connectToSim() {
   try {
     const long = await api.get(`PLANE_LONGITUDE`);
     console.log(long);
-    const { AUTOPILOT_AVAILABLE } = await api.get("AUTOPILOT AVAILABLE");
+    const { AUTOPILOT_AVAILABLE } = await api.get('AUTOPILOT AVAILABLE');
     console.log(
-      "has autopilot? > ",
-      AUTOPILOT_AVAILABLE === 1 ? "true" : "nope"
+      'has autopilot? > ',
+      AUTOPILOT_AVAILABLE === 1 ? 'true' : 'nope'
     );
-    const { ATC_MODEL } = await api.get("ATC MODEL");
-    console.log("atc model > ", ATC_MODEL);
+    const { ATC_MODEL } = await api.get('ATC MODEL');
+    console.log('atc model > ', ATC_MODEL);
   } catch (e) {
     console.log(e.message);
   }

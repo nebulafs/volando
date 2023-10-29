@@ -26,4 +26,4 @@
  * ```
  */
 
-import "./reactEntry";
+import './reactEntry';

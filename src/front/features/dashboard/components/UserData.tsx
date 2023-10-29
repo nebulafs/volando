@@ -34,14 +34,14 @@ export const UserData = () => {
   return (
     <Flex>
       <Box>
-        <Heading size='md'>Goodie, {data.data.displayName}</Heading>
+        <Heading size="md">Goodie, {data.data.displayName}</Heading>
         <Text>
           Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
         </Text>
       </Box>
       <Spacer />
 
-      <Button variant='solid' onClick={handleLogout}>
+      <Button variant="solid" onClick={handleLogout}>
         Log out
       </Button>
     </Flex>

@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import type { AppThunk, RootState } from "../../store";
+import { createSlice } from '@reduxjs/toolkit';
+import type { AppThunk, RootState } from '../../store';
 
 // Define a type for the slice state
 interface AppState {
@@ -14,7 +14,7 @@ const initialState: AppState = {
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
-  dispatch({ type: "SIGN_OUT" });
+  dispatch({ type: 'SIGN_OUT' });
   dispatch(appStateLogOut());
   localStorage.clear();
   sessionStorage.clear();
@@ -22,7 +22,7 @@ export const getThemOutOfHere = (): AppThunk => (dispatch) => {
 };
 
 export const appSlice = createSlice({
-  name: "app",
+  name: 'app',
   initialState,
   reducers: {
     appStateSignIn: (state) => {

@@ -2,7 +2,7 @@
 export {};
 
 declare global {
-  module "*.scss";
+  module '*.scss';
   interface Window {
     api: {
       simStatus: any;

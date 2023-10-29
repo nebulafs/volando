@@ -1,4 +1,4 @@
-import { tryConnect } from "./connectToSim";
+import { tryConnect } from './connectToSim';
 
 export function simConnect() {
   tryConnect();

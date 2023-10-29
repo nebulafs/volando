@@ -1,5 +1,5 @@
-import { selectAllCompanies } from "../features/companies/companiesSlice";
-import { useAppSelector } from "../store";
+import { selectAllCompanies } from '../features/companies/companiesSlice';
+import { useAppSelector } from '../store';
 
 export const getCompanyDetails = (id: string) => {
   const companies = useAppSelector(selectAllCompanies);
