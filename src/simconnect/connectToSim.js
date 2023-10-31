@@ -24,6 +24,8 @@ export const simStatus = () => {
 async function connectToSim() {
   stateService.send('CONNECT');
 
+  // api.addDataDefinitions('E:ZULU_TIME', 'TIME');
+
   const simOff = api.on(SystemEvents.SIM, (event) => {
     console.log(`sim status`);
     // returns 1 if connected, 0 if not running
@@ -66,9 +68,10 @@ async function connectToSim() {
     'TITLE',
     'IS USER SIM',
     'PLANE IN PARKING STATE'
+    // 'E:ZULU TIME'
     // 'ELAPSED_SECONDS',
     // 'ZULU_HOUR',
-    // 'ZULU TIME'
+    // 'E:ZULU_TIME'
     // 'ZULU_MINUTE'
   );
 }
