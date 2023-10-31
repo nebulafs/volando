@@ -1,10 +1,10 @@
-import { createMachine, assign } from 'xstate';
+import { createMachine, assign, interpret } from 'xstate';
 
 interface Context {
   retries: number;
 }
 
-export const statusMachine = createMachine<Context>({
+const statusMachine = createMachine<Context>({
   id: 'fetch',
   initial: 'idle',
   context: {
@@ -25,12 +25,14 @@ export const statusMachine = createMachine<Context>({
     ready: {
       on: {
         RECORD: 'recording',
+        STOP: 'connected',
         LOST: 'idle',
       },
     },
     recording: {
       on: {
         LAND: 'landed',
+        STOP: 'connected',
         LOST: 'idle',
       },
     },
@@ -38,6 +40,7 @@ export const statusMachine = createMachine<Context>({
       on: {
         SUBMITTED: 'idle',
         LOST: 'idle',
+        STOP: 'connected',
         REJECT: 'failure',
       },
     },
@@ -56,3 +59,7 @@ export const statusMachine = createMachine<Context>({
     },
   },
 });
+
+export const stateService = interpret(statusMachine)
+  .onTransition((state) => console.log(state.value))
+  .start();
