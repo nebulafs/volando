@@ -5,8 +5,8 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 const API = {
   message: () => 'hola',
-  planeData: () => ipcRenderer.invoke('aircraftData'),
-  simStatus: () => ipcRenderer.invoke('simStatus'),
+  // planeData: () => ipcRenderer.invoke('aircraftData'),
+  // simStatus: () => ipcRenderer.invoke('simStatus'),
 };
 
 contextBridge.exposeInMainWorld('api', API);

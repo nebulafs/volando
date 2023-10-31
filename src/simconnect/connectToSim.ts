@@ -16,11 +16,6 @@ export function tryConnect() {
   });
 }
 
-export const simStatus = () => {
-  // return "status";
-  return api.get('SIM ON GROUND');
-};
-
 async function connectToSim() {
   stateService.send('CONNECT');
 

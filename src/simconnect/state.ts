@@ -44,9 +44,6 @@ const statusMachine = createMachine<Context>({
         REJECT: 'failure',
       },
     },
-    // ready: {
-    //   type: 'final'
-    // },
     failure: {
       on: {
         RETRY: {

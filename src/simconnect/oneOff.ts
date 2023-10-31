@@ -6,6 +6,7 @@ import {
   SimConnectPeriod,
 } from 'node-simconnect';
 
+// UNUSED AT THE MOMENT
 export const oneOff = (recv: OpenEvent) => {
   const AIRCRAFT_DATA_REQUEST = 0;
   const AIRCRAFT_DATA_DEFINITION = 0;
