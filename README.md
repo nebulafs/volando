@@ -32,3 +32,17 @@ Enum:
 ```
 
 https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Camera_Variables.htm
+
+## Sim pause state
+
+`SystemEvents.PAUSE_EX1`
+
+- PAUSE_STATE_FLAG_OFF 0 // No Pause
+- PAUSE_STATE_FLAG_PAUSE 1 // "full" Pause (sim + traffic + etc...)
+- PAUSE_STATE_FLAG_PAUSE_WITH_SOUND 2 // FSX Legacy Pause (not used anymore)
+- PAUSE_STATE_FLAG_ACTIVE_PAUSE 4 // Pause was activated using the "Active Pause" Button
+- PAUSE_STATE_FLAG_SIM_PAUSE 8 // Pause the player sim but traffic, multi, etc... will still run
+
+# TODO
+
+- Sim status (`SystemEvents.SIM`) goes to 0 and never goes back when disconnecting MSFS. We could use this to listen and treat as a disconnection, trying to connect again.
