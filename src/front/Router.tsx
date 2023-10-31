@@ -4,20 +4,27 @@ import { ErrorPage } from './ErrorPage';
 import { publicRoutes } from './routes/public';
 import { privateRoutes } from './routes/private';
 import { screenroutes } from './routes/screenroutes';
-import { useAppDispatch } from './store';
-import { setSimStatus } from './features/app/appSlice';
+import { useAppDispatch, useAppSelector } from './store';
+import {
+  selectSimStatus,
+  setSimStatus,
+  setSimValues,
+} from './features/app/appSlice';
 
 const Root = () => {
   const dispatch = useAppDispatch();
-
+  const status = useAppSelector(selectSimStatus);
   const getValues = async () => {
+    if (status === 'idle') return;
+
     const response = await window.api.values();
     console.log(response);
+    dispatch(setSimValues(response));
   };
 
   const getStatus = async () => {
     const response = await window.api.simStatus();
-    console.log(response);
+    // console.log(response);
     dispatch(setSimStatus(response));
   };
 
