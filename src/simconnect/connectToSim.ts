@@ -9,7 +9,7 @@ export function tryConnect() {
     retries: Infinity,
     retryInterval: 5,
     onConnect: connectToSim,
-    onRetry: (_retries, interval) => {
+    onRetry: (_retries: number, interval: number) => {
       stateService.send('LOST');
       console.log(`Connection failed: retrying in ${interval} seconds.`);
     },
@@ -26,14 +26,14 @@ async function connectToSim() {
 
   // api.addDataDefinitions('E:ZULU_TIME', 'TIME');
 
-  const simOff = api.on(SystemEvents.SIM, (event) => {
+  const simOff = api.on(SystemEvents.SIM, (event: any) => {
     console.log(`sim status`);
     // returns 1 if connected, 0 if not running
     console.log('status > ', event);
   });
 
   const valuesOff = api.schedule(
-    (values) => {
+    (values: any) => {
       const currentValue = stateService.getSnapshot().value;
       // console.log('current state > ', currentValue);
       const { CAMERA_STATE, PLANE_LONGITUDE, PLANE_LATITUDE } = values;
