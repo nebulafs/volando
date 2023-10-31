@@ -5,8 +5,8 @@ declare global {
   module '*.scss';
   interface Window {
     api: {
-      simStatus: any;
-      planeData: any;
+      values: () => Record<string, any>;
+      simStatus: () => string;
     };
   }
 }

@@ -12,12 +12,15 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { ILogin } from '../../types/auth';
 import { useAuthActions } from '../app/appHooks';
+import { useAppSelector } from '../../store';
+import { selectSimStatus } from '../app/appSlice';
 
 export const Login = () => {
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const handleClick = () => setShow(!show);
   const { signIn } = useAuthActions();
+  const connnected = useAppSelector(selectSimStatus);
 
   const initialValues: ILogin = {
     email: '',
@@ -96,6 +99,8 @@ export const Login = () => {
         </Button>
         {error && <p>{error}</p>}
       </VStack>
+
+      {connnected === 'connected' ? <p>🟢 Connected</p> : <p>🔴 Nope</p>}
     </form>
   );
 };

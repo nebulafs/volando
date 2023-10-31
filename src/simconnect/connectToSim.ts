@@ -1,14 +1,16 @@
 import { SystemEvents, MSFS_API } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
 import { radiansToDegrees } from '../helpers/radians';
+import { BrowserWindow } from 'electron';
 
 const api = new MSFS_API();
+let simValues: Record<string, any> = {};
 
-export function tryConnect() {
+export function tryConnect(mainWindow: BrowserWindow) {
   api.connect({
     retries: Infinity,
     retryInterval: 5,
-    onConnect: connectToSim,
+    onConnect: () => connectToSim(mainWindow),
     onRetry: (_retries: number, interval: number) => {
       stateService.send('LOST');
       console.log(`Connection failed: retrying in ${interval} seconds.`);
@@ -16,7 +18,10 @@ export function tryConnect() {
   });
 }
 
-async function connectToSim() {
+export const getSimValues = () => simValues;
+export const getSimStatus = () => stateService.getSnapshot().value;
+
+async function connectToSim(mainWindow: BrowserWindow) {
   stateService.send('CONNECT');
 
   // api.addDataDefinitions('E:ZULU_TIME', 'TIME');
@@ -45,6 +50,9 @@ async function connectToSim() {
       }
 
       console.log('values > ', values);
+      // assign the vlues
+      simValues = values;
+      // mainWindow.webContents.send('sendValues', values);
       // console.log('lat > ', radiansToDegrees(PLANE_LATITUDE));
       // console.log('long > ', radiansToDegrees(PLANE_LONGITUDE));
     },

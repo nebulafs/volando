@@ -4,8 +4,31 @@ import { ErrorPage } from './ErrorPage';
 import { publicRoutes } from './routes/public';
 import { privateRoutes } from './routes/private';
 import { screenroutes } from './routes/screenroutes';
+import { useAppDispatch } from './store';
+import { setSimStatus } from './features/app/appSlice';
 
 const Root = () => {
+  const dispatch = useAppDispatch();
+
+  const getValues = async () => {
+    const response = await window.api.values();
+    console.log(response);
+  };
+
+  const getStatus = async () => {
+    const response = await window.api.simStatus();
+    console.log(response);
+    dispatch(setSimStatus(response));
+  };
+
+  // get the initial status before polling
+  getStatus();
+
+  setInterval(() => {
+    getValues();
+    getStatus();
+  }, 5000);
+
   return (
     <div className="main">
       <div className="outlet">
