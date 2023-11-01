@@ -6,6 +6,11 @@ import { contextBridge, ipcRenderer } from 'electron';
 const API = {
   simStatus: () => ipcRenderer.invoke('simStatus'),
   values: () => ipcRenderer.invoke('sendValues'),
+  setIsAuth: (isAuth: boolean) => ipcRenderer.send('setIsAuth', isAuth),
+  setToken: (token: string) => ipcRenderer.send('setToken', token),
+  setRefreshToken: (token: string) =>
+    ipcRenderer.send('setRefreshToken', token),
+  getAuth: () => ipcRenderer.invoke('getAuth'),
 };
 
 contextBridge.exposeInMainWorld('api', API);

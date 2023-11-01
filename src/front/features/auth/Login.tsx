@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import {
   VStack,
   FormControl,
@@ -14,13 +14,26 @@ import { ILogin } from '../../types/auth';
 import { useAuthActions } from '../app/appHooks';
 import { useAppSelector } from '../../store';
 import { selectSimStatus } from '../app/appSlice';
+import { useLoaderData } from 'react-router-dom';
+import { Auth } from '../../../types/auth';
 
 export const Login = () => {
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const handleClick = () => setShow(!show);
-  const { signIn } = useAuthActions();
+  const { trySignIn, signIn } = useAuthActions();
   const connnected = useAppSelector(selectSimStatus);
+  const authStatus = useLoaderData() as Auth;
+
+  useEffect(() => {
+    if (authStatus.isAuth) {
+      const data = {
+        token: authStatus.token,
+        refreshToken: authStatus.refreshToken,
+      };
+      signIn(data);
+    }
+  }, [authStatus]);
 
   const initialValues: ILogin = {
     email: '',
@@ -52,12 +65,12 @@ export const Login = () => {
   const handleLogin = async (values: ILogin, setSubmitting: any) => {
     try {
       setError('');
-      const resp = await signIn(values);
+      const resp = await trySignIn(values);
       if (resp === 400) {
         setError('Something is not quite right.');
       }
       setSubmitting(false);
-      signIn(values);
+      // signIn(values);
     } catch (error) {
       setError('something is not quite right');
     }

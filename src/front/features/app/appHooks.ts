@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../store';
 import { appStateLogOut, appStateSignIn } from './appSlice';
-import { login } from '../../api/auth';
+import { LoginResponse, login } from '../../api/auth';
 import { storeTokens } from '../auth/helpers/storage';
 import { useAuth } from '../auth/authContext/useAuth';
 import { ILogin } from '../../types/auth';
@@ -12,22 +12,36 @@ export const useAuthActions = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const signIn = async (values: ILogin) => {
+  /**
+   * Attempts to sign in with the auth endpoint.
+   * @param {ILogin} values Email and password
+   * @returns 200 or 400
+   */
+  const trySignIn = async (values: ILogin) => {
     try {
       const { data } = await login(values);
-      storeTokens(data.token, data.refreshToken);
-      dispatch(appStateSignIn());
-      setAuth(true);
-      navigate(screenroutes.DASHBOARD);
-      // const response = await signInRequest(values);
-      // localStorage.setItem("token", response.data.token);
-      // localStorage.setItem("refreshToken", response.data.refreshToken);
-      // dispatch(appStateSignIn());
-      // navigate(ScreenRoutes.DASHBOARD);
+      await signIn(data);
       return 200;
     } catch (error) {
       console.error(error);
       return 400;
+    }
+  };
+
+  /**
+   * Uses the login response to store it locally and set the app as signed in
+   * @param {LoginResponse} data The token and refreshToken from the response
+   */
+  const signIn = async (data: LoginResponse) => {
+    try {
+      storeTokens(data.token, data.refreshToken);
+      dispatch(appStateSignIn());
+      // mark BE as user is authed
+      window.api.setIsAuth(true);
+      setAuth(true);
+      navigate(screenroutes.DASHBOARD);
+    } catch (error) {
+      throw new Error(error);
     }
   };
 
@@ -41,5 +55,5 @@ export const useAuthActions = () => {
     }
   };
 
-  return { signIn, logOut };
+  return { trySignIn, signIn, logOut };
 };

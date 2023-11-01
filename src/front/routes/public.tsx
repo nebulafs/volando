@@ -13,6 +13,7 @@ export const publicRoutes: RouteObject[] = [
       {
         path: screenroutes.GUEST,
         element: <Landing />,
+        loader: async () => window.api.getAuth(),
       },
       // {
       //   path: ScreenRoutes.REGISTER,

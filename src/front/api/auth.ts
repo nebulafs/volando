@@ -2,7 +2,7 @@ import axios from 'axios';
 import { ILogin } from '../types/auth';
 import { BASE_URL } from './base';
 
-type LoginResponse = {
+export type LoginResponse = {
   token: string;
   refreshToken: string;
 };
