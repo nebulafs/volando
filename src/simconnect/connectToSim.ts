@@ -9,6 +9,7 @@ export function tryConnect() {
   api.connect({
     retries: Infinity,
     retryInterval: 5,
+    autoReconnect: true,
     onConnect: connectToSim,
     onRetry: (_retries: number, interval: number) => {
       stateService.send('LOST');
@@ -35,7 +36,8 @@ async function connectToSim() {
     (values: any) => {
       const currentValue = stateService.getSnapshot().value;
       // console.log('current state > ', currentValue);
-      const { CAMERA_STATE, PLANE_LONGITUDE, PLANE_LATITUDE } = values;
+      const { CAMERA_STATE, ZULU_TIME, PLANE_LONGITUDE, PLANE_LATITUDE } =
+        values;
 
       if (currentValue !== 'ready') {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
@@ -54,6 +56,7 @@ async function connectToSim() {
       }
 
       console.log(values);
+      console.log(ZULU_TIME / 60 / 60);
 
       simValues = values;
       // console.log(simValues);
@@ -71,16 +74,34 @@ async function connectToSim() {
     'PLANE TOUCHDOWN LATITUDE',
     'PLANE TOUCHDOWN LONGITUDE',
     'SIM ON GROUND',
-    'GENERAL ENG ELAPSED TIME:1',
+    // 'GENERAL ENG ELAPSED TIME:1',
     'BRAKE PARKING POSITION',
     'FUEL TOTAL QUANTITY WEIGHT',
     'TITLE',
-    'IS USER SIM',
-    'PLANE IN PARKING STATE'
-    // 'E:ZULU TIME'
-    // 'ELAPSED_SECONDS',
-    // 'ZULU_HOUR',
-    // 'E:ZULU_TIME'
-    // 'ZULU_MINUTE'
+    // 'IS USER SIM',
+    // 'PLANE IN PARKING STATE',
+    'ZULU TIME'
+    // 'ABSOLUTE TIME',
+    // 'ZULU DAY OF WEEK'
+    // 'ZULU DAY OF MONTH',
+    // 'ZULU MONTH OF YEAR',
+    // 'ZULU DAY OF YEAR',
+    // 'ZULU YEAR',
+    // 'ZULU SUNRISE TIME',
+    // 'ZULU SUNSET TIME',
+    // 'LOCAL TIME',
+    // 'LOCAL DAY OF WEEK',
+    // 'LOCAL DAY OF MONTH',
+    // 'LOCAL MONTH OF YEAR',
+    // 'LOCAL DAY OF YEAR',
+    // 'LOCAL YEAR',
+    // 'TIME ZONE OFFSET',
+    // 'TIME OF DAY',
+    // 'TOOLTIP UNITS',
+    // 'UNITS OF MEASURE',
+    // 'SIMULATION RATE',
+    // 'SIMULATION TIME',
+    // 'SIMULATION DELTA TIME',
+    // 'IS IN VR'
   );
 }
