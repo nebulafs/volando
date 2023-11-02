@@ -22,6 +22,7 @@ export const publicRoutes: RouteObject[] = [
       {
         path: '*',
         element: <Landing />,
+        loader: async () => window.api.getAuth(),
       },
     ],
   },

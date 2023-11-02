@@ -11,6 +11,8 @@ const API = {
   setRefreshToken: (token: string) =>
     ipcRenderer.send('setRefreshToken', token),
   getAuth: () => ipcRenderer.invoke('getAuth'),
+  flightRecord: () => ipcRenderer.send('flightRecord'),
+  flightStop: () => ipcRenderer.invoke('flightStop'),
 };
 
 contextBridge.exposeInMainWorld('api', API);

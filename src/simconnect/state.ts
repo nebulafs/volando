@@ -38,7 +38,7 @@ const statusMachine = createMachine<Context>({
     },
     landed: {
       on: {
-        SUBMITTED: 'idle',
+        SUBMIT: 'connected',
         LOST: 'idle',
         STOP: 'connected',
         REJECT: 'failure',

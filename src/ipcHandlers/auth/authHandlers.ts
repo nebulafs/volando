@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron';
-import { store } from '../store';
-import { Auth } from '../types/auth';
+import { store } from '../../store';
+import { Auth } from '../../types/auth';
 
 const setIsAuth = (isAuth: boolean) => store.set('isAuth', isAuth);
 const setToken = (token: string) => store.set('token', token);

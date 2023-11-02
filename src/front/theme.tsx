@@ -11,8 +11,8 @@ const config: ThemeConfig = {
 const theme = extendTheme({
   config,
   fonts: {
-    heading: `Inter, ${base.fonts.heading}`,
-    body: `Inter, ${base.fonts.body}`,
+    heading: `Inter, ${base.fonts.heading}, sans-serif`,
+    body: `Inter, ${base.fonts.body}, sans-serif`,
   },
   styles: {
     global: {

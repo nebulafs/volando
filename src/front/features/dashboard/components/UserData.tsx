@@ -32,7 +32,7 @@ export const UserData = () => {
   }
 
   return (
-    <Flex>
+    <Flex p={4} mb={2} sx={{ borderBottom: '1px solid #2C5282' }}>
       <Box>
         <Heading size="md">Goodie, {data.data.displayName}</Heading>
         <Text>

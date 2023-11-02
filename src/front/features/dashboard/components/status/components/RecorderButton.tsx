@@ -1,0 +1,57 @@
+import { Button } from '@chakra-ui/react';
+import { selectSimStatus } from '../../../../app/appSlice';
+import { useAppSelector } from '../../../../../store';
+
+export const RecorderButton = () => {
+  const connected = useAppSelector(selectSimStatus);
+
+  const handleStartRecording = async () => {
+    await window.api.flightRecord();
+
+    window.api.simStatus();
+    window.api.values();
+  };
+
+  const handleSubmitRecording = async () => {
+    await window.api.flightStop();
+
+    window.api.simStatus();
+    window.api.values();
+  };
+
+  if (connected === 'ready') {
+    return (
+      <Button
+        colorScheme="yellow"
+        mt={4}
+        variant="solid"
+        onClick={handleStartRecording}
+      >
+        Start flight
+      </Button>
+    );
+  }
+
+  if (connected === 'recording') {
+    return (
+      <Button colorScheme="yellow" mt={4} variant="outline" disabled>
+        Recording...
+      </Button>
+    );
+  }
+
+  if (connected === 'landed') {
+    return (
+      <Button
+        colorScheme="yellow"
+        mt={4}
+        variant="solid"
+        onClick={handleSubmitRecording}
+      >
+        Submit flight
+      </Button>
+    );
+  }
+
+  return null;
+};

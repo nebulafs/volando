@@ -36,8 +36,14 @@ async function connectToSim() {
     (values: any) => {
       const currentValue = stateService.getSnapshot().value;
       // console.log('current state > ', currentValue);
-      const { CAMERA_STATE, ZULU_TIME, PLANE_LONGITUDE, PLANE_LATITUDE } =
-        values;
+      const {
+        CAMERA_STATE,
+        ZULU_TIME,
+        BRAKE_PARKING_POSITION,
+        PLANE_TOUCHDOWN_LATITUDE,
+        PLANE_LONGITUDE,
+        PLANE_LATITUDE,
+      } = values;
 
       if (currentValue !== 'ready') {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
@@ -55,8 +61,16 @@ async function connectToSim() {
         // simValues = values;
       }
 
+      // set as landed and ready to report pirep
+      if (
+        currentValue === 'recording' &&
+        PLANE_TOUCHDOWN_LATITUDE !== 0 &&
+        BRAKE_PARKING_POSITION === 1
+      ) {
+        stateService.send('LAND');
+      }
       console.log(values);
-      console.log(ZULU_TIME / 60 / 60);
+      // console.log(ZULU_TIME / 60 / 60);
 
       simValues = values;
       // console.log(simValues);
@@ -65,12 +79,14 @@ async function connectToSim() {
       // console.log('lat > ', radiansToDegrees(PLANE_LATITUDE));
       // console.log('long > ', radiansToDegrees(PLANE_LONGITUDE));
     },
-    4000,
+    1000,
     'CAMERA_STATE',
     'ATC MODEL',
-    'PLANE_LONGITUDE',
     'PLANE_LATITUDE',
+    'PLANE_LONGITUDE',
     'GPS GROUND SPEED',
+    'GPS POSITION LAT',
+    'GPS POSITION LON',
     'PLANE TOUCHDOWN LATITUDE',
     'PLANE TOUCHDOWN LONGITUDE',
     'SIM ON GROUND',

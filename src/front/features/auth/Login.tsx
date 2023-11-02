@@ -26,7 +26,7 @@ export const Login = () => {
   const authStatus = useLoaderData() as Auth;
 
   useEffect(() => {
-    if (authStatus.isAuth) {
+    if (authStatus && authStatus.isAuth) {
       const data = {
         token: authStatus.token,
         refreshToken: authStatus.refreshToken,

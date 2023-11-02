@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Auth } from './types/auth';
+import { RecordedFlight } from './types/flight';
 export {};
 
 declare global {
@@ -12,6 +13,8 @@ declare global {
       setToken: (token: string) => void;
       setRefreshToken: (token: string) => void;
       getAuth: () => Auth;
+      flightRecord: () => void;
+      flightStop: () => RecordedFlight;
     };
   }
 }

@@ -36,14 +36,14 @@ const styles: Record<string, CSSProperties> = {
     borderRadius: '8px',
     background: '#2A4365',
     marginTop: 4,
-    maxWidth: '600px',
+    // maxWidth: '600px',
   },
 };
 
 export const PreFlight = () => {
   const toast = useToast();
-
   const queryClient = useQueryClient();
+
   const preFlightQuery = useQuery({
     queryKey: ['preFlight'],
     queryFn: getPilotAssignments,
@@ -85,7 +85,7 @@ export const PreFlight = () => {
   return (
     <Box p={4}>
       <Heading>Your assignments</Heading>
-      {!data?.data.length ? (
+      {!data.data.length ? (
         <Alert status="info" mt={4}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
@@ -93,25 +93,15 @@ export const PreFlight = () => {
         </Alert>
       ) : (
         <>
-          <Alert status="info" mt={4}>
-            <AlertIcon />
-            <AlertTitle>Just finished a flight?</AlertTitle>
-            <AlertDescription>
-              Click here to refresh
-              <Button sx={{ marginLeft: 4 }} onClick={handleRefresh}>
-                Refresh
-              </Button>
-            </AlertDescription>
-          </Alert>
-          {data?.data.map((assignment: Assignment, key: Key) => {
+          {data.data.map((assignment: Assignment, key: Key) => {
             const expires = dayjs(assignment.expires).fromNow();
-            const company =
-              assignment.issuer &&
-              getCompanyDetails(assignment.issuer.companyId);
-            console.log(company);
+            // const company =
+            //   assignment.issuer &&
+            //   getCompanyDetails(assignment.issuer.companyId);
+            // console.log(company);
 
-            const planeModel =
-              assignment.planeModelId && getPlaneModel(assignment.planeModelId);
+            // const planeModel =
+            //   assignment.planeModelId && getPlaneModel(assignment.planeModelId);
             return (
               <Box key={key} sx={styles.preFlightWrapper}>
                 <Grid templateColumns="repeat(3, 1fr)" gap={6}>
@@ -139,16 +129,16 @@ export const PreFlight = () => {
                   <GridItem colSpan={3}>
                     <hr />
                   </GridItem>
-                  {company && (
+                  {assignment.companyBaseId && (
                     <GridItem>
                       <Text fontSize="xs">Flown for</Text>
-                      <Text>{company.name}</Text>
+                      <Text>{assignment.companyBaseId}</Text>
                     </GridItem>
                   )}
-                  {planeModel && (
+                  {assignment.planeModelId && (
                     <GridItem>
                       <Text fontSize="xs">Booked plane</Text>
-                      <Text>{planeModel?.name}</Text>
+                      <Text>{assignment.planeModelId}</Text>
                     </GridItem>
                   )}
                   <GridItem colSpan={3}>

@@ -2,6 +2,23 @@
 
 Client for Omega service.
 
+## Accessing the backend from React
+
+A new `api` object exists in the `window` object that allows React to access the backend features.
+
+```
+ api: {
+      values: () => Record<string, any>;
+      simStatus: () => string;
+      setIsAuth: (arg0: boolean) => void;
+      setToken: (token: string) => void;
+      setRefreshToken: (token: string) => void;
+      getAuth: () => Auth;
+      flightRecord: () => void;
+      flightStop: () => RecordedFlight;
+    };
+```
+
 ## Detecting the sim state
 
 Use the `CAMERA STATE` to figure out where the sim currently is:
