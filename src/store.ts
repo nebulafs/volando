@@ -1,5 +1,18 @@
 import Store from 'electron-store';
 
+// type AcarsPirep = {
+//   lat1: number
+//   lon1: number
+//   latland: number
+//   lonland: number
+//   fuelstart: number
+//   fuelstop: number
+//   atcModel: string
+//   fstimeoff: number
+//   fstimeon: number
+//   // actualNM: number
+// }
+
 const schema = {
   isAuth: {
     type: 'boolean',
@@ -10,6 +23,38 @@ const schema = {
   },
   refreshToken: {
     type: 'string',
+  },
+  flight: {
+    type: 'object',
+    properties: {
+      lat1: {
+        type: 'number',
+      },
+      lon1: {
+        type: 'number',
+      },
+      latland: {
+        type: 'number',
+      },
+      lonland: {
+        type: 'number',
+      },
+      fuelstart: {
+        type: 'number',
+      },
+      fuelstop: {
+        type: 'number',
+      },
+      atcModel: {
+        type: 'string',
+      },
+      fstimeoff: {
+        type: 'number',
+      },
+      fstimeon: {
+        type: 'number',
+      },
+    },
   },
 };
 

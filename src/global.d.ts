@@ -15,6 +15,7 @@ declare global {
       getAuth: () => Auth;
       flightRecord: () => void;
       flightStop: () => RecordedFlight;
+      flightReset: () => void;
     };
   }
 }

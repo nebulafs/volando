@@ -1,4 +1,4 @@
-import { Button } from '@chakra-ui/react';
+import { Button, Flex } from '@chakra-ui/react';
 import { selectSimStatus } from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
 
@@ -19,6 +19,12 @@ export const RecorderButton = () => {
     window.api.values();
   };
 
+  const handleResetFlight = () => {
+    window.api.flightReset();
+  };
+
+  // the states
+
   if (connected === 'ready') {
     return (
       <Button
@@ -34,9 +40,14 @@ export const RecorderButton = () => {
 
   if (connected === 'recording') {
     return (
-      <Button colorScheme="yellow" mt={4} variant="outline" disabled>
-        Recording...
-      </Button>
+      <Flex>
+        <Button colorScheme="yellow" mt={4} variant="outline" disabled>
+          Recording...
+        </Button>
+        <Button mt={4} variant="ghost" onClick={handleResetFlight}>
+          Stop flight
+        </Button>
+      </Flex>
     );
   }
 

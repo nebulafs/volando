@@ -1,9 +1,11 @@
 import { MSFS_API } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
 import { radiansToDegrees } from '../helpers/radians';
+import { recordStartValues } from '../helpers/storeValues';
 
 const api = new MSFS_API();
 let simValues: any = {};
+let recording = false;
 
 export function tryConnect() {
   api.connect({
@@ -61,6 +63,12 @@ async function connectToSim() {
         // simValues = values;
       }
 
+      // record the initial values
+      if (currentValue === 'recording' && !recording) {
+        recording = true;
+        recordStartValues(values);
+      }
+
       // set as landed and ready to report pirep
       if (
         currentValue === 'recording' &&
@@ -69,7 +77,7 @@ async function connectToSim() {
       ) {
         stateService.send('LAND');
       }
-      console.log(values);
+      // console.log(values);
       // console.log(ZULU_TIME / 60 / 60);
 
       simValues = values;

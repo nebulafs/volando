@@ -12,6 +12,7 @@ import {
 } from './features/app/appSlice';
 
 const Root = () => {
+  console.log(window.location.href);
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectSimStatus);
   const getValues = async () => {
