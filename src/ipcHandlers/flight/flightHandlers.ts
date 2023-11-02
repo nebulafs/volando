@@ -1,16 +1,22 @@
 import { ipcMain } from 'electron';
 import { stateService } from '../../simconnect/state';
-import { clearFlightValues } from '../../helpers/storeValues';
+import {
+  clearFlightValues,
+  recordEndValues,
+  recordStartValues,
+} from '../../helpers/storeValues';
 
 const handleStartRecording = () => {
   console.log('🔴 recording in progress...');
   stateService.send('RECORD');
+  recordStartValues();
 };
 
-const handleSubmitRecording = () => {
+const handleSubmitRecording = async () => {
   console.log('record completed');
   stateService.send('SUBMIT');
-  return 'all good';
+  const data = await recordEndValues();
+  return data;
 };
 
 const handleFlightReset = () => {
@@ -18,8 +24,9 @@ const handleFlightReset = () => {
   stateService.send('STOP');
   clearFlightValues();
 };
+
 export const flightHandlers = () => {
   ipcMain.handle('flightRecord', handleStartRecording);
-  ipcMain.handle('flightStop', handleSubmitRecording);
+  ipcMain.handle('flightSubmit', handleSubmitRecording);
   ipcMain.handle('flightReset', handleFlightReset);
 };

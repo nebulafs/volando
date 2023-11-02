@@ -12,7 +12,7 @@ const API = {
     ipcRenderer.send('setRefreshToken', token),
   getAuth: () => ipcRenderer.invoke('getAuth'),
   flightRecord: () => ipcRenderer.invoke('flightRecord'),
-  flightStop: () => ipcRenderer.invoke('flightStop'),
+  flightSubmit: () => ipcRenderer.invoke('flightSubmit'),
   flightReset: () => ipcRenderer.invoke('flightReset'),
 };
 

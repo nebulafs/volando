@@ -1,4 +1,6 @@
+import { api } from '../simconnect/connectToSim';
 import { store } from '../store';
+import { radiansToDegrees } from './radians';
 
 // type AcarsPirep = {
 //   lat1: number
@@ -13,7 +15,15 @@ import { store } from '../store';
 //   // actualNM: number
 // }
 
-export const recordStartValues = (values: any) => {
+export const recordStartValues = async () => {
+  store.reset('flight');
+  const values = await api.get(
+    'GPS_POSITION_LAT',
+    'GPS_POSITION_LON',
+    'ATC_MODEL',
+    'ZULU_TIME',
+    'FUEL_TOTAL_QUANTITY_WEIGHT'
+  );
   store.set({
     flight: {
       lat1: values.GPS_POSITION_LAT,
@@ -24,6 +34,35 @@ export const recordStartValues = (values: any) => {
     },
   });
   console.log('recorded values > ', store.get('flight'));
+};
+
+export const recordEndValues = async () => {
+  const values = await api.get(
+    'PLANE_TOUCHDOWN_LATITUDE',
+    'PLANE_TOUCHDOWN_LONGITUDE',
+    'FUEL_TOTAL_QUANTITY_WEIGHT',
+    'ZULU_TIME'
+  );
+  // console.log(values);
+  const previousData = store.get('flight') as any;
+  console.log('prev > ', previousData);
+
+  store.set({
+    flight: {
+      lat1: previousData.lat1,
+      lon1: previousData.lon1,
+      atcModel: previousData.atcModel,
+      fstimeon: previousData.fstimeon,
+      fuelstart: previousData.fuelstart,
+      latland: radiansToDegrees(values.PLANE_TOUCHDOWN_LATITUDE),
+      lonland: radiansToDegrees(values.PLANE_TOUCHDOWN_LONGITUDE),
+      fuelstop: values.FUEL_TOTAL_QUANTITY_WEIGHT,
+      fstimeoff: values.ZULU_TIME,
+    },
+  });
+  const data = store.get('flight');
+  console.log('final values > ', data);
+  return data;
 };
 
 export const clearFlightValues = () => {

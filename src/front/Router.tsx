@@ -19,7 +19,7 @@ const Root = () => {
     if (status === 'idle') return;
 
     const response = await window.api.values();
-    console.log(response);
+    // console.log(response);
     dispatch(setSimValues(response));
   };
 
@@ -35,7 +35,7 @@ const Root = () => {
   setInterval(() => {
     getValues();
     getStatus();
-  }, 5000);
+  }, 1500);
 
   return (
     <div className="main">

@@ -1,3 +1,4 @@
+import { RecordedFlight } from '../../types/flight';
 import { base } from './base';
 
 export const getPilotAssignments = () =>
@@ -5,3 +6,6 @@ export const getPilotAssignments = () =>
 
 export const cancelAssignment = async (id: string) =>
   await base.delete(`/assignments/v1/assignment/${id}/cancel`);
+
+export const reportAssignmentPirep = async (data: RecordedFlight) =>
+  await base.post(`/assignments/v1/assignment/pirep`, data);

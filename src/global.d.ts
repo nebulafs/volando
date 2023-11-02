@@ -14,7 +14,7 @@ declare global {
       setRefreshToken: (token: string) => void;
       getAuth: () => Auth;
       flightRecord: () => void;
-      flightStop: () => RecordedFlight;
+      flightSubmit: () => RecordedFlight;
       flightReset: () => void;
     };
   }

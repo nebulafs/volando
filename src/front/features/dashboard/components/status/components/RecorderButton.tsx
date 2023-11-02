@@ -1,8 +1,10 @@
-import { Button, Flex } from '@chakra-ui/react';
+import { Button, Flex, useToast } from '@chakra-ui/react';
 import { selectSimStatus } from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
+import { reportAssignmentPirep } from '../../../../../api/assignments';
 
 export const RecorderButton = () => {
+  const toast = useToast();
   const connected = useAppSelector(selectSimStatus);
 
   const handleStartRecording = async () => {
@@ -13,10 +15,30 @@ export const RecorderButton = () => {
   };
 
   const handleSubmitRecording = async () => {
-    await window.api.flightStop();
+    try {
+      const data = await window.api.flightSubmit();
+      console.log(data);
+      const response = await reportAssignmentPirep(data);
+      console.log(response);
 
-    window.api.simStatus();
-    window.api.values();
+      toast({
+        title: 'Assignment recorded',
+        status: 'success',
+        duration: 2000,
+        isClosable: true,
+      });
+    } catch (error) {
+      console.log(error);
+      toast({
+        title: 'Something went wrong',
+        status: 'error',
+        duration: 2000,
+        isClosable: true,
+      });
+    }
+
+    // window.api.simStatus();
+    // window.api.values();
   };
 
   const handleResetFlight = () => {

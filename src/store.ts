@@ -58,6 +58,9 @@ const schema = {
   },
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-export const store = new Store({ schema });
+export const store = new Store({
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  schema,
+  encryptionKey: 'just a little touch of duh',
+});

@@ -1,11 +1,9 @@
 import { MSFS_API } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
 import { radiansToDegrees } from '../helpers/radians';
-import { recordStartValues } from '../helpers/storeValues';
 
-const api = new MSFS_API();
+export const api = new MSFS_API();
 let simValues: any = {};
-let recording = false;
 
 export function tryConnect() {
   api.connect({
@@ -61,12 +59,6 @@ async function connectToSim() {
         // console.log('values > ', values);
         // assign the vlues
         // simValues = values;
-      }
-
-      // record the initial values
-      if (currentValue === 'recording' && !recording) {
-        recording = true;
-        recordStartValues(values);
       }
 
       // set as landed and ready to report pirep
