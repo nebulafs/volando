@@ -2,11 +2,12 @@ import { Button, Flex, useToast } from '@chakra-ui/react';
 import { selectSimStatus } from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
 import { reportAssignmentPirep } from '../../../../../api/assignments';
-import { errorHandler } from '../../../../../helpers/errorHandler/errorHandler';
+import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
 
 export const RecorderButton = () => {
   const toast = useToast();
   const connected = useAppSelector(selectSimStatus);
+  const { handleError } = useErrorHandler();
 
   const handleStartRecording = async () => {
     await window.api.flightRecord();
@@ -32,7 +33,7 @@ export const RecorderButton = () => {
     } catch (error) {
       console.log(error);
       const e = error as any;
-      errorHandler(error.code);
+      handleError(error.data.code);
     }
 
     // window.api.simStatus();
@@ -73,14 +74,19 @@ export const RecorderButton = () => {
 
   if (connected === 'landed') {
     return (
-      <Button
-        colorScheme="yellow"
-        mt={4}
-        variant="solid"
-        onClick={handleSubmitRecording}
-      >
-        Submit flight
-      </Button>
+      <>
+        <Button
+          colorScheme="yellow"
+          mt={4}
+          variant="solid"
+          onClick={handleSubmitRecording}
+        >
+          Submit flight
+        </Button>
+        <Button mt={4} variant="outline" onClick={handleResetFlight} ml={2}>
+          Reset
+        </Button>
+      </>
     );
   }
 

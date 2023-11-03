@@ -67,6 +67,8 @@ async function connectToSim() {
         PLANE_TOUCHDOWN_LATITUDE !== 0 &&
         BRAKE_PARKING_POSITION === 1
       ) {
+        console.log(PLANE_TOUCHDOWN_LATITUDE);
+
         stateService.send('LAND');
       }
       // console.log(values);
