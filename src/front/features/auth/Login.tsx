@@ -30,6 +30,7 @@ export const Login = () => {
       const data = {
         token: authStatus.token,
         refreshToken: authStatus.refreshToken,
+        id: authStatus.userId,
       };
       signIn(data);
     }

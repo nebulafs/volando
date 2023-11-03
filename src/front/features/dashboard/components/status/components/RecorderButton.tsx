@@ -2,6 +2,7 @@ import { Button, Flex, useToast } from '@chakra-ui/react';
 import { selectSimStatus } from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
 import { reportAssignmentPirep } from '../../../../../api/assignments';
+import { errorHandler } from '../../../../../helpers/errorHandler/errorHandler';
 
 export const RecorderButton = () => {
   const toast = useToast();
@@ -20,21 +21,18 @@ export const RecorderButton = () => {
       console.log(data);
       const response = await reportAssignmentPirep(data);
       console.log(response);
+      window.api.flightComplete();
 
       toast({
-        title: 'Assignment recorded',
+        title: 'Assignment completed',
         status: 'success',
         duration: 2000,
         isClosable: true,
       });
     } catch (error) {
       console.log(error);
-      toast({
-        title: 'Something went wrong',
-        status: 'error',
-        duration: 2000,
-        isClosable: true,
-      });
+      const e = error as any;
+      errorHandler(error.code);
     }
 
     // window.api.simStatus();

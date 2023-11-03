@@ -14,9 +14,12 @@ const handleStartRecording = () => {
 
 const handleSubmitRecording = async () => {
   console.log('record completed');
-  stateService.send('SUBMIT');
   const data = await recordEndValues();
   return data;
+};
+
+const handleFlightComplete = async () => {
+  stateService.send('SUBMIT');
 };
 
 const handleFlightReset = () => {
@@ -28,5 +31,6 @@ const handleFlightReset = () => {
 export const flightHandlers = () => {
   ipcMain.handle('flightRecord', handleStartRecording);
   ipcMain.handle('flightSubmit', handleSubmitRecording);
+  ipcMain.handle('flightComplete', handleFlightComplete);
   ipcMain.handle('flightReset', handleFlightReset);
 };

@@ -24,6 +24,9 @@ const schema = {
   refreshToken: {
     type: 'string',
   },
+  userId: {
+    type: 'string',
+  },
   flight: {
     type: 'object',
     properties: {

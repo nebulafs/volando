@@ -13,7 +13,9 @@ const API = {
   getAuth: () => ipcRenderer.invoke('getAuth'),
   flightRecord: () => ipcRenderer.invoke('flightRecord'),
   flightSubmit: () => ipcRenderer.invoke('flightSubmit'),
+  flightComplete: () => ipcRenderer.invoke('flightComplete'),
   flightReset: () => ipcRenderer.invoke('flightReset'),
+  clearStore: () => ipcRenderer.invoke('clearStore'),
 };
 
 contextBridge.exposeInMainWorld('api', API);

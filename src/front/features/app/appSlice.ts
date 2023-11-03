@@ -8,6 +8,7 @@ interface AppState {
   ready: boolean;
   status: string;
   simValues: Record<string, any>;
+  userId: string | null;
 }
 
 // Define the initial state using that type
@@ -16,14 +17,16 @@ const initialState: AppState = {
   ready: false,
   status: 'idle',
   simValues: {},
+  userId: null,
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
   dispatch({ type: 'SIGN_OUT' });
-  dispatch(appStateLogOut());
   localStorage.clear();
   sessionStorage.clear();
-  window.location.href = `/`;
+  window.api.clearStore();
+  dispatch(appStateLogOut());
+  // window.location.href = `/main-window`;
 };
 
 export const appSlice = createSlice({
@@ -48,6 +51,9 @@ export const appSlice = createSlice({
     setSimValues: (state, action) => {
       state.simValues = action.payload;
     },
+    setUserId: (state, action) => {
+      state.userId = action.payload;
+    },
   },
 });
 
@@ -58,6 +64,7 @@ export const {
   setAppNotReady,
   setSimStatus,
   setSimValues,
+  setUserId,
 } = appSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
@@ -65,5 +72,6 @@ export const authStatus = (state: RootState) => state.app.signedIn;
 export const appReady = (state: RootState) => state.app.ready;
 export const selectSimStatus = (state: RootState) => state.app.status;
 export const selectSimValues = (state: RootState) => state.app.simValues;
+export const selectUserId = (state: RootState) => state.app.userId;
 
 export default appSlice.reducer;
