@@ -21,15 +21,17 @@ export const recordStartValues = async () => {
     'GPS_POSITION_LAT',
     'GPS_POSITION_LON',
     'ATC_MODEL',
-    'ZULU_TIME',
-    'FUEL_TOTAL_QUANTITY_WEIGHT'
+    // 'ZULU_TIME',
+    'FUEL_TOTAL_QUANTITY_WEIGHT',
+    'LOCAL TIME',
+    'TIME ZONE OFFSET'
   );
   store.set({
     flight: {
       lat1: values.GPS_POSITION_LAT,
       lon1: values.GPS_POSITION_LON,
       atcModel: values.ATC_MODEL,
-      fstimeon: values.ZULU_TIME,
+      fstimeon: (values.LOCAL_TIME + values.TIME_ZONE_OFFSET) / 60 / 60,
       fuelstart: values.FUEL_TOTAL_QUANTITY_WEIGHT,
     },
   });
@@ -41,7 +43,9 @@ export const recordEndValues = async () => {
     'PLANE_TOUCHDOWN_LATITUDE',
     'PLANE_TOUCHDOWN_LONGITUDE',
     'FUEL_TOTAL_QUANTITY_WEIGHT',
-    'ZULU_TIME'
+    // 'ZULU_TIME'
+    'LOCAL TIME',
+    'TIME ZONE OFFSET'
   );
   // console.log(values);
   const previousData = store.get('flight') as any;
@@ -57,7 +61,7 @@ export const recordEndValues = async () => {
       latland: radiansToDegrees(values.PLANE_TOUCHDOWN_LATITUDE),
       lonland: radiansToDegrees(values.PLANE_TOUCHDOWN_LONGITUDE),
       fuelstop: values.FUEL_TOTAL_QUANTITY_WEIGHT,
-      fstimeoff: values.ZULU_TIME,
+      fstimeoff: (values.LOCAL_TIME + values.TIME_ZONE_OFFSET) / 60 / 60,
     },
   });
   const data = store.get('flight');
