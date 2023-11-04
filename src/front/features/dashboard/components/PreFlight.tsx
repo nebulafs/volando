@@ -17,7 +17,7 @@ import { CSSProperties } from '@emotion/serialize';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { Key } from 'react';
+import { Key, useState } from 'react';
 import {
   cancelAssignment,
   getPilotAssignments,
@@ -43,6 +43,7 @@ const styles: Record<string, CSSProperties> = {
 export const PreFlight = () => {
   const toast = useToast();
   const queryClient = useQueryClient();
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const preFlightQuery = useQuery({
     queryKey: ['preFlight'],
@@ -72,8 +73,13 @@ export const PreFlight = () => {
     }
   };
 
-  const handleRefresh = () =>
+  const handleRefresh = () => {
+    setIsRefreshing(true);
     queryClient.invalidateQueries({ queryKey: ['preFlight'] });
+    setTimeout(() => {
+      setIsRefreshing(false);
+    }, 1000);
+  };
 
   if (isLoading)
     return (
@@ -84,12 +90,18 @@ export const PreFlight = () => {
 
   return (
     <Box p={4}>
-      <Heading>Your assignments</Heading>
+      <Heading size="md">Your assignments</Heading>
       {!data.data.length ? (
         <Alert status="info" mt={4}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
-          <Button onClick={handleRefresh}>Refresh</Button>
+          <Button
+            onClick={handleRefresh}
+            rightIcon={isRefreshing && <Spinner size="sm" />}
+            disabled={isRefreshing && true}
+          >
+            Refresh
+          </Button>
         </Alert>
       ) : (
         <>
