@@ -3,11 +3,13 @@ import { selectSimStatus } from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
 import { reportAssignmentPirep } from '../../../../../api/assignments';
 import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const RecorderButton = () => {
   const toast = useToast();
   const connected = useAppSelector(selectSimStatus);
   const { handleError } = useErrorHandler();
+  const queryClient = useQueryClient();
 
   const handleStartRecording = async () => {
     await window.api.flightRecord();
@@ -30,14 +32,12 @@ export const RecorderButton = () => {
         duration: 2000,
         isClosable: true,
       });
+      queryClient.invalidateQueries({ queryKey: ['preFlight'] });
     } catch (error) {
       console.log(error);
       const e = error as any;
       handleError(error.data.code);
     }
-
-    // window.api.simStatus();
-    // window.api.values();
   };
 
   const handleResetFlight = () => {
