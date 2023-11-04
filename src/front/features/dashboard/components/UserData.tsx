@@ -1,18 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import { getUser } from '../../../api/user';
 import { numberFormat } from '../../../helpers/currency';
-import { useAuth } from '../../auth/authContext/useAuth';
 import { Box, Button, Flex, Heading, Spacer, Text } from '@chakra-ui/react';
+import { useAuthActions } from '../../app/appHooks';
 
 export const UserData = () => {
-  const { logout } = useAuth();
+  const { logOut } = useAuthActions();
   const { data, isLoading, isError } = useQuery({
     queryKey: ['user'],
     queryFn: getUser,
   });
 
   const handleLogout = () => {
-    logout();
+    logOut();
   };
 
   if (isLoading) {

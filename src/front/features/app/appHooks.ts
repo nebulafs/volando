@@ -49,7 +49,10 @@ export const useAuthActions = () => {
   const logOut = async () => {
     try {
       localStorage.clear();
+      window.api.setIsAuth(false);
+      window.api.clearStore();
       dispatch(appStateLogOut());
+      setAuth(false);
       navigate(screenroutes.GUEST);
     } catch (error) {
       console.error(error);

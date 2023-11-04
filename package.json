@@ -1,7 +1,7 @@
 {
   "name": "volando",
   "productName": "volando",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Omega client",
   "main": ".webpack/main",
   "private": true,

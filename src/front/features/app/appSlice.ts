@@ -38,6 +38,8 @@ export const appSlice = createSlice({
     },
     appStateLogOut: (state) => {
       state.signedIn = false;
+      state.userId = null;
+      state.simValues = {};
     },
     setAppReady: (state) => {
       state.ready = true;
