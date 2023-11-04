@@ -14,21 +14,8 @@ const styles = {
 };
 
 export const Status = () => {
-  // const [planeInfo, setPlaneInfo] = useState<string>('');
   const connnected = useAppSelector(selectSimStatus);
   const values = useAppSelector(selectSimValues);
-  // const [simStatus, setSimStatus] = useState<boolean>(false);
-
-  // useEffect(() => {
-  //   (async () => {
-  //     const plane = await window.api.planeData();
-  //     const status = await window.api.simStatus();
-  //     console.log(plane);
-  //     console.log(status);
-
-  //     // setPlaneInfo(plane)
-  //   })();
-  // }, [window.api]);
 
   if (connnected === 'idle') {
     return (
