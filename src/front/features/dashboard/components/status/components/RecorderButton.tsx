@@ -65,7 +65,7 @@ export const RecorderButton = () => {
         <Button colorScheme="yellow" mt={4} variant="outline" disabled>
           Recording...
         </Button>
-        <Button mt={4} variant="ghost" onClick={handleResetFlight}>
+        <Button mt={4} ml={4} variant="ghost" onClick={handleResetFlight}>
           Stop flight
         </Button>
       </Flex>

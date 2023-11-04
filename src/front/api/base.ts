@@ -23,6 +23,7 @@ base.interceptors.request.use(
 base.interceptors.response.use(
   (res) => res,
   async (error: AxiosError) => {
+    debugger;
     if (error.response?.status === 401) {
       if (error.config === undefined) {
         return Promise.reject(error.response);

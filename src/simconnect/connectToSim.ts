@@ -31,12 +31,12 @@ async function connectToSim() {
         CAMERA_STATE,
         BRAKE_PARKING_POSITION,
         PLANE_TOUCHDOWN_LATITUDE,
-        LOCAL_TIME,
-        TIME_ZONE_OFFSET,
+        // LOCAL_TIME,
+        // TIME_ZONE_OFFSET,
       } = values;
 
-      console.log('local, ', LOCAL_TIME);
-      console.log('offset, ', TIME_ZONE_OFFSET);
+      // console.log('local, ', LOCAL_TIME);
+      // console.log('offset, ', TIME_ZONE_OFFSET);
 
       if (currentValue !== 'ready') {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
