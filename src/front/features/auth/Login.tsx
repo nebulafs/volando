@@ -7,6 +7,8 @@ import {
   InputGroup,
   InputRightElement,
   Button,
+  Spinner,
+  Box,
 } from '@chakra-ui/react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
@@ -17,8 +19,18 @@ import { selectSimStatus } from '../app/appSlice';
 import { useLoaderData } from 'react-router-dom';
 import { Auth } from '../../../types/auth';
 
+const styles = {
+  center: {
+    height: '60vh',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+};
+
 export const Login = () => {
   const [show, setShow] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const handleClick = () => setShow(!show);
   const { trySignIn, signIn } = useAuthActions();
@@ -34,6 +46,7 @@ export const Login = () => {
       };
       signIn(data);
     }
+    setIsLoading(false);
   }, [authStatus]);
 
   const initialValues: ILogin = {
@@ -78,6 +91,14 @@ export const Login = () => {
   };
 
   const { errors, touched, handleChange, isSubmitting, values } = formik;
+
+  if (isLoading) {
+    return (
+      <Box sx={styles.center}>
+        <Spinner />
+      </Box>
+    );
+  }
   return (
     <form onSubmit={handleSubmit}>
       <VStack spacing={4} align="flex-start">

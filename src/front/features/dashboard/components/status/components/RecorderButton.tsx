@@ -1,4 +1,4 @@
-import { Button, Flex, useToast } from '@chakra-ui/react';
+import { Button, Flex, Spinner, useToast } from '@chakra-ui/react';
 import {
   selectAssignment,
   selectSimStatus,
@@ -11,6 +11,7 @@ import {
 } from '../../../../../api/assignments';
 import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
 import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 
 export const RecorderButton = () => {
   const toast = useToast();
@@ -19,12 +20,14 @@ export const RecorderButton = () => {
   const queryClient = useQueryClient();
   const assignmentId = useAppSelector(selectAssignment);
   const simValues = useAppSelector(selectSimValues);
+  const [isValidating, setIsValidating] = useState(false);
 
   const handleStartRecording = async () => {
     // don't record if there is no assignment
     if (!assignmentId) {
       return;
     }
+    setIsValidating(true);
     // check the sim data matches the assignment
     const values = {
       id: assignmentId,
@@ -46,6 +49,7 @@ export const RecorderButton = () => {
         duration: 8000,
         isClosable: true,
       });
+      setIsValidating(false);
       return;
     }
 
@@ -54,6 +58,7 @@ export const RecorderButton = () => {
 
     window.api.simStatus();
     window.api.values();
+    setIsValidating(false);
   };
 
   const handleSubmitRecording = async () => {
@@ -91,6 +96,7 @@ export const RecorderButton = () => {
         mt={4}
         variant="solid"
         onClick={handleStartRecording}
+        rightIcon={isValidating && <Spinner size="sm" />}
       >
         Start flight
       </Button>

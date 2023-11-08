@@ -13,24 +13,24 @@ export const publicRoutes: RouteObject[] = [
         path: '/',
         element: <Landing />,
         loader: async () => {
-          window.api.getAuth();
-          const isAuth = store.getState().app.signedIn;
-          if (!isAuth) {
-            redirect(screenroutes.DASHBOARD);
-          }
-          return null;
+          const auth = window.api.getAuth();
+          // const isAuth = store.getState().app.signedIn;
+          // if (!isAuth) {
+          //   redirect(screenroutes.DASHBOARD);
+          // }
+          return auth;
         },
       },
       {
         path: '*',
         element: <Landing />,
         loader: async () => {
-          window.api.getAuth();
-          const isAuth = store.getState().app.signedIn;
-          if (!isAuth) {
-            redirect(screenroutes.DASHBOARD);
-          }
-          return null;
+          const auth = window.api.getAuth();
+          // const isAuth = store.getState().app.signedIn;
+          // if (!isAuth) {
+          //   redirect(screenroutes.DASHBOARD);
+          // }
+          return auth;
         },
       },
     ],
