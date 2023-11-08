@@ -1,23 +1,22 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk, RootState } from '../../store';
-import { Root } from 'react-dom/client';
 
-// Define a type for the slice state
 interface AppState {
   signedIn: boolean;
   ready: boolean;
   status: string;
   simValues: Record<string, any>;
   userId: string | null;
+  assignment: string | null;
 }
 
-// Define the initial state using that type
 const initialState: AppState = {
   signedIn: false,
   ready: false,
   status: 'idle',
   simValues: {},
   userId: null,
+  assignment: null,
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
@@ -26,7 +25,6 @@ export const getThemOutOfHere = (): AppThunk => (dispatch) => {
   sessionStorage.clear();
   window.api.clearStore();
   dispatch(appStateLogOut());
-  // window.location.href = `/main-window`;
 };
 
 export const appSlice = createSlice({
@@ -56,6 +54,12 @@ export const appSlice = createSlice({
     setUserId: (state, action) => {
       state.userId = action.payload;
     },
+    setAssignment: (state, action) => {
+      state.assignment = action.payload;
+    },
+    clearAssignment: (state) => {
+      state.assignment = null;
+    },
   },
 });
 
@@ -67,6 +71,8 @@ export const {
   setSimStatus,
   setSimValues,
   setUserId,
+  setAssignment,
+  clearAssignment,
 } = appSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
@@ -75,5 +81,6 @@ export const appReady = (state: RootState) => state.app.ready;
 export const selectSimStatus = (state: RootState) => state.app.status;
 export const selectSimValues = (state: RootState) => state.app.simValues;
 export const selectUserId = (state: RootState) => state.app.userId;
+export const selectAssignment = (state: RootState) => state.app.assignment;
 
 export default appSlice.reducer;

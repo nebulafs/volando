@@ -9,3 +9,10 @@ export type RecordedFlight = {
   fstimeoff: number;
   fstimeon: number;
 };
+
+export type ValidateSimDataPayload = {
+  id: string;
+  lat: number;
+  lon: number;
+  atcModel: string;
+};

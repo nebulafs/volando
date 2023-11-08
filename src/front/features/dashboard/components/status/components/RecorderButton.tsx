@@ -1,7 +1,14 @@
 import { Button, Flex, useToast } from '@chakra-ui/react';
-import { selectSimStatus } from '../../../../app/appSlice';
+import {
+  selectAssignment,
+  selectSimStatus,
+  selectSimValues,
+} from '../../../../app/appSlice';
 import { useAppSelector } from '../../../../../store';
-import { reportAssignmentPirep } from '../../../../../api/assignments';
+import {
+  reportAssignmentPirep,
+  validateSimData,
+} from '../../../../../api/assignments';
 import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -10,8 +17,39 @@ export const RecorderButton = () => {
   const connected = useAppSelector(selectSimStatus);
   const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
+  const assignmentId = useAppSelector(selectAssignment);
+  const simValues = useAppSelector(selectSimValues);
 
   const handleStartRecording = async () => {
+    // don't record if there is no assignment
+    if (!assignmentId) {
+      return;
+    }
+    // check the sim data matches the assignment
+    const values = {
+      id: assignmentId,
+      lat: simValues.GPS_POSITION_LAT,
+      lon: simValues.GPS_POSITION_LON,
+      atcModel: simValues.ATC_MODEL,
+    };
+    try {
+      const response = await validateSimData(values);
+      if (response.status !== 200) {
+        throw new Error('Values do not match');
+      }
+      console.log('sim values response > ', response.data);
+    } catch (error) {
+      console.log(error);
+      toast({
+        title: 'Plane or location do not match',
+        status: 'error',
+        duration: 8000,
+        isClosable: true,
+      });
+      return;
+    }
+
+    // if all good, continue and start recording
     await window.api.flightRecord();
 
     window.api.simStatus();

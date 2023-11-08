@@ -70,6 +70,7 @@ export const recordEndValues = async () => {
 };
 
 export const clearFlightValues = () => {
+  console.log('cleaning data');
   store.reset('flight');
 };
 

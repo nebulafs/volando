@@ -33,6 +33,7 @@ async function connectToSim() {
         PLANE_TOUCHDOWN_LATITUDE,
         // LOCAL_TIME,
         // TIME_ZONE_OFFSET,
+        ATC_MODEL,
       } = values;
 
       // console.log('local, ', LOCAL_TIME);
@@ -41,6 +42,7 @@ async function connectToSim() {
       if (currentValue !== 'ready') {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
+          console.log('atc >', ATC_MODEL);
           // simValues = values;
         }
       }

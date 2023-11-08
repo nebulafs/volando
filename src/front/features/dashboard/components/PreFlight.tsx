@@ -1,6 +1,5 @@
 import {
   Alert,
-  AlertDescription,
   AlertIcon,
   AlertTitle,
   Box,
@@ -17,7 +16,7 @@ import { CSSProperties } from '@emotion/serialize';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { Key, useState } from 'react';
+import { Key, useEffect, useState } from 'react';
 import {
   cancelAssignment,
   getPilotAssignments,
@@ -27,6 +26,8 @@ import { numberFormat } from '../../../helpers/currency';
 import { Assignment } from '../../../types/assignments';
 import { getPlaneModel } from '../../../helpers/getPlaneModel';
 import { getCompanyDetails } from '../../../helpers/getCompanyDetails';
+import { useAppDispatch } from '../../../store';
+import { setAssignment } from '../../app/appSlice';
 
 dayjs.extend(relativeTime);
 
@@ -44,6 +45,7 @@ export const PreFlight = () => {
   const toast = useToast();
   const queryClient = useQueryClient();
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const dispatch = useAppDispatch();
 
   const preFlightQuery = useQuery({
     queryKey: ['preFlight'],
@@ -51,6 +53,15 @@ export const PreFlight = () => {
   });
 
   const { data, isLoading } = preFlightQuery;
+
+  useEffect(() => {
+    if (isLoading) return;
+    // console.log(data.data[0].id);
+    const id = data?.data[0]?.id;
+    if (id) {
+      dispatch(setAssignment(id));
+    }
+  }, [data]);
 
   const handleCancelAssignment = async (id: string) => {
     const response = await cancelAssignment(id);
