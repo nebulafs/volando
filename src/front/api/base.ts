@@ -23,7 +23,7 @@ base.interceptors.request.use(
 base.interceptors.response.use(
   (res) => res,
   async (error: AxiosError) => {
-    debugger;
+    // debugger;
     if (error.response?.status === 401) {
       if (error.config === undefined) {
         return Promise.reject(error.response);
@@ -31,6 +31,8 @@ base.interceptors.response.use(
       try {
         // prepare data
         const rT = localStorage.getItem('refreshToken');
+        console.log('refresh token > ', rT);
+        // debugger;
         const { app } = store.getState();
 
         // check it exists

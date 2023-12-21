@@ -1,10 +1,23 @@
-import { MSFS_API } from 'msfs-simconnect-api-wrapper';
+import { MSFS_API, MSFS_NOT_CONNECTED } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
 
 export const api = new MSFS_API();
 let simValues: any = {};
+// Returns a Promise that resolves after "ms" Milliseconds
+const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
-export function tryConnect() {
+export async function tryConnect() {
+  // check we are ready to connect
+  // console.log(`Testing call prevention prior to connection`);
+
+  // eslint-disable-next-line no-constant-condition
+  // while (true) {
+  //   const ready = await checkConnection();
+  //   console.log('ready > ', ready);
+  //   if (ready) break;
+  //   await timer(5000);
+  // }
+
   api.connect({
     retries: Infinity,
     retryInterval: 5,
@@ -21,6 +34,20 @@ export const getSimValues = () => simValues;
 export const getSimStatus = () => stateService.getSnapshot().value;
 
 async function connectToSim() {
+  // eslint-disable-next-line no-constant-condition
+  // while (true) {
+  //   try {
+  //     const { CAMERA_STATE: camera } = await api.get(`CAMERA_STATE`);
+  //     console.log(camera);
+  //     break;
+  //   } catch (error) {
+  //     console.log(error);
+  //     console.log('waiting...');
+  //     await timer(2000);
+  //   }
+  // }
+
+  // await timer(10000);
   stateService.send('CONNECT');
 
   const valuesOff = api.schedule(
