@@ -9,9 +9,15 @@ import {
   Button,
   Spinner,
   Box,
+  Alert,
+  AlertIcon,
+  Divider,
+  Container,
+  Heading,
 } from '@chakra-ui/react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
+
 import { ILogin } from '../../types/auth';
 import { useAuthActions } from '../app/appHooks';
 import { useAppSelector } from '../../store';
@@ -103,41 +109,60 @@ export const Login = () => {
   }
   return (
     <form onSubmit={handleSubmit}>
-      <VStack spacing={4} align="flex-start">
-        <FormControl>
-          <FormLabel>Email</FormLabel>
-          <Input
-            type="email"
-            name="email"
-            onChange={handleChange}
-            value={values.email}
-          />
-          {errors.email && touched && <span>Something is not quite right</span>}
-        </FormControl>
-        <FormControl>
-          <FormLabel>Password</FormLabel>
-          <InputGroup>
-            <Input
-              type={show ? 'text' : 'password'}
-              name="password"
-              autoComplete="true"
-              value={values.password}
-              onChange={handleChange}
-            />
-            <InputRightElement width="4.5rem">
-              <Button h="1.75rem" size="sm" onClick={handleClick}>
-                {show ? 'Hide' : 'Show'}
-              </Button>
-            </InputRightElement>
-          </InputGroup>
-        </FormControl>
-        <Button mt={4} colorScheme="teal" type="submit" disabled={isSubmitting}>
-          Sign in
-        </Button>
-        {error && <p>{error}</p>}
-      </VStack>
-
-      {connnected === 'connected' ? <p>🟢 Connected</p> : <p>🔴 Nope</p>}
+      <Container
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        css={{ minHeight: '100vh' }}
+        w="90%"
+      >
+        <Box w="100%" bg="blue.900" p={8} borderRadius={8}>
+          <VStack spacing={4} align="flex-start">
+            <Heading size="md">Welcome back</Heading>
+            <FormControl>
+              <FormLabel>Email</FormLabel>
+              <Input
+                type="email"
+                name="email"
+                onChange={handleChange}
+                value={values.email}
+              />
+              {errors.email && touched && <p>Something is not quite right</p>}
+            </FormControl>
+            <FormControl>
+              <FormLabel>Password</FormLabel>
+              <InputGroup>
+                <Input
+                  type={show ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="true"
+                  value={values.password}
+                  onChange={handleChange}
+                />
+                <InputRightElement width="4.5rem">
+                  <Button h="1.75rem" size="sm" onClick={handleClick}>
+                    {show ? 'Hide' : 'Show'}
+                  </Button>
+                </InputRightElement>
+              </InputGroup>
+            </FormControl>
+            <Button
+              mt={4}
+              colorScheme="teal"
+              type="submit"
+              disabled={isSubmitting}
+            >
+              Sign in
+            </Button>
+            {error && (
+              <Alert status="error">
+                <AlertIcon />
+                {error}
+              </Alert>
+            )}
+          </VStack>
+        </Box>
+      </Container>
     </form>
   );
 };
