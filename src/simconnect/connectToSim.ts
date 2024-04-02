@@ -2,9 +2,10 @@ import { MSFS_API, MSFS_NOT_CONNECTED } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
 
 export const api = new MSFS_API();
+
 let simValues: any = {};
 // Returns a Promise that resolves after "ms" Milliseconds
-const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
+// const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 export async function tryConnect() {
   // check we are ready to connect
@@ -61,6 +62,7 @@ async function connectToSim() {
         // LOCAL_TIME,
         // TIME_ZONE_OFFSET,
         ATC_MODEL,
+        FUEL_TOTAL_QUANTITY_WEIGHT,
       } = values;
 
       // console.log('local, ', LOCAL_TIME);
@@ -70,6 +72,7 @@ async function connectToSim() {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
           console.log('atc >', ATC_MODEL);
+          console.log('atc >', FUEL_TOTAL_QUANTITY_WEIGHT);
           // simValues = values;
         }
       }
