@@ -1,3 +1,4 @@
+import { Key, useEffect, useState } from 'react';
 import {
   Alert,
   AlertIcon,
@@ -8,6 +9,7 @@ import {
   GridItem,
   Heading,
   SimpleGrid,
+  Skeleton,
   Spinner,
   Text,
   useToast,
@@ -16,18 +18,17 @@ import { CSSProperties } from '@emotion/serialize';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { Key, useEffect, useState } from 'react';
+
 import {
   cancelAssignment,
   getPilotAssignments,
 } from '../../../api/assignments';
-
 import { numberFormat } from '../../../helpers/currency';
 import { Assignment } from '../../../types/assignments';
-import { getPlaneModel } from '../../../helpers/getPlaneModel';
-import { getCompanyDetails } from '../../../helpers/getCompanyDetails';
 import { useAppDispatch } from '../../../store';
 import { setAssignment } from '../../app/appSlice';
+import { getPlaneModelById } from '../../../api/planes';
+import { getCompanyByBaseId, getCompanyById } from '../../../api/companies';
 
 dayjs.extend(relativeTime);
 
@@ -52,16 +53,31 @@ export const PreFlight = () => {
     queryFn: getPilotAssignments,
   });
 
-  const { data, isLoading } = preFlightQuery;
+  const planeModel = useQuery({
+    queryKey: ['planeModel', preFlightQuery],
+    queryFn: () => getPlaneModelById(preFlightQuery.data.data[0].planeModelId),
+    enabled: !!preFlightQuery,
+  });
+
+  const company = useQuery({
+    queryKey: ['company', preFlightQuery],
+    queryFn: () =>
+      getCompanyByBaseId(preFlightQuery.data.data[0].companyBaseId),
+    enabled: !!preFlightQuery,
+  });
 
   useEffect(() => {
-    if (isLoading) return;
-    // console.log(data.data[0].id);
-    const id = data?.data[0]?.id;
+    if (preFlightQuery.isLoading || preFlightQuery.isError) return;
+    const id = preFlightQuery.data?.data[0]?.id;
     if (id) {
       dispatch(setAssignment(id));
     }
-  }, [data]);
+  }, [
+    dispatch,
+    preFlightQuery.data?.data,
+    preFlightQuery.isError,
+    preFlightQuery.isLoading,
+  ]);
 
   const handleCancelAssignment = async (id: string) => {
     const response = await cancelAssignment(id);
@@ -92,7 +108,7 @@ export const PreFlight = () => {
     }, 1000);
   };
 
-  if (isLoading)
+  if (preFlightQuery.isLoading)
     return (
       <Box p={4}>
         <Spinner />
@@ -102,7 +118,7 @@ export const PreFlight = () => {
   return (
     <Box p={4}>
       <Heading size="md">Your assignments</Heading>
-      {!data.data.length ? (
+      {!preFlightQuery.data.data.length ? (
         <Alert status="info" mt={4}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
@@ -116,15 +132,9 @@ export const PreFlight = () => {
         </Alert>
       ) : (
         <>
-          {data.data.map((assignment: Assignment, key: Key) => {
+          {preFlightQuery.data.data.map((assignment: Assignment, key: Key) => {
             const expires = dayjs(assignment.expires).fromNow();
-            // const company =
-            //   assignment.issuer &&
-            //   getCompanyDetails(assignment.issuer.companyId);
-            // console.log(company);
 
-            // const planeModel =
-            //   assignment.planeModelId && getPlaneModel(assignment.planeModelId);
             return (
               <Box key={key} sx={styles.preFlightWrapper}>
                 <Grid templateColumns="repeat(3, 1fr)" gap={6}>
@@ -152,16 +162,20 @@ export const PreFlight = () => {
                   <GridItem colSpan={3}>
                     <hr />
                   </GridItem>
-                  {assignment.companyBaseId && (
+                  {assignment.companyBaseId && company.data && (
                     <GridItem>
                       <Text fontSize="xs">Flown for</Text>
-                      <Text>{assignment.companyBaseId}</Text>
+                      <Skeleton isLoaded={company.isFetched}>
+                        <Text>{company.data.data.name}</Text>
+                      </Skeleton>
                     </GridItem>
                   )}
-                  {assignment.planeModelId && (
+                  {assignment.planeModelId && planeModel.data && (
                     <GridItem>
                       <Text fontSize="xs">Booked plane</Text>
-                      <Text>{assignment.planeModelId}</Text>
+                      <Skeleton isLoaded={planeModel.isFetched}>
+                        <Text>{planeModel.data.data.name}</Text>
+                      </Skeleton>
                     </GridItem>
                   )}
                   <GridItem colSpan={3}>
