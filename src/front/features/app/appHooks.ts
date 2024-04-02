@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../store';
-import { appStateLogOut, appStateSignIn, setUserId } from './appSlice';
+import { appStateLogOut, appStateSignIn } from './appSlice';
 import { LoginResponse, login } from '../../api/auth';
 import { storeTokens } from '../auth/helpers/storage';
 import { useAuth } from '../auth/authContext/useAuth';
@@ -35,13 +35,13 @@ export const useAuthActions = () => {
   const signIn = async (data: LoginResponse) => {
     try {
       storeTokens(data.token, data.refreshToken);
-      dispatch(appStateSignIn());
-      dispatch(setUserId(data.id));
+      dispatch(appStateSignIn(data.id));
       // mark BE as user is authed
       window.api.setIsAuth(true);
       setAuth(true);
       navigate(screenroutes.DASHBOARD);
     } catch (error) {
+      console.error('welp can not log in', error);
       throw new Error(error);
     }
   };

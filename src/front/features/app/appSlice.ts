@@ -5,7 +5,7 @@ interface AppState {
   signedIn: boolean;
   ready: boolean;
   status: string;
-  simValues: Record<string, any>;
+  simValues: Record<string, number | string>;
   userId: string | null;
   assignment: string | null;
 }
@@ -31,14 +31,11 @@ export const appSlice = createSlice({
   name: 'app',
   initialState,
   reducers: {
-    appStateSignIn: (state) => {
+    appStateSignIn: (state, action) => {
       state.signedIn = true;
+      state.userId = action.payload;
     },
-    appStateLogOut: (state) => {
-      state.signedIn = false;
-      state.userId = null;
-      state.simValues = {};
-    },
+    appStateLogOut: () => initialState,
     setAppReady: (state) => {
       state.ready = true;
     },
@@ -50,9 +47,6 @@ export const appSlice = createSlice({
     },
     setSimValues: (state, action) => {
       state.simValues = action.payload;
-    },
-    setUserId: (state, action) => {
-      state.userId = action.payload;
     },
     setAssignment: (state, action) => {
       state.assignment = action.payload;
@@ -70,7 +64,6 @@ export const {
   setAppNotReady,
   setSimStatus,
   setSimValues,
-  setUserId,
   setAssignment,
   clearAssignment,
 } = appSlice.actions;

@@ -32,13 +32,15 @@ export const Login = () => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const handleClick = () => setShow(!show);
   const { trySignIn, signIn } = useAuthActions();
+
   const connnected = useAppSelector(selectSimStatus);
   const authStatus = useLoaderData() as Auth;
 
+  const handleClick = () => setShow(!show);
+
   useEffect(() => {
-    if (authStatus && authStatus.isAuth) {
+    if (authStatus && authStatus.isAuth && authStatus.userId) {
       const data = {
         token: authStatus.token,
         refreshToken: authStatus.refreshToken,
