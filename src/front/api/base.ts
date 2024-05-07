@@ -49,10 +49,10 @@ base.interceptors.response.use(
         };
 
         const response = await requestNewToken(data);
-        const { token, refreshToken } = response.data;
-        localStorage.setItem('token', token);
+        const { accessToken, refreshToken } = response.data;
+        localStorage.setItem('token', accessToken);
         localStorage.setItem('refreshToken', refreshToken);
-        error.config.headers.Authorization = `Bearer ${token}`;
+        error.config.headers.Authorization = `Bearer ${accessToken}`;
         return base(error.config);
       } catch (err) {
         const error = err as any;

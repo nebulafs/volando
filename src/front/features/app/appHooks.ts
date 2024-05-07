@@ -34,7 +34,7 @@ export const useAuthActions = () => {
    */
   const signIn = async (data: LoginResponse) => {
     try {
-      storeTokens(data.token, data.refreshToken);
+      storeTokens(data.accessToken, data.refreshToken);
       dispatch(appStateSignIn(data.id));
       // mark BE as user is authed
       window.api.setIsAuth(true);

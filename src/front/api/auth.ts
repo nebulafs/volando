@@ -3,9 +3,10 @@ import { ILogin } from '../types/auth';
 import { BASE_URL } from './base';
 
 export type LoginResponse = {
-  token: string;
+  accessToken: string;
   refreshToken: string;
   id: string;
+  user: any;
 };
 
 export const login = (data: ILogin) =>
