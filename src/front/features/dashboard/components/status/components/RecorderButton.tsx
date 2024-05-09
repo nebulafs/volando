@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Button, Flex, Spinner, useToast } from '@chakra-ui/react';
 import {
   selectAssignment,
+  selectLockedPlane,
   selectSimStatus,
   selectSimValues,
 } from '../../../../app/appSlice';
@@ -11,7 +13,10 @@ import {
 } from '../../../../../api/assignments';
 import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import {
+  RecordedFlight,
+  ValidateSimDataPayload,
+} from '../../../../../../types/flight';
 
 export const RecorderButton = () => {
   const toast = useToast();
@@ -19,6 +24,7 @@ export const RecorderButton = () => {
   const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
   const assignmentId = useAppSelector(selectAssignment);
+  const lockedPlaneId = useAppSelector(selectLockedPlane);
   const simValues = useAppSelector(selectSimValues);
   const [isValidating, setIsValidating] = useState(false);
 
@@ -29,18 +35,18 @@ export const RecorderButton = () => {
     }
     setIsValidating(true);
     // check the sim data matches the assignment
-    const values = {
+    const values: ValidateSimDataPayload = {
       id: assignmentId,
-      lat: simValues.GPS_POSITION_LAT,
-      lon: simValues.GPS_POSITION_LON,
-      atcModel: simValues.ATC_MODEL,
+      lat: +simValues.GPS_POSITION_LAT,
+      lon: +simValues.GPS_POSITION_LON,
+      atcModel: simValues.ATC_MODEL.toString(),
     };
     try {
       const response = await validateSimData(values);
       if (response.status !== 200) {
         throw new Error('Values do not match');
       }
-      console.log('sim values response > ', response.data);
+      // console.log('sim values response > ', response.data);
     } catch (error) {
       console.log(error);
       toast({
@@ -63,7 +69,15 @@ export const RecorderButton = () => {
 
   const handleSubmitRecording = async () => {
     try {
-      const data = await window.api.flightSubmit();
+      const data: RecordedFlight = await (async () => {
+        const values = await window.api.flightSubmit();
+        return {
+          ...values,
+          aircraftId: lockedPlaneId,
+          assignmentId,
+        };
+      })();
+
       console.log(data);
       const response = await reportAssignmentPirep(data);
       console.log(response);
@@ -75,7 +89,7 @@ export const RecorderButton = () => {
         duration: 2000,
         isClosable: true,
       });
-      queryClient.invalidateQueries({ queryKey: ['preFlight'] });
+      queryClient.invalidateQueries();
     } catch (error) {
       console.log(error);
       const e = error as any;

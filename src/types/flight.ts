@@ -8,6 +8,8 @@ export type RecordedFlight = {
   atcModel: string;
   fstimeoff: number;
   fstimeon: number;
+  aircraftId?: string;
+  assignmentId?: string;
 };
 
 export type ValidateSimDataPayload = {

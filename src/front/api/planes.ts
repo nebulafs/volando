@@ -1,4 +1,4 @@
-import { NewPlaneModel, PlaneModel } from '../types/planes';
+import { NewPlaneModel, Plane, PlaneModel } from '../types/planes';
 import { base } from './base';
 
 export const adminCreateNewPlaneModel = async (data: NewPlaneModel) =>
@@ -15,3 +15,6 @@ export const getPlanesAtAirport = async (icao: string) =>
 
 export const getUserPlanes = async () =>
   await base.get('/planes/v1/userPlanes');
+
+export const getUserLockedPlanes = async () =>
+  await base.get<Plane | string>('/planes/v1/user-locked');

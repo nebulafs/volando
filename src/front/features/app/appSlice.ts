@@ -8,6 +8,7 @@ interface AppState {
   simValues: Record<string, number | string>;
   userId: string | null;
   assignment: string | null;
+  lockedPlaneId: string | null;
 }
 
 const initialState: AppState = {
@@ -17,6 +18,7 @@ const initialState: AppState = {
   simValues: {},
   userId: null,
   assignment: null,
+  lockedPlaneId: null,
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
@@ -54,6 +56,12 @@ export const appSlice = createSlice({
     clearAssignment: (state) => {
       state.assignment = null;
     },
+    setLockedPlane: (state, action) => {
+      state.lockedPlaneId = action.payload;
+    },
+    clearLockedPlane: (state) => {
+      state.lockedPlaneId = null;
+    },
   },
 });
 
@@ -66,6 +74,8 @@ export const {
   setSimValues,
   setAssignment,
   clearAssignment,
+  setLockedPlane,
+  clearLockedPlane,
 } = appSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
@@ -75,5 +85,6 @@ export const selectSimStatus = (state: RootState) => state.app.status;
 export const selectSimValues = (state: RootState) => state.app.simValues;
 export const selectUserId = (state: RootState) => state.app.userId;
 export const selectAssignment = (state: RootState) => state.app.assignment;
+export const selectLockedPlane = (state: RootState) => state.app.lockedPlaneId;
 
 export default appSlice.reducer;

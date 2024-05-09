@@ -29,6 +29,7 @@ import { useAppDispatch } from '../../../store';
 import { setAssignment } from '../../app/appSlice';
 import { getPlaneModelById } from '../../../api/planes';
 import { getCompanyByBaseId, getCompanyById } from '../../../api/companies';
+import { LockedPlane } from './lockedPlane/LockedPlane';
 
 dayjs.extend(relativeTime);
 
@@ -66,6 +67,7 @@ export const PreFlight = () => {
     enabled: !!preFlightQuery,
   });
 
+  // get the assignment
   useEffect(() => {
     if (preFlightQuery.isLoading || preFlightQuery.isError) return;
     const id = preFlightQuery.data?.data[0]?.id;
@@ -102,7 +104,7 @@ export const PreFlight = () => {
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    queryClient.invalidateQueries({ queryKey: ['preFlight'] });
+    queryClient.invalidateQueries();
     setTimeout(() => {
       setIsRefreshing(false);
     }, 1000);
@@ -209,6 +211,7 @@ export const PreFlight = () => {
           })}
         </>
       )}
+      <LockedPlane />
     </Box>
   );
 };
