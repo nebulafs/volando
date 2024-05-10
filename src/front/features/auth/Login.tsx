@@ -24,6 +24,7 @@ import { useAppSelector } from '../../store';
 import { selectSimStatus } from '../app/appSlice';
 import { useLoaderData } from 'react-router-dom';
 import { Auth } from '../../../types/auth';
+import { LoginResponse } from '../../api/auth';
 
 const styles = {
   center: {
@@ -47,10 +48,11 @@ export const Login = () => {
 
   useEffect(() => {
     if (authStatus && authStatus.isAuth && authStatus.userId) {
-      const data = {
-        token: authStatus.token,
+      const data: LoginResponse = {
+        accessToken: authStatus.token,
         refreshToken: authStatus.refreshToken,
         id: authStatus.userId,
+        user: {},
       };
       signIn(data);
     }

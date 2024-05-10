@@ -69,7 +69,7 @@ export const planesSlice = createSlice({
       state.models.error = payload as AxiosError;
     }),
       builder.addCase(fetchPlaneModels.fulfilled, (state, action) => {
-        state.models.list = action.payload;
+        state.models.list = action.payload as PlaneModel[];
         state.models.loading = 'finished';
       });
   },
