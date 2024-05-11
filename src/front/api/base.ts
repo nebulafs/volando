@@ -13,7 +13,6 @@ export const base = axios.create({
 base.interceptors.request.use(
   async (config) => {
     const token = readToken();
-    debugger;
     config.headers.Authorization = `Bearer ${token}`;
 
     return config;
@@ -24,7 +23,6 @@ base.interceptors.request.use(
 base.interceptors.response.use(
   (res) => res,
   async (error: AxiosError) => {
-    debugger;
     if (error.response?.status === 401) {
       if (error.config === undefined) {
         return Promise.reject(error.response);
@@ -33,7 +31,6 @@ base.interceptors.response.use(
         // prepare data
         const rT = localStorage.getItem('refreshToken');
         console.log('refresh token > ', rT);
-        // debugger;
         const { app } = store.getState();
 
         // check it exists
