@@ -10,6 +10,7 @@ import {
   setSimStatus,
   setSimValues,
 } from './features/app/appSlice';
+import { OfflineCheck } from './features/offline/OfflineCheck';
 
 const Root = () => {
   console.log(window.location.href);
@@ -25,7 +26,6 @@ const Root = () => {
 
   const getStatus = async () => {
     const response = await window.api.simStatus();
-    // console.log(response);
     dispatch(setSimStatus(response));
   };
 
@@ -39,6 +39,7 @@ const Root = () => {
 
   return (
     <div className="main">
+      <OfflineCheck />
       <div className="outlet">
         <Outlet />
       </div>

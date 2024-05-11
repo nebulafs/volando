@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../store';
-import { appStateLogOut, appStateSignIn } from './appSlice';
+import { appStateLogOut, appStateSignIn, setServerOffline } from './appSlice';
 import { LoginResponse, login } from '../../api/auth';
 import { storeTokens } from '../auth/helpers/storage';
 import { useAuth } from '../auth/authContext/useAuth';
@@ -23,6 +23,9 @@ export const useAuthActions = () => {
       await signIn(data);
       return 200;
     } catch (error) {
+      if (error.code === 'ERR_NETWORK') {
+        dispatch(setServerOffline());
+      }
       console.error(error);
       return 400;
     }

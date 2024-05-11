@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk, RootState } from '../../store';
+import { ServerStatus } from '../../types/app';
 
 interface AppState {
   signedIn: boolean;
@@ -9,6 +10,7 @@ interface AppState {
   userId: string | null;
   assignment: string | null;
   lockedPlaneId: string | null;
+  server: ServerStatus;
 }
 
 const initialState: AppState = {
@@ -19,6 +21,7 @@ const initialState: AppState = {
   userId: null,
   assignment: null,
   lockedPlaneId: null,
+  server: ServerStatus.ONLINE,
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
@@ -62,6 +65,12 @@ export const appSlice = createSlice({
     clearLockedPlane: (state) => {
       state.lockedPlaneId = null;
     },
+    setServerOffline: (state) => {
+      state.server = ServerStatus.OFFLINE;
+    },
+    setServerOnline: (state) => {
+      state.server = ServerStatus.ONLINE;
+    },
   },
 });
 
@@ -76,6 +85,8 @@ export const {
   clearAssignment,
   setLockedPlane,
   clearLockedPlane,
+  setServerOffline,
+  setServerOnline,
 } = appSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
@@ -86,5 +97,6 @@ export const selectSimValues = (state: RootState) => state.app.simValues;
 export const selectUserId = (state: RootState) => state.app.userId;
 export const selectAssignment = (state: RootState) => state.app.assignment;
 export const selectLockedPlane = (state: RootState) => state.app.lockedPlaneId;
+export const selectServerStatus = (state: RootState) => state.app.server;
 
 export default appSlice.reducer;

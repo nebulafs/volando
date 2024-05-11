@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios';
 import { readToken } from '../features/auth/helpers/storage';
 import { store } from '../store';
-import { getThemOutOfHere } from '../features/app/appSlice';
+import { getThemOutOfHere, setServerOffline } from '../features/app/appSlice';
 import { requestNewToken } from './auth';
 
 export const BASE_URL = 'http://localhost:5000';
@@ -13,6 +13,7 @@ export const base = axios.create({
 base.interceptors.request.use(
   async (config) => {
     const token = readToken();
+    debugger;
     config.headers.Authorization = `Bearer ${token}`;
 
     return config;
@@ -23,7 +24,7 @@ base.interceptors.request.use(
 base.interceptors.response.use(
   (res) => res,
   async (error: AxiosError) => {
-    // debugger;
+    debugger;
     if (error.response?.status === 401) {
       if (error.config === undefined) {
         return Promise.reject(error.response);
@@ -62,6 +63,10 @@ base.interceptors.response.use(
     }
     if (error.response?.status === 403) {
       store.dispatch(getThemOutOfHere());
+      return Promise.reject(error.response);
+    }
+    if (error.response?.status === 404) {
+      store.dispatch(setServerOffline());
       return Promise.reject(error.response);
     }
 
