@@ -37,7 +37,7 @@ export const LockedPlane = () => {
     if (lockedPlane.isFetching) return;
     const plane = lockedPlane.data.data;
     if (plane && typeof plane === 'object') {
-      dispatch(setLockedPlane(plane.id));
+      dispatch(setLockedPlane(plane));
     }
   }, [dispatch, lockedPlane]);
 

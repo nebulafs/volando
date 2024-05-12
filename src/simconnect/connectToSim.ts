@@ -33,6 +33,8 @@ export async function tryConnect() {
 
 export const getSimValues = () => simValues;
 export const getSimStatus = () => stateService.getSnapshot().value;
+// export const setFuelWeight = (fuel: number) =>
+//   api.set('FUEL TOTAL QUANTITY WEIGHT', fuel);
 
 async function connectToSim() {
   // eslint-disable-next-line no-constant-condition
@@ -59,6 +61,9 @@ async function connectToSim() {
         CAMERA_STATE,
         BRAKE_PARKING_POSITION,
         PLANE_TOUCHDOWN_LATITUDE,
+        PLANE_TOUCHDOWN_NORMAL_VELOCITY,
+        // FUELSYSTEM_TANK_TOTAL_WEIGHT_1,
+        FUELSYSTEM_TANK_WEIGHT_1,
         // LOCAL_TIME,
         // TIME_ZONE_OFFSET,
         ATC_MODEL,
@@ -72,7 +77,9 @@ async function connectToSim() {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
           console.log('atc >', ATC_MODEL);
-          console.log('atc >', FUEL_TOTAL_QUANTITY_WEIGHT);
+          console.log('total fuel >', FUEL_TOTAL_QUANTITY_WEIGHT);
+          // console.log('fuel  total tank 1 >', FUELSYSTEM_TANK_TOTAL_WEIGHT_1);
+          console.log('fuel t1 >', FUELSYSTEM_TANK_WEIGHT_1);
           // simValues = values;
         }
       }
@@ -115,6 +122,7 @@ async function connectToSim() {
     'BRAKE PARKING POSITION',
     'FUEL TOTAL QUANTITY WEIGHT',
     'TITLE',
+    'PLANE TOUCHDOWN NORMAL VELOCITY',
     // 'IS USER SIM',
     // 'PLANE IN PARKING STATE',
     // 'ZULU TIME',
@@ -127,6 +135,8 @@ async function connectToSim() {
     // 'ZULU SUNRISE TIME',
     // 'ZULU SUNSET TIME',
     'LOCAL TIME',
+    // 'FUELSYSTEM TANK TOTAL WEIGHT:1',
+    'FUELSYSTEM TANK WEIGHT:1',
     // 'LOCAL DAY OF WEEK',
     // 'LOCAL DAY OF MONTH',
     // 'LOCAL MONTH OF YEAR',

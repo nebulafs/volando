@@ -33,4 +33,5 @@ export const flightHandlers = () => {
   ipcMain.handle('flightSubmit', handleSubmitRecording);
   ipcMain.handle('flightComplete', handleFlightComplete);
   ipcMain.handle('flightReset', handleFlightReset);
+  // ipcMain.on('setFuelWeight', (_, fuel) => setFuelWeight(fuel));
 };

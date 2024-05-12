@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk, RootState } from '../../store';
 import { ServerStatus } from '../../types/app';
+import { Plane } from '../../types/planes';
 
 interface AppState {
   signedIn: boolean;
@@ -9,7 +10,7 @@ interface AppState {
   simValues: Record<string, number | string>;
   userId: string | null;
   assignment: string | null;
-  lockedPlaneId: string | null;
+  lockedPlane: Plane | null;
   server: ServerStatus;
 }
 
@@ -20,7 +21,7 @@ const initialState: AppState = {
   simValues: {},
   userId: null,
   assignment: null,
-  lockedPlaneId: null,
+  lockedPlane: null,
   server: ServerStatus.ONLINE,
 };
 
@@ -60,10 +61,10 @@ export const appSlice = createSlice({
       state.assignment = null;
     },
     setLockedPlane: (state, action) => {
-      state.lockedPlaneId = action.payload;
+      state.lockedPlane = action.payload;
     },
     clearLockedPlane: (state) => {
-      state.lockedPlaneId = null;
+      state.lockedPlane = null;
     },
     setServerOffline: (state) => {
       state.server = ServerStatus.OFFLINE;
@@ -96,7 +97,7 @@ export const selectSimStatus = (state: RootState) => state.app.status;
 export const selectSimValues = (state: RootState) => state.app.simValues;
 export const selectUserId = (state: RootState) => state.app.userId;
 export const selectAssignment = (state: RootState) => state.app.assignment;
-export const selectLockedPlane = (state: RootState) => state.app.lockedPlaneId;
+export const selectLockedPlane = (state: RootState) => state.app.lockedPlane;
 export const selectServerStatus = (state: RootState) => state.app.server;
 
 export default appSlice.reducer;

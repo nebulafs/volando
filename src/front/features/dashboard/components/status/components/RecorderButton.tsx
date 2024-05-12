@@ -24,7 +24,7 @@ export const RecorderButton = () => {
   const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
   const assignmentId = useAppSelector(selectAssignment);
-  const lockedPlaneId = useAppSelector(selectLockedPlane);
+  const lockedPlane = useAppSelector(selectLockedPlane);
   const simValues = useAppSelector(selectSimValues);
   const [isValidating, setIsValidating] = useState(false);
 
@@ -46,7 +46,6 @@ export const RecorderButton = () => {
       if (response.status !== 200) {
         throw new Error('Values do not match');
       }
-      // console.log('sim values response > ', response.data);
     } catch (error) {
       console.log(error);
       toast({
@@ -73,7 +72,7 @@ export const RecorderButton = () => {
         const values = await window.api.flightSubmit();
         return {
           ...values,
-          aircraftId: lockedPlaneId,
+          aircraftId: lockedPlane.id,
           assignmentId,
         };
       })();

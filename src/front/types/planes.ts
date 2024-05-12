@@ -49,5 +49,6 @@ export interface Plane {
   price?: number;
   status: string;
   airworthy: boolean;
+  currentFuel: number;
   model: PlaneModel;
 }
