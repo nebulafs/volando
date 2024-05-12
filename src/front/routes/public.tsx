@@ -3,6 +3,7 @@ import { ErrorPage } from '../ErrorPage';
 import { Landing } from '../features/landing';
 import { screenroutes } from './screenroutes';
 import { store } from '../store';
+import { Offline } from '../features/offline/Offline';
 // import { Register } from "../features/register";
 
 export const publicRoutes: RouteObject[] = [
@@ -20,6 +21,10 @@ export const publicRoutes: RouteObject[] = [
           // }
           return auth;
         },
+      },
+      {
+        path: '/offline',
+        element: <Offline />,
       },
       {
         path: '*',

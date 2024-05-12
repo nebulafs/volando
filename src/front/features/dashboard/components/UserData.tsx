@@ -1,7 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { getUser } from '../../../api/user';
 import { numberFormat } from '../../../helpers/currency';
-import { Box, Button, Flex, Heading, Spacer, Text } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Divider,
+  Flex,
+  Heading,
+  Spacer,
+  Text,
+} from '@chakra-ui/react';
 import { useAuthActions } from '../../app/appHooks';
 
 export const UserData = () => {
@@ -32,18 +40,21 @@ export const UserData = () => {
   }
 
   return (
-    <Flex p={4} mb={2} sx={{ borderBottom: '1px solid #2C5282' }}>
-      <Box>
-        <Heading size="md">Goodie, {data.data.displayName}</Heading>
-        <Text>
-          Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
-        </Text>
-      </Box>
-      <Spacer />
+    <>
+      <Flex p={4} mb={2}>
+        <Box>
+          <Heading size="md">Goodie, {data.data.displayName}</Heading>
+          <Text>
+            Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
+          </Text>
+        </Box>
+        <Spacer />
 
-      <Button variant="solid" onClick={handleLogout}>
-        Log out
-      </Button>
-    </Flex>
+        <Button variant="solid" onClick={handleLogout}>
+          Log out
+        </Button>
+      </Flex>
+      <Divider color="teal" />
+    </>
   );
 };

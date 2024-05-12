@@ -158,7 +158,7 @@ export const PreFlight = () => {
                       ml="auto"
                       onClick={() => handleCancelAssignment(assignment.id)}
                     >
-                      Cancel flight
+                      Cancel assignment
                     </Button>
                   </GridItem>
                   <GridItem colSpan={3}>
