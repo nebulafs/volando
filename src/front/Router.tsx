@@ -20,7 +20,7 @@ const Root = () => {
     if (status === 'idle') return;
 
     const response = await window.api.values();
-    // console.log(response);
+    console.log(response);
     dispatch(setSimValues(response));
   };
 
