@@ -9,14 +9,16 @@ import { mainConfig } from './webpack.main.config';
 import { rendererConfig } from './webpack.renderer.config';
 
 const config: ForgeConfig = {
-  packagerConfig: {},
+  packagerConfig: {
+    icon: './piregrine-icon',
+  },
   rebuildConfig: {},
   makers: [
     {
       name: '@electron-forge/maker-squirrel',
       config: {
-        authors: 'Omega',
-        description: 'The MSFS client for Omega',
+        authors: 'Piregrine',
+        description: 'The MSFS client for Piregrine',
       },
     },
     // new MakerSquirrel({}),
