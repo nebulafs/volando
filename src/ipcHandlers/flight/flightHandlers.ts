@@ -5,6 +5,7 @@ import {
   recordEndValues,
   recordStartValues,
 } from '../../helpers/storeValues';
+import { setFuelWeight } from '../../simconnect/setFuelWeight';
 
 const handleStartRecording = () => {
   console.log('🔴 recording in progress...');
@@ -33,5 +34,5 @@ export const flightHandlers = () => {
   ipcMain.handle('flightSubmit', handleSubmitRecording);
   ipcMain.handle('flightComplete', handleFlightComplete);
   ipcMain.handle('flightReset', handleFlightReset);
-  // ipcMain.on('setFuelWeight', (_, fuel) => setFuelWeight(fuel));
+  ipcMain.on('setFuelWeight', (_, fuel) => setFuelWeight(fuel));
 };

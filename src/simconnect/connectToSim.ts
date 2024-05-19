@@ -1,6 +1,5 @@
 import { MSFS_API, MSFS_NOT_CONNECTED } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
-import { setFuelOnStart } from './setFuelOnStart';
 
 export const api = new MSFS_API();
 
@@ -34,8 +33,6 @@ export async function tryConnect() {
 
 export const getSimValues = () => simValues;
 export const getSimStatus = () => stateService.getSnapshot().value;
-// export const setFuelWeight = (fuel: number) =>
-//   api.set('FUEL TOTAL QUANTITY WEIGHT', fuel);
 
 async function connectToSim() {
   // eslint-disable-next-line no-constant-condition
@@ -93,7 +90,7 @@ async function connectToSim() {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
           console.log('atc >', ATC_MODEL);
-          setFuelOnStart();
+          // setFuelOnStart();
           // console.log('fuel  total tank 1 >', FUELSYSTEM_TANK_TOTAL_WEIGHT_1);
           // console.log('fuel left cap>', FUEL_TANK_LEFT_MAIN_CAPACITY); // data in gallons
           // console.log('fuel left quant >', FUEL_TANK_LEFT_MAIN_QUANTITY);

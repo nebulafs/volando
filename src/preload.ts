@@ -16,7 +16,7 @@ const API = {
   flightComplete: () => ipcRenderer.invoke('flightComplete'),
   flightReset: () => ipcRenderer.invoke('flightReset'),
   clearStore: () => ipcRenderer.invoke('clearStore'),
-  // setFuelWeight: (fuel: number) => ipcRenderer.send('setFuelWeight', fuel),
+  setFuelWeight: (fuel: number) => ipcRenderer.send('setFuelWeight', fuel),
 };
 
 contextBridge.exposeInMainWorld('api', API);

@@ -16,6 +16,7 @@ A new `api` object exists in the `window` object that allows React to access the
       getAuth: () => Auth;
       flightRecord: () => void;
       flightStop: () => RecordedFlight;
+      setFuelWeight: (fuel: number) => void;
     };
 ```
 

@@ -60,6 +60,7 @@ export const RecorderButton = () => {
 
     // if all good, continue and start recording
     await window.api.flightRecord();
+    await window.api.setFuelWeight(lockedPlane.currentFuel);
 
     window.api.simStatus();
     window.api.values();

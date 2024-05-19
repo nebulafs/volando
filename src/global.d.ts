@@ -18,6 +18,7 @@ declare global {
       flightComplete: () => void;
       flightReset: () => void;
       clearStore: () => void;
+      setFuelWeight: (fuel: number) => void;
     };
   }
 }
