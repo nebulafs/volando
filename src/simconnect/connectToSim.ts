@@ -62,6 +62,21 @@ async function connectToSim() {
         BRAKE_PARKING_POSITION,
         PLANE_TOUCHDOWN_LATITUDE,
         PLANE_TOUCHDOWN_NORMAL_VELOCITY,
+        FUEL_TANK_LEFT_MAIN_CAPACITY,
+        FUEL_TANK_LEFT_MAIN_QUANTITY,
+        FUEL_TANK_RIGHT_MAIN_CAPACITY,
+        FUEL_TANK_RIGHT_MAIN_QUANTITY,
+        FUEL_TANK_LEFT_MAIN_LEVEL,
+        FUEL_TANK_RIGHT_MAIN_LEVEL,
+        FUEL_TANK_CENTER_LEVEL,
+        FUEL_TANK_CENTER2_LEVEL,
+        FUEL_TANK_CENTER3_LEVEL,
+        FUEL_TANK_EXTERNAL1_LEVEL,
+        FUEL_TANK_EXTERNAL2_LEVEL,
+        FUEL_TANK_LEFT_AUX_LEVEL,
+        FUEL_TANK_LEFT_TIP_LEVEL,
+        FUEL_TANK_RIGHT_AUX_LEVEL,
+        FUEL_TANK_RIGHT_TIP_LEVEL,
         // FUELSYSTEM_TANK_TOTAL_WEIGHT_1,
         FUELSYSTEM_TANK_WEIGHT_1,
         // LOCAL_TIME,
@@ -77,9 +92,13 @@ async function connectToSim() {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
           console.log('atc >', ATC_MODEL);
-          console.log('total fuel >', FUEL_TOTAL_QUANTITY_WEIGHT);
           // console.log('fuel  total tank 1 >', FUELSYSTEM_TANK_TOTAL_WEIGHT_1);
-          console.log('fuel t1 >', FUELSYSTEM_TANK_WEIGHT_1);
+          console.log('fuel left cap>', FUEL_TANK_LEFT_MAIN_CAPACITY); // data in gallons
+          console.log('fuel left quant >', FUEL_TANK_LEFT_MAIN_QUANTITY);
+          console.log('fuel left level >', FUEL_TANK_LEFT_MAIN_LEVEL);
+          console.log('fuel right cap>', FUEL_TANK_RIGHT_MAIN_CAPACITY);
+          console.log('fuel right quant >', FUEL_TANK_RIGHT_MAIN_QUANTITY);
+          console.log('fuel right level >', FUEL_TANK_RIGHT_MAIN_LEVEL);
           // simValues = values;
         }
       }
@@ -135,8 +154,21 @@ async function connectToSim() {
     // 'ZULU SUNRISE TIME',
     // 'ZULU SUNSET TIME',
     'LOCAL TIME',
-    // 'FUELSYSTEM TANK TOTAL WEIGHT:1',
-    'FUELSYSTEM TANK WEIGHT:1',
+    'FUEL TANK LEFT MAIN CAPACITY',
+    'FUEL TANK LEFT MAIN QUANTITY',
+    'FUEL TANK RIGHT MAIN CAPACITY',
+    'FUEL TANK RIGHT MAIN QUANTITY',
+    'FUEL TANK LEFT MAIN LEVEL',
+    'FUEL TANK RIGHT MAIN LEVEL',
+    'FUEL TANK CENTER LEVEL',
+    'FUEL TANK CENTER2 LEVEL',
+    'FUEL TANK CENTER3 LEVEL',
+    'FUEL TANK EXTERNAL1 LEVEL',
+    'FUEL TANK EXTERNAL2 LEVEL',
+    'FUEL TANK LEFT AUX LEVEL',
+    'FUEL TANK LEFT TIP LEVEL',
+    'FUEL TANK RIGHT AUX LEVEL',
+    'FUEL TANK RIGHT TIP LEVEL',
     // 'LOCAL DAY OF WEEK',
     // 'LOCAL DAY OF MONTH',
     // 'LOCAL MONTH OF YEAR',
