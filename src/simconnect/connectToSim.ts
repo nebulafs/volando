@@ -1,5 +1,6 @@
 import { MSFS_API, MSFS_NOT_CONNECTED } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
+import { setFuelOnStart } from './setFuelOnStart';
 
 export const api = new MSFS_API();
 
@@ -92,13 +93,14 @@ async function connectToSim() {
         if (CAMERA_STATE === 2 || CAMERA_STATE === 4) {
           stateService.send('READY');
           console.log('atc >', ATC_MODEL);
+          setFuelOnStart();
           // console.log('fuel  total tank 1 >', FUELSYSTEM_TANK_TOTAL_WEIGHT_1);
-          console.log('fuel left cap>', FUEL_TANK_LEFT_MAIN_CAPACITY); // data in gallons
-          console.log('fuel left quant >', FUEL_TANK_LEFT_MAIN_QUANTITY);
-          console.log('fuel left level >', FUEL_TANK_LEFT_MAIN_LEVEL);
-          console.log('fuel right cap>', FUEL_TANK_RIGHT_MAIN_CAPACITY);
-          console.log('fuel right quant >', FUEL_TANK_RIGHT_MAIN_QUANTITY);
-          console.log('fuel right level >', FUEL_TANK_RIGHT_MAIN_LEVEL);
+          // console.log('fuel left cap>', FUEL_TANK_LEFT_MAIN_CAPACITY); // data in gallons
+          // console.log('fuel left quant >', FUEL_TANK_LEFT_MAIN_QUANTITY);
+          // console.log('fuel left level >', FUEL_TANK_LEFT_MAIN_LEVEL);
+          // console.log('fuel right cap>', FUEL_TANK_RIGHT_MAIN_CAPACITY);
+          // console.log('fuel right quant >', FUEL_TANK_RIGHT_MAIN_QUANTITY);
+          // console.log('fuel right level >', FUEL_TANK_RIGHT_MAIN_LEVEL);
           // simValues = values;
         }
       }
