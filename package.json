@@ -1,7 +1,7 @@
 {
   "name": "volando",
   "version": "0.1.0",
-  "description": "Nebula client",
+  "description": "The client for Nebula",
   "main": ".webpack/main",
   "private": true,
   "scripts": {
@@ -12,9 +12,7 @@
     "lint": "npx eslint src"
   },
   "keywords": [],
-  "author": {
-    "name": "Alex Lillo"
-  },
+  "author": "Nebula",
   "license": "UNLICENSED",
   "devDependencies": {
     "@electron-forge/cli": "^7.4.0",
