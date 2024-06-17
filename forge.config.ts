@@ -10,15 +10,15 @@ import { rendererConfig } from './webpack.renderer.config';
 
 const config: ForgeConfig = {
   packagerConfig: {
-    icon: './piregrine-icon',
+    icon: './nebula-icon',
   },
   rebuildConfig: {},
   makers: [
     {
       name: '@electron-forge/maker-squirrel',
       config: {
-        authors: 'Piregrine',
-        description: 'The MSFS client for Piregrine',
+        authors: 'Nebula',
+        description: 'The MSFS client for Nebula',
       },
     },
     // new MakerSquirrel({}),
