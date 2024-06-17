@@ -32,12 +32,12 @@ const config: ForgeConfig = {
       config: {
         repository: {
           owner: 'Alex Lillo',
-          name: 'nebula'
+          name: 'nebula',
         },
-        prerelease: true
-      }
-    }
-  ]
+        prerelease: true,
+      },
+    },
+  ],
 
   plugins: [
     new WebpackPlugin({
