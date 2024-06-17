@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, MenuItem } from 'electron';
 import { simConnect } from './simconnect/simconnect';
 import { getSimStatus, getSimValues } from './simconnect/connectToSim';
 import { authHandlers } from './ipcHandlers/auth/authHandlers';
@@ -21,7 +21,10 @@ const createWindow = (): void => {
     width: 800,
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
+      devTools: !app.isPackaged,
     },
+    // frame: false,
+    fullscreenable: false,
   });
 
   // and load the index.html of the app.

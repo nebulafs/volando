@@ -28,7 +28,6 @@ import { LoginResponse } from '../../api/auth';
 
 const styles = {
   center: {
-    height: '60vh',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -41,7 +40,7 @@ export const Login = () => {
   const [error, setError] = useState('');
   const { trySignIn, signIn } = useAuthActions();
 
-  const connnected = useAppSelector(selectSimStatus);
+  // const connnected = useAppSelector(selectSimStatus);
   const authStatus = useLoaderData() as Auth;
 
   const handleClick = () => setShow(!show);
@@ -115,7 +114,7 @@ export const Login = () => {
         display="flex"
         flexDirection="column"
         justifyContent="center"
-        css={{ minHeight: '100vh' }}
+        mt={8}
         w="90%"
       >
         <Box w="100%" bg="blue.900" p={8} borderRadius={8}>
@@ -154,7 +153,7 @@ export const Login = () => {
               type="submit"
               disabled={isSubmitting}
             >
-              Sign in
+              Log in
             </Button>
             {error && (
               <Alert status="error">
