@@ -73,7 +73,7 @@ export const RecorderButton = () => {
         const values = await window.api.flightSubmit();
         return {
           ...values,
-          aircraftId: lockedPlane.id,
+          aircraftId: lockedPlane ? lockedPlane.id : null,
           assignmentId,
         };
       })();
@@ -93,7 +93,7 @@ export const RecorderButton = () => {
     } catch (error) {
       console.log(error);
       const e = error as any;
-      handleError(error.data.code);
+      // handleError(error.data.code);
     }
   };
 
