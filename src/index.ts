@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, MenuItem } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import { simConnect } from './simconnect/simconnect';
 import { getSimStatus, getSimValues } from './simconnect/connectToSim';
 import { authHandlers } from './ipcHandlers/auth/authHandlers';

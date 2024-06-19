@@ -19,6 +19,7 @@ const config: ForgeConfig = {
       config: {
         authors: 'Nebula',
         description: 'The MSFS client for Nebula',
+        setupIcon: './nebula-icon.ico',
       },
     },
     // new MakerSquirrel({}),
