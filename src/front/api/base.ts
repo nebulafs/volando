@@ -4,13 +4,8 @@ import { store } from '../store';
 import { getThemOutOfHere, setServerOffline } from '../features/app/appSlice';
 import { requestNewToken } from './auth';
 
-const isDev = () => {
-  return process.env['WEBPACK_SERVE'] === 'true';
-};
-
-export const BASE_URL = isDev
-  ? 'http://localhost:5000'
-  : 'https://api.nebulafs.com';
+export const BASE_URL = 'https://api.nebulafs.com';
+// export const BASE_URL = 'http://localhost:5000';
 
 export const base = axios.create({
   baseURL: `${BASE_URL}/api`,
