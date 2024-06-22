@@ -96,6 +96,7 @@ export const RecorderButton = () => {
         position: 'top',
       });
       queryClient.invalidateQueries();
+      setIsValidating(false);
     } catch (error) {
       console.log(error);
       const e = error as any;
