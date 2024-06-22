@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Button, Flex, Spinner, useToast } from '@chakra-ui/react';
+import { delay } from 'lodash';
+import { useQueryClient } from '@tanstack/react-query';
+
 import {
   selectAssignment,
   selectLockedPlane,
@@ -12,7 +15,6 @@ import {
   validateSimData,
 } from '../../../../../api/assignments';
 import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
-import { useQueryClient } from '@tanstack/react-query';
 import {
   RecordedFlight,
   ValidateSimDataPayload,
@@ -44,7 +46,9 @@ export const RecorderButton = () => {
     try {
       const response = await validateSimData(values);
       if (response.status !== 200) {
-        throw new Error('Values do not match');
+        delay(() => {
+          throw new Error('Values do not match');
+        }, 1000);
       }
     } catch (error) {
       console.log(error);
@@ -53,6 +57,7 @@ export const RecorderButton = () => {
         status: 'error',
         duration: 8000,
         isClosable: true,
+        position: 'top',
       });
       setIsValidating(false);
       return;
@@ -88,6 +93,7 @@ export const RecorderButton = () => {
         status: 'success',
         duration: 2000,
         isClosable: true,
+        position: 'top',
       });
       queryClient.invalidateQueries();
     } catch (error) {
