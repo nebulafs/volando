@@ -46,9 +46,10 @@ export const Login = () => {
   const handleClick = () => setShow(!show);
 
   useEffect(() => {
+    debugger;
     if (authStatus && authStatus.isAuth && authStatus.userId) {
       const data: LoginResponse = {
-        accessToken: authStatus.token,
+        accessToken: authStatus.accessToken,
         refreshToken: authStatus.refreshToken,
         id: authStatus.userId,
         user: {},

@@ -18,7 +18,7 @@ const schema = {
     type: 'boolean',
     default: false,
   },
-  token: {
+  accessToken: {
     type: 'string',
   },
   refreshToken: {

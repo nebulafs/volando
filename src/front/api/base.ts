@@ -13,8 +13,8 @@ export const base = axios.create({
 
 base.interceptors.request.use(
   async (config) => {
-    const token = readToken();
-    config.headers.Authorization = `Bearer ${token}`;
+    const accessToken = readToken();
+    config.headers.Authorization = `Bearer ${accessToken}`;
 
     return config;
   },
@@ -49,7 +49,7 @@ base.interceptors.response.use(
 
         const response = await requestNewToken(data);
         const { accessToken, refreshToken } = response.data;
-        localStorage.setItem('token', accessToken);
+        localStorage.setItem('accessToken', accessToken);
         localStorage.setItem('refreshToken', refreshToken);
         error.config.headers.Authorization = `Bearer ${accessToken}`;
         return base(error.config);

@@ -41,6 +41,7 @@ export const useAuthActions = () => {
       dispatch(appStateSignIn(data.id));
       // mark BE as user is authed
       window.api.setIsAuth(true);
+      window.api.setUserId(data.id);
       setAuth(true);
       navigate(screenroutes.DASHBOARD);
     } catch (error) {

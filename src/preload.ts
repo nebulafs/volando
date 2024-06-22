@@ -7,9 +7,10 @@ const API = {
   simStatus: () => ipcRenderer.invoke('simStatus'),
   values: () => ipcRenderer.invoke('sendValues'),
   setIsAuth: (isAuth: boolean) => ipcRenderer.send('setIsAuth', isAuth),
-  setToken: (token: string) => ipcRenderer.send('setToken', token),
+  setAccessToken: (token: string) => ipcRenderer.send('setAccessToken', token),
   setRefreshToken: (token: string) =>
     ipcRenderer.send('setRefreshToken', token),
+  setUserId: (id: string) => ipcRenderer.send('setUserId', id),
   getAuth: () => ipcRenderer.invoke('getAuth'),
   flightRecord: () => ipcRenderer.invoke('flightRecord'),
   flightSubmit: () => ipcRenderer.invoke('flightSubmit'),

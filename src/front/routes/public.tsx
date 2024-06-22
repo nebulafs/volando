@@ -1,8 +1,6 @@
-import { RouteObject, redirect } from 'react-router-dom';
+import { RouteObject } from 'react-router-dom';
 import { ErrorPage } from '../ErrorPage';
 import { Landing } from '../features/landing';
-import { screenroutes } from './screenroutes';
-import { store } from '../store';
 import { Offline } from '../features/offline/Offline';
 // import { Register } from "../features/register";
 
