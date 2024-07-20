@@ -21,7 +21,7 @@ export async function tryConnect() {
 
   api.connect({
     retries: Infinity,
-    retryInterval: 5,
+    retryInterval: 10,
     autoReconnect: true,
     onConnect: connectToSim,
     onRetry: (_retries: number, interval: number) => {
