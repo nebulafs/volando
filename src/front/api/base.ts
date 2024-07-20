@@ -31,7 +31,6 @@ base.interceptors.response.use(
       try {
         // prepare data
         const rT = localStorage.getItem('refreshToken');
-        console.log('refresh token > ', rT);
         const { app } = store.getState();
 
         // check it exists
