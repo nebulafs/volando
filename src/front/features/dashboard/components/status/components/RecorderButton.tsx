@@ -106,6 +106,7 @@ export const RecorderButton = () => {
 
   const handleResetFlight = () => {
     window.api.flightReset();
+    setIsValidating(false);
   };
 
   // the states
@@ -114,7 +115,7 @@ export const RecorderButton = () => {
     return (
       <Button
         colorScheme="yellow"
-        mt={4}
+        mt={1}
         variant="solid"
         onClick={handleStartRecording}
         rightIcon={isValidating && <Spinner size="sm" />}
