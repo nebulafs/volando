@@ -139,7 +139,7 @@ export const PreFlight = () => {
 
             return (
               <Box key={key} sx={styles.preFlightWrapper}>
-                <Grid templateColumns="repeat(3, 1fr)" gap={6}>
+                <Grid templateColumns="repeat(3, 1fr)" gap={2}>
                   <GridItem>
                     <SimpleGrid columns={2}>
                       <GridItem>
