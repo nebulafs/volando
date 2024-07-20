@@ -35,20 +35,6 @@ export const getSimValues = () => simValues;
 export const getSimStatus = () => stateService.getSnapshot().value;
 
 async function connectToSim() {
-  // eslint-disable-next-line no-constant-condition
-  // while (true) {
-  //   try {
-  //     const { CAMERA_STATE: camera } = await api.get(`CAMERA_STATE`);
-  //     console.log(camera);
-  //     break;
-  //   } catch (error) {
-  //     console.log(error);
-  //     console.log('waiting...');
-  //     await timer(2000);
-  //   }
-  // }
-
-  // await timer(10000);
   stateService.send('CONNECT');
 
   const valuesOff = api.schedule(
