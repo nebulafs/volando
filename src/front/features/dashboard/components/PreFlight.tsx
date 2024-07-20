@@ -14,7 +14,6 @@ import {
   Text,
   useToast,
 } from '@chakra-ui/react';
-import { CSSProperties } from '@emotion/serialize';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -28,20 +27,10 @@ import { Assignment } from '../../../types/assignments';
 import { useAppDispatch } from '../../../store';
 import { setAssignment } from '../../app/appSlice';
 import { getPlaneModelById } from '../../../api/planes';
-import { getCompanyByBaseId, getCompanyById } from '../../../api/companies';
+import { getCompanyByBaseId } from '../../../api/companies';
 import { LockedPlane } from './lockedPlane/LockedPlane';
 
 dayjs.extend(relativeTime);
-
-const styles: Record<string, CSSProperties> = {
-  preFlightWrapper: {
-    padding: 4,
-    borderRadius: '8px',
-    background: '#2A4365',
-    marginTop: 4,
-    // maxWidth: '600px',
-  },
-};
 
 export const PreFlight = () => {
   const toast = useToast();
@@ -121,7 +110,7 @@ export const PreFlight = () => {
     <Box p={4}>
       <Heading size="md">Your assignments</Heading>
       {!preFlightQuery.data.data.length ? (
-        <Alert status="info" mt={4}>
+        <Alert status="info" mt={2}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
           <Button
@@ -138,7 +127,7 @@ export const PreFlight = () => {
             const expires = dayjs(assignment.expires).fromNow();
 
             return (
-              <Box key={key} sx={styles.preFlightWrapper}>
+              <Box key={key} p={4} mt={1} background="#2A4365" borderRadius={8}>
                 <Grid templateColumns="repeat(3, 1fr)" gap={2}>
                   <GridItem>
                     <SimpleGrid columns={2}>

@@ -41,9 +41,9 @@ export const UserData = () => {
 
   return (
     <>
-      <Flex p={4} mb={2}>
+      <Flex mb={2} px={4}>
         <Box>
-          <Heading size="md">Goodie, {data.data.displayName}</Heading>
+          <Heading size="xs">Welcome, {data.data.displayName}</Heading>
           <Text>
             Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
           </Text>

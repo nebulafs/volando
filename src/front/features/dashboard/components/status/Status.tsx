@@ -1,12 +1,9 @@
-import { Alert, AlertTitle, Box, Text } from '@chakra-ui/react';
+import { Alert, AlertTitle, Box, Flex, Spacer, Text } from '@chakra-ui/react';
 import { selectSimStatus, selectSimValues } from '../../../app/appSlice';
 import { useAppSelector } from '../../../../store';
 import { RecorderButton } from './components/RecorderButton';
 
 const styles = {
-  wrapper: {
-    padding: 4,
-  },
   plane: {
     background: 'blue.500',
     padding: 4,
@@ -19,29 +16,32 @@ export const Status = () => {
 
   if (connnected === 'idle') {
     return (
-      <Box sx={styles.wrapper}>
+      <Box pt={2}>
         <Text>🔴 MSFS Not connected</Text>
       </Box>
     );
   }
 
   return (
-    <Box sx={styles.wrapper}>
+    <Box p={4}>
       <Alert status="info">
         <AlertTitle>🟢 Connected to MSFS</AlertTitle>
       </Alert>
-      <Box sx={styles.plane}>
-        <Text>
-          Current plane: <strong>{values.TITLE}</strong>
-        </Text>
-        <Text>
-          Status:{' '}
-          <strong>
-            {values.SIM_ON_GROUND === 0 ? 'Airborne' : 'On the ground'}
-          </strong>
-        </Text>
+      <Flex background="blue.500" p={4}>
+        <Box>
+          <Text>
+            Current plane: <strong>{values.TITLE}</strong>
+          </Text>
+          <Text>
+            Status:{' '}
+            <strong>
+              {values.SIM_ON_GROUND === 0 ? 'Airborne' : 'On the ground'}
+            </strong>
+          </Text>
+        </Box>
+        <Spacer />
         <RecorderButton />
-      </Box>
+      </Flex>
     </Box>
   );
 };
