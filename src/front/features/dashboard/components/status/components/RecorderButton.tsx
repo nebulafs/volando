@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Flex, Spinner, useToast } from '@chakra-ui/react';
 import { delay } from 'lodash';
 import { useQueryClient } from '@tanstack/react-query';
@@ -14,7 +14,6 @@ import {
   reportAssignmentPirep,
   validateSimData,
 } from '../../../../../api/assignments';
-import { useErrorHandler } from '../../../../../helpers/errorHandler/useErrorHandler';
 import {
   RecordedFlight,
   ValidateSimDataPayload,
@@ -23,7 +22,6 @@ import {
 export const RecorderButton = () => {
   const toast = useToast();
   const connected = useAppSelector(selectSimStatus);
-  const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
   const assignmentId = useAppSelector(selectAssignment);
   const lockedPlane = useAppSelector(selectLockedPlane);
@@ -64,12 +62,15 @@ export const RecorderButton = () => {
     }
 
     // if all good, continue and start recording
-    await window.api.flightRecord();
-    await window.api.setFuelWeight(lockedPlane.currentFuel);
+    window.api.flightRecord();
+    if (lockedPlane) {
+      window.api.setFuelWeight(lockedPlane.currentFuel);
+    }
 
     window.api.simStatus();
     window.api.values();
     setIsValidating(false);
+    return;
   };
 
   const handleSubmitRecording = async () => {
@@ -108,6 +109,13 @@ export const RecorderButton = () => {
     window.api.flightReset();
     setIsValidating(false);
   };
+
+  // cancel flight if the pilot crashes
+  useEffect(() => {
+    if (simValues.CRASH_FLAG !== 0) {
+      handleResetFlight();
+    }
+  }, [simValues]);
 
   // the states
 

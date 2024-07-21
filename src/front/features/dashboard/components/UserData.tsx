@@ -1,6 +1,5 @@
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { getUser } from '../../../api/user';
-import { numberFormat } from '../../../helpers/currency';
 import {
   Box,
   Button,
@@ -10,7 +9,11 @@ import {
   Spacer,
   Text,
 } from '@chakra-ui/react';
+
+import { getUser } from '../../../api/user';
+import { numberFormat } from '../../../helpers/currency';
 import { useAuthActions } from '../../app/appHooks';
+import Pin from '../../../assets/icons/pin.svg';
 
 export const UserData = () => {
   const { logOut } = useAuthActions();
@@ -18,6 +21,13 @@ export const UserData = () => {
     queryKey: ['user'],
     queryFn: getUser,
   });
+  const [isPinned, setIsPinned] = useState(false);
+
+  const handlePinToTop = () => setIsPinned(!isPinned);
+
+  useEffect(() => {
+    window.api.pinToTop(isPinned);
+  }, [isPinned]);
 
   const handleLogout = () => {
     logOut();
@@ -49,7 +59,16 @@ export const UserData = () => {
           </Text>
         </Box>
         <Spacer />
-
+        <Box>
+          <Button
+            variant={isPinned ? 'solid' : 'outline'}
+            onClick={handlePinToTop}
+            colorScheme="teal"
+            mr={4}
+          >
+            <img src={Pin} alt="Pin to top" width={20} />
+          </Button>
+        </Box>
         <Button variant="solid" onClick={handleLogout}>
           Log out
         </Button>

@@ -14,7 +14,7 @@ if (require('electron-squirrel-startup')) {
   app.quit();
 }
 
-const createWindow = (): void => {
+const createWindow = () => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     height: 600,
@@ -37,6 +37,7 @@ const createWindow = (): void => {
 
   // Connect to MSFS
   simConnect();
+  return mainWindow;
 };
 
 // This method will be called when Electron has finished
@@ -46,9 +47,13 @@ app.on('ready', () => {
   // register the channels to communicate with the rendered
   ipcMain.handle('sendValues', getSimValues);
   ipcMain.handle('simStatus', getSimStatus);
+
   authHandlers();
   flightHandlers();
-  createWindow();
+  const window = createWindow();
+  ipcMain.on('pinToTop', (_, status) =>
+    window.setAlwaysOnTop(status, 'normal')
+  );
 });
 
 // Quit when all windows are closed, except on macOS. There, it's common

@@ -20,6 +20,7 @@ declare global {
       flightReset: () => void;
       clearStore: () => void;
       setFuelWeight: (fuel: number) => void;
+      pinToTop: (status: boolean) => void;
     };
   }
 }

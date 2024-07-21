@@ -3,13 +3,6 @@ import { selectSimStatus, selectSimValues } from '../../../app/appSlice';
 import { useAppSelector } from '../../../../store';
 import { RecorderButton } from './components/RecorderButton';
 
-const styles = {
-  plane: {
-    background: 'blue.500',
-    padding: 4,
-  },
-};
-
 export const Status = () => {
   const connnected = useAppSelector(selectSimStatus);
   const values = useAppSelector(selectSimValues);

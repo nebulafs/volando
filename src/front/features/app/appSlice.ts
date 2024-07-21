@@ -2,12 +2,13 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk, RootState } from '../../store';
 import { ServerStatus } from '../../types/app';
 import { Plane } from '../../types/planes';
+import { SimValues } from '../../types/simconnect';
 
 interface AppState {
   signedIn: boolean;
   ready: boolean;
   status: string;
-  simValues: Record<string, number | string>;
+  simValues: SimValues;
   userId: string | null;
   assignment: string | null;
   lockedPlane: Plane | null;
