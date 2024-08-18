@@ -1,9 +1,9 @@
-import { AppThunk } from '../../store';
-import { readToken } from '../auth/helpers/storage';
-import { fetchCompanies } from '../companies/companiesSlice';
-import { fetchPlaneModels } from '../planes/planesSlice';
+// import { AppThunk } from '../../store';
+// import { readToken } from '../auth/helpers/storage';
+// import { fetchCompanies } from '../companies/companiesSlice';
+// import { fetchPlaneModels } from '../planes/planesSlice';
 // import { fetchUser } from "../user/userSlice";
-import { appStateSignIn, setAppReady } from './appSlice';
+// import { appStateSignIn, setAppReady } from './appSlice';
 
 // export const appInit = (): AppThunk => async (dispatch) => {
 //   dispatch({ type: 'APP_INIT' });
