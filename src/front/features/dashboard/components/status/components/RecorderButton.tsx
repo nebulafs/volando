@@ -51,7 +51,7 @@ export const RecorderButton = () => {
     } catch (error) {
       console.log(error);
       toast({
-        title: 'Plane or location do not match',
+        title: error.data.message,
         status: 'error',
         duration: 8000,
         isClosable: true,
@@ -100,7 +100,14 @@ export const RecorderButton = () => {
       setIsValidating(false);
     } catch (error) {
       console.log(error);
-      const e = error as any;
+      toast({
+        title: error.data.message,
+        status: 'error',
+        duration: 8000,
+        isClosable: true,
+        position: 'top',
+      });
+      // const e = error as any;
       // handleError(error.data.code);
     }
   };
