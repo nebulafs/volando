@@ -55,7 +55,7 @@ export const UserData = () => {
         <Box>
           <Heading size="xs">Welcome, {data.data.displayName}</Heading>
           <Text>
-            Balance: v${numberFormat.format(data.data.Wallet[0].amount)}
+            Balance: v{numberFormat.format(data.data.Wallet[0].amount)}
           </Text>
         </Box>
         <Spacer />
