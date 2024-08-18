@@ -18,6 +18,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
+import packageData from '../../../../../package.json';
 import {
   cancelAssignment,
   getPilotAssignments,
@@ -201,6 +202,9 @@ export const PreFlight = () => {
         </>
       )}
       <LockedPlane />
+      <Text mt={2} color="gray.500">
+        version {packageData.version}
+      </Text>
     </Box>
   );
 };
