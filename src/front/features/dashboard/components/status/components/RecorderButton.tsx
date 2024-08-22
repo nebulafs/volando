@@ -48,6 +48,10 @@ export const RecorderButton = () => {
           throw new Error('Values do not match');
         }, 1000);
       }
+      window.api.logToFile('CLIENT _ setting fuel');
+      if (lockedPlane) {
+        await window.api.setFuelWeight(lockedPlane.currentFuel);
+      }
     } catch (error) {
       console.log(error);
       toast({
@@ -61,11 +65,9 @@ export const RecorderButton = () => {
       return;
     }
 
+    window.api.logToFile('CLIENT _ start recording');
     // if all good, continue and start recording
     window.api.flightRecord();
-    if (lockedPlane) {
-      window.api.setFuelWeight(lockedPlane.currentFuel);
-    }
 
     window.api.simStatus();
     window.api.values();

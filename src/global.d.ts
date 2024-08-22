@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Auth } from './types/auth';
 import { RecordedFlight } from './types/flight';
-export {};
 
 declare global {
   module '*.scss';
@@ -21,6 +20,7 @@ declare global {
       clearStore: () => void;
       setFuelWeight: (fuel: number) => void;
       pinToTop: (status: boolean) => void;
+      logToFile: (message: string) => void;
     };
   }
 }

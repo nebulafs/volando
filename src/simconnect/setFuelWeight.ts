@@ -1,3 +1,4 @@
+import { logToFile } from '../utils/logger';
 import { api } from './connectToSim';
 
 const replaceCapacityLevel = (tank: string) =>
@@ -67,6 +68,10 @@ export const setFuelWeight = async (fuel: number) => {
    * Iterate all tanks and add to the map those that
    * have some capaticy
    */
+  console.log('the tanks', fuelCapacity);
+  logToFile('fuel capacity');
+  logToFile(JSON.stringify(fuelCapacity));
+
   for (const tank in fuelCapacity) {
     if (fuelCapacity[tank] !== 0) {
       fuelTanks.push({
@@ -80,6 +85,7 @@ export const setFuelWeight = async (fuel: number) => {
   // set the values
   fuelTanks.map((tank) => {
     const galPerTank = lbsToGal(fuel) / 2;
+    logToFile(`adding ${galPerTank} gal to each tank`);
     api.set(replaceCapacityQuantity(tank.name), galPerTank);
   });
 

@@ -2,22 +2,14 @@ import { Action, configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
 import appReducer from './features/app/appSlice';
-// import airportsReducer from "./features/airports/airportsSlice";
 import planesReducer from './features/planes/planesSlice';
-// import assignmentsReducer from "./features/assignments/assignmentsSlice";
-// import userReducer from "./features/user/userSlice";
-// import logsReducer from "./features/flyLogs/logsSlice";
 import companiesReducer from './features/companies/companiesSlice';
 
 export const store = configureStore({
   reducer: {
-    // airports: airportsReducer,
     app: appReducer,
-    // assignments: assignmentsReducer,
     companies: companiesReducer,
-    // logs: logsReducer,
     planes: planesReducer,
-    // user: userReducer,
   },
 });
 

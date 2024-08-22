@@ -13,14 +13,14 @@ import {
 import { OfflineCheck } from './features/offline/OfflineCheck';
 
 const Root = () => {
-  console.log(window.location.href);
+  // console.log(window.location.href);
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectSimStatus);
   const getValues = async () => {
     if (status === 'idle') return;
 
     const response = await window.api.values();
-    console.log(response);
+    // console.log(response);
     dispatch(setSimValues(response));
   };
 
