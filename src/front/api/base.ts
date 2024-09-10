@@ -5,7 +5,6 @@ import { getThemOutOfHere, setServerOffline } from '../features/app/appSlice';
 import { requestNewToken } from './auth';
 
 export const BASE_URL = 'https://api.nebulafs.com';
-// export const BASE_URL = 'http://localhost:5000';
 
 export const base = axios.create({
   baseURL: `${BASE_URL}/api`,
@@ -15,6 +14,7 @@ base.interceptors.request.use(
   async (config) => {
     const accessToken = readToken();
     config.headers.Authorization = `Bearer ${accessToken}`;
+    config.headers.apiToken = window.env.API_TOKEN;
 
     return config;
   },

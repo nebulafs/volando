@@ -1,3 +1,6 @@
+// Load environment variables from .env file
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+require('dotenv').config();
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { simConnect } from './simconnect/simconnect';
 import { getSimStatus, getSimValues } from './simconnect/connectToSim';

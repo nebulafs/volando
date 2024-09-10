@@ -23,3 +23,8 @@ const API = {
 };
 
 contextBridge.exposeInMainWorld('api', API);
+contextBridge.exposeInMainWorld('env', {
+  BASE_URL_PROD: process.env.BASE_URL_PROD,
+  BASE_URL: process.env.BASE_URL,
+  API_TOKEN: process.env.API_TOKEN,
+});

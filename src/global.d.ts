@@ -22,6 +22,11 @@ declare global {
       pinToTop: (status: boolean) => void;
       logToFile: (message: string) => void;
     };
+    env: {
+      API_TOKEN: string;
+      BASE_URL: string;
+      BASE_URL_PROD: string;
+    };
   }
 }
 
