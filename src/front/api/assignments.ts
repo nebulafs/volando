@@ -8,8 +8,14 @@ export const getPilotAssignments = () =>
 export const cancelAssignment = async (id: string) =>
   await base.delete(`/assignments/v1/assignment/${id}/cancel`);
 
+interface PirepResponse {
+  assignedXP: number;
+  newXP: number;
+  hasLevelUp: boolean;
+}
+
 export const reportAssignmentPirep = async (data: RecordedFlight) =>
-  await base.post(`/assignments/v1/assignment/pirep`, data);
+  await base.post<PirepResponse>(`/assignments/v1/assignment/pirep`, data);
 
 export const validateSimData = async (data: ValidateSimDataPayload) =>
   await base.post('/assignments/v1/assignment/validate', data);
