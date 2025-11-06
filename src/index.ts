@@ -51,6 +51,13 @@ app.on('ready', () => {
   // register the channels to communicate with the rendered
   ipcMain.handle('sendValues', getSimValues);
   ipcMain.handle('simStatus', getSimStatus);
+  ipcMain.handle('getApiToken', () => process.env.API_TOKEN); // Secure API token access
+  ipcMain.handle('getBaseUrl', () => {
+    // Use BASE_URL_PROD in production, BASE_URL in development, with fallback
+    return app.isPackaged 
+      ? process.env.BASE_URL_PROD || 'https://api.nebulafs.com'
+      : process.env.BASE_URL || process.env.BASE_URL_PROD || 'https://api.nebulafs.com';
+  }); // Secure base URL access
   ipcMain.on('logToFile', (_, message) => logToFile(message));
 
   authHandlers();

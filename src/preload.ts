@@ -12,6 +12,8 @@ const API = {
     ipcRenderer.send('setRefreshToken', token),
   setUserId: (id: string) => ipcRenderer.send('setUserId', id),
   getAuth: () => ipcRenderer.invoke('getAuth'),
+  getApiToken: () => ipcRenderer.invoke('getApiToken'), // Added for secure API token access
+  getBaseUrl: () => ipcRenderer.invoke('getBaseUrl'), // Added for secure base URL access
   flightRecord: () => ipcRenderer.invoke('flightRecord'),
   flightSubmit: () => ipcRenderer.invoke('flightSubmit'),
   flightComplete: () => ipcRenderer.invoke('flightComplete'),
@@ -23,8 +25,3 @@ const API = {
 };
 
 contextBridge.exposeInMainWorld('api', API);
-contextBridge.exposeInMainWorld('env', {
-  BASE_URL_PROD: process.env.BASE_URL_PROD,
-  BASE_URL: process.env.BASE_URL,
-  API_TOKEN: process.env.API_TOKEN,
-});

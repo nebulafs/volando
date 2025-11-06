@@ -4,17 +4,39 @@ import { store } from '../store';
 import { getThemOutOfHere, setServerOffline } from '../features/app/appSlice';
 import { requestNewToken } from './auth';
 
-export const BASE_URL = 'https://api.nebulafs.com';
+// Create axios instance without a fixed baseURL
+export const base = axios.create();
 
-export const base = axios.create({
-  baseURL: `${BASE_URL}/api`,
-});
+// Set up a request interceptor to dynamically set the base URL
+base.interceptors.request.use(
+  async (config) => {
+    // Get the base URL from main process
+    const baseUrl = await window.api.getBaseUrl();
+    // If the URL is already absolute, don't modify it
+    if (!config.url?.startsWith('http')) {
+      config.baseURL = `${baseUrl}/api`;
+    }
+
+    const accessToken = readToken();
+    config.headers.Authorization = `Bearer ${accessToken}`;
+    const apiToken = await window.api.getApiToken(); // Get API token via IPC
+    if (apiToken) {
+      config.headers.apiToken = apiToken;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
 base.interceptors.request.use(
   async (config) => {
     const accessToken = readToken();
     config.headers.Authorization = `Bearer ${accessToken}`;
-    config.headers.apiToken = window.env.API_TOKEN;
+    const apiToken = await window.api.getApiToken(); // Get API token via IPC
+    if (apiToken) {
+      config.headers.apiToken = apiToken;
+    }
 
     return config;
   },

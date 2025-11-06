@@ -13,6 +13,8 @@ declare global {
       setRefreshToken: (token: string) => void;
       setUserId: (id: string) => void;
       getAuth: () => Auth;
+      getApiToken: () => Promise<string | undefined>; // Added for secure API token access
+      getBaseUrl: () => Promise<string>; // Added for secure base URL access
       flightRecord: () => void;
       flightSubmit: () => RecordedFlight;
       flightComplete: () => void;
@@ -21,11 +23,6 @@ declare global {
       setFuelWeight: (fuel: number) => void;
       pinToTop: (status: boolean) => void;
       logToFile: (message: string) => void;
-    };
-    env: {
-      API_TOKEN: string;
-      BASE_URL: string;
-      BASE_URL_PROD: string;
     };
   }
 }
