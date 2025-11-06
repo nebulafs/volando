@@ -126,6 +126,7 @@ export const RecorderButton = () => {
   // the states
 
   if (connected === 'ready') {
+    // Only show the start button if the user has an assignment
     return (
       <Button
         colorScheme="yellow"
@@ -133,8 +134,9 @@ export const RecorderButton = () => {
         variant="solid"
         onClick={handleStartRecording}
         rightIcon={isValidating && <Spinner size="sm" />}
+        isDisabled={!assignmentId} // Disable button if no assignment
       >
-        Start flight
+        {assignmentId ? 'Start flight' : 'Get an assignment first'}
       </Button>
     );
   }
