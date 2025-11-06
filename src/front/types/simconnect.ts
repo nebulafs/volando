@@ -89,4 +89,8 @@ export interface SimValues {
   // Time values (in seconds)
   LOCAL_TIME?: number;         // Local time at aircraft location in seconds
   TIME_ZONE_OFFSET?: number;   // Time zone offset in seconds
+  ZULU_TIME?: number;          // Time in seconds since midnight UTC (0-86399)
+  ZULU_DAY_OF_MONTH?: number;  // Day of month in ZULU time
+  ZULU_MONTH_OF_YEAR?: number; // Month of year in ZULU time
+  ZULU_YEAR?: number;          // Year in ZULU time
 }
