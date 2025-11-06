@@ -244,6 +244,8 @@ https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Varia
 
 ## Time Values
 
+https://docs.flightsimulator.com/flighting/html/Programming_Tools/Environment_Variables.htm
+
 ### LOCAL TIME
 
 - **Type**: Float
