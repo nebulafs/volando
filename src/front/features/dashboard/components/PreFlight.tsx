@@ -19,18 +19,16 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
 import packageData from '../../../../../package.json';
-import {
-  cancelAssignment,
-  getPilotAssignments,
-} from '../../../api/assignments';
-import { numberFormat } from '../../../helpers/currency';
-import { Assignment } from '../../../types/assignments';
-import { useAppDispatch } from '../../../store';
-import { setAssignment } from '../../app/appSlice';
-import { getPlaneModelById } from '../../../api/planes';
-import { getCompanyByBaseId } from '../../../api/companies';
+import { cancelAssignment, getPilotAssignments } from '@api/assignments';
+import { numberFormat } from '@helpers/currency';
+import { useAppDispatch } from '@store';
+import { setAssignment } from '@features/app/appSlice';
+import { getPlaneModelById } from '@api/planes';
+import { getCompanyByBaseId } from '@api/companies';
 import { LockedPlane } from './lockedPlane/LockedPlane';
+import { Assignment } from '@/front/types/assignments';
 
+// eslint-disable-next-line import/no-named-as-default-member
 dayjs.extend(relativeTime);
 
 export const PreFlight = () => {
@@ -47,31 +45,43 @@ export const PreFlight = () => {
   const planeModel = useQuery({
     queryKey: ['planeModel', preFlightQuery],
     queryFn: () => {
-      const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+      const firstAssignment = preFlightQuery.data?.data?.find(
+        (assignment) => assignment !== null
+      );
       if (firstAssignment) {
         return getPlaneModelById(firstAssignment.planeModelId);
       }
       throw new Error('No valid assignment found');
     },
-    enabled: !!(preFlightQuery.data?.data && preFlightQuery.data.data.some(assignment => assignment !== null)),
+    enabled: !!(
+      preFlightQuery.data?.data &&
+      preFlightQuery.data.data.some((assignment) => assignment !== null)
+    ),
   });
 
   const company = useQuery({
     queryKey: ['company', preFlightQuery],
     queryFn: () => {
-      const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+      const firstAssignment = preFlightQuery.data?.data?.find(
+        (assignment) => assignment !== null
+      );
       if (firstAssignment) {
         return getCompanyByBaseId(firstAssignment.companyBaseId);
       }
       throw new Error('No valid assignment found');
     },
-    enabled: !!(preFlightQuery.data?.data && preFlightQuery.data.data.some(assignment => assignment !== null)),
+    enabled: !!(
+      preFlightQuery.data?.data &&
+      preFlightQuery.data.data.some((assignment) => assignment !== null)
+    ),
   });
 
   // get the assignment
   useEffect(() => {
     if (preFlightQuery.isLoading || preFlightQuery.isError) return;
-    const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+    const firstAssignment = preFlightQuery.data?.data?.find(
+      (assignment) => assignment !== null
+    );
     const id = firstAssignment?.id;
     if (id) {
       dispatch(setAssignment(id));
@@ -122,7 +132,9 @@ export const PreFlight = () => {
   return (
     <Box p={4}>
       <Heading size="md">Your assignments</Heading>
-      {!preFlightQuery.data.data || preFlightQuery.data.data.filter((a: Assignment | null) => a !== null).length === 0 ? (
+      {!preFlightQuery.data.data ||
+      preFlightQuery.data.data.filter((a: Assignment | null) => a !== null)
+        .length === 0 ? (
         <Alert status="info" mt={2}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
@@ -142,7 +154,13 @@ export const PreFlight = () => {
               const expires = dayjs(assignment.expires).fromNow();
 
               return (
-                <Box key={key} p={4} mt={1} background="#2A4365" borderRadius={8}>
+                <Box
+                  key={key}
+                  p={4}
+                  mt={1}
+                  background="#2A4365"
+                  borderRadius={8}
+                >
                   <Grid templateColumns="repeat(3, 1fr)" gap={2}>
                     <GridItem>
                       <SimpleGrid columns={2}>

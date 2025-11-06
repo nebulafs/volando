@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { useLoaderData } from 'react-router-dom';
 import {
   VStack,
   FormControl,
@@ -11,20 +12,16 @@ import {
   Box,
   Alert,
   AlertIcon,
-  Divider,
   Container,
   Heading,
 } from '@chakra-ui/react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 
-import { ILogin } from '../../types/auth';
 import { useAuthActions } from '../app/appHooks';
-import { useAppSelector } from '../../store';
-import { selectSimStatus } from '../app/appSlice';
-import { useLoaderData } from 'react-router-dom';
-import { Auth } from '../../../types/auth';
-import { LoginResponse } from '../../api/auth';
+import { Auth } from '@/types/auth';
+import { LoginResponse } from '@/front/api/auth';
+import { ILogin } from '@/front/types/auth';
 
 const styles = {
   center: {

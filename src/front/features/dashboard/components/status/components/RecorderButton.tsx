@@ -3,21 +3,18 @@ import { Button, Flex, Spinner, useToast } from '@chakra-ui/react';
 import { delay } from 'lodash';
 import { useQueryClient } from '@tanstack/react-query';
 
+import { useAppSelector } from '@/front/store';
 import {
   selectAssignment,
   selectLockedPlane,
   selectSimStatus,
   selectSimValues,
-} from '../../../../app/appSlice';
-import { useAppSelector } from '../../../../../store';
+} from '@/front/features/app/appSlice';
+import { RecordedFlight, ValidateSimDataPayload } from '@/types/flight';
 import {
   reportAssignmentPirep,
   validateSimData,
-} from '../../../../../api/assignments';
-import {
-  RecordedFlight,
-  ValidateSimDataPayload,
-} from '../../../../../../types/flight';
+} from '@/front/api/assignments';
 
 export const RecorderButton = () => {
   const toast = useToast();

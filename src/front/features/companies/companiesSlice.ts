@@ -1,11 +1,11 @@
+import { base } from '@/front/api/base';
+import { RootState } from '@/front/store';
+import { Company } from '@/front/types/companies';
 import {
   ActionReducerMapBuilder,
   createAsyncThunk,
   createSlice,
 } from '@reduxjs/toolkit';
-import type { RootState } from '../../store';
-import { Company } from '../../types/companies';
-import { base } from '../../api/base';
 
 // Define a type for the slice state
 interface CompaniesState {
@@ -33,13 +33,13 @@ export const companiesSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder: ActionReducerMapBuilder<CompaniesState>) => {
-    builder.addCase(fetchCompanies.rejected, (state) => {
+    (builder.addCase(fetchCompanies.rejected, (state) => {
       state.loading = 'error';
     }),
       builder.addCase(fetchCompanies.fulfilled, (state, action) => {
         state.list = action.payload;
         state.loading = 'finished';
-      });
+      }));
   },
 });
 

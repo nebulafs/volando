@@ -3,18 +3,34 @@
     "jsx": "react-jsx",
     "target": "ES6",
     "allowJs": true,
-    "module": "commonjs",
+    "module": "ESNext",
+    "moduleResolution": "node",
     "skipLibCheck": true,
     "esModuleInterop": true,
     "noImplicitAny": true,
     "sourceMap": true,
     "baseUrl": ".",
     "outDir": "dist",
-    "moduleResolution": "node",
     "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
     "paths": {
-      "*": ["node_modules/*"]
+      "@/*": ["src/*"],
+      "@front/*": ["src/front/*"],
+      "@api/*": ["src/front/api/*"],
+      "@components/*": ["src/front/components/*"],
+      "@features/*": ["src/front/features/*"],
+      "@hooks/*": ["src/front/hooks/*"],
+      "@types/*": ["src/front/types/*"],
+      "@utils/*": ["src/front/utils/*"],
+      "@helpers/*": ["src/front/helpers/*"],
+      "@assets/*": ["src/front/assets/*"],
+      "@store": ["src/front/store"],
+      "@theme": ["src/front/theme"],
+      "@simconnect/*": ["src/simconnect/*"],
+      "@ipc/*": ["src/ipcHandlers/*"],
+      "@main/*": ["src/*"]
     }
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "webpack.*.config.ts"]
 }

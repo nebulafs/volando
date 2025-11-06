@@ -10,10 +10,10 @@ import {
   Text,
 } from '@chakra-ui/react';
 
-import { getUser } from '../../../api/user';
-import { numberFormat } from '../../../helpers/currency';
 import { useAuthActions } from '../../app/appHooks';
 import Pin from '../../../assets/icons/pin.svg';
+import { getUser } from '@/front/api/user';
+import { numberFormat } from '@/front/helpers/currency';
 
 export const UserData = () => {
   const { logOut } = useAuthActions();

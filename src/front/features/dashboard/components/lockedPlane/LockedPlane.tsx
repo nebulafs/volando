@@ -2,16 +2,9 @@ import { CSSProperties, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
 
-import { getUserLockedPlanes } from '../../../../api/planes';
-import { setLockedPlane } from '../../../app/appSlice';
-import {
-  Box,
-  GridItem,
-  Heading,
-  SimpleGrid,
-  Spinner,
-  Text,
-} from '@chakra-ui/react';
+import { Box, GridItem, Heading, SimpleGrid, Text } from '@chakra-ui/react';
+import { getUserLockedPlanes } from '@/front/api/planes';
+import { setLockedPlane } from '@/front/features/app/appSlice';
 
 const styles: Record<string, CSSProperties> = {
   preFlightWrapper: {
@@ -39,7 +32,7 @@ export const LockedPlane = () => {
     if (plane && typeof plane === 'object') {
       dispatch(setLockedPlane(plane));
     }
-  }, [dispatch, lockedPlane]);
+  }, [dispatch, lockedPlane.data, lockedPlane.isFetching]);
 
   if (lockedPlane.isLoading) return null;
   if (lockedPlane.data.data === '') {

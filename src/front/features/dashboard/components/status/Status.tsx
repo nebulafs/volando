@@ -1,7 +1,11 @@
 import { Alert, AlertTitle, Box, Flex, Spacer, Text } from '@chakra-ui/react';
-import { selectSimStatus, selectSimValues } from '../../../app/appSlice';
-import { useAppSelector } from '../../../../store';
+
 import { RecorderButton } from './components/RecorderButton';
+import { useAppSelector } from '@/front/store';
+import {
+  selectSimStatus,
+  selectSimValues,
+} from '@/front/features/app/appSlice';
 
 export const Status = () => {
   const connnected = useAppSelector(selectSimStatus);
