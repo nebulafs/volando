@@ -2,9 +2,12 @@
 
 This document describes the Microsoft Flight Simulator simulation variables (SimVars) used in the Volando application. These values are read via SimConnect API to monitor flight status and capture flight data.
 
+https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variables.htm
+
 ## Camera State Values
 
 ### CAMERA_STATE
+
 - **Type**: Integer
 - **Description**: Returns the current camera state in the simulator
 - **Values**:
@@ -33,42 +36,49 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Aircraft Position and Navigation Values
 
 ### GPS POSITION LAT
+
 - **Type**: Float
 - **Description**: Current GPS latitude position
 - **Units**: Radians
 - **Usage**: Captured as start/end position for flight records
 
 ### GPS POSITION LON
+
 - **Type**: Float
 - **Description**: Current GPS longitude position
 - **Units**: Radians
 - **Usage**: Captured as start/end position for flight records
 
 ### PLANE_LATITUDE
+
 - **Type**: Float
 - **Description**: Latitude of the aircraft's current position
 - **Units**: Radians
 - **Usage**: Aircraft position tracking
 
 ### PLANE_LONGITUDE
+
 - **Type**: Float
 - **Description**: Longitude of the aircraft's current position
 - **Units**: Radians
 - **Usage**: Aircraft position tracking
 
 ### PLANE_TOUCHDOWN_LATITUDE
+
 - **Type**: Float
 - **Description**: Latitude where the aircraft last touched down
 - **Units**: Radians
 - **Usage**: Used to detect landing events when combined with parking brake check
 
 ### PLANE_TOUCHDOWN_LONGITUDE
+
 - **Type**: Float
 - **Description**: Longitude where the aircraft last touched down
 - **Units**: Radians
 - **Usage**: Used to detect landing events
 
 ### GPS GROUND SPEED
+
 - **Type**: Float
 - **Description**: Current ground speed of the aircraft
 - **Units**: Knots
@@ -77,18 +87,21 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Aircraft Status Values
 
 ### SIM ON GROUND
+
 - **Type**: Integer
 - **Description**: Indicates if the aircraft is on the ground
 - **Values**: 1 (on ground), 0 (in air)
 - **Usage**: Used for flight state detection
 
 ### CRASH_FLAG
+
 - **Type**: Integer
 - **Description**: Indicates if the aircraft has crashed
 - **Values**: 0 (no crash), non-zero (crashed)
 - **Usage**: Triggers flight reset when crash is detected
 
 ### BRAKE PARKING_POSITION
+
 - **Type**: Integer
 - **Description**: Parking brake position state
 - **Values**: 0 (released), 1 (engaged)
@@ -97,11 +110,13 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Aircraft Identification Values
 
 ### ATC_MODEL
+
 - **Type**: String
 - **Description**: ATC identification model of the aircraft
 - **Usage**: Used for aircraft identification in flight records
 
 ### TITLE
+
 - **Type**: String
 - **Description**: Title of the loaded aircraft
 - **Usage**: Used for flight data logging
@@ -109,102 +124,119 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Fuel System Values
 
 ### FUEL TOTAL QUANTITY WEIGHT
+
 - **Type**: Float
 - **Description**: Total fuel quantity in the aircraft
 - **Units**: Pounds
 - **Usage**: Captured at flight start/end for fuel consumption tracking
 
 ### FUEL TANK LEFT MAIN CAPACITY
+
 - **Type**: Float
 - **Description**: Capacity of the left main fuel tank
 - **Units**: Gallons
 - **Usage**: Fuel system monitoring
 
 ### FUEL TANK LEFT MAIN QUANTITY
+
 - **Type**: Float
 - **Description**: Current fuel quantity in the left main tank
 - **Units**: Gallons
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK RIGHT MAIN CAPACITY
+
 - **Type**: Float
 - **Description**: Capacity of the right main fuel tank
 - **Units**: Gallons
 - **Usage**: Fuel system monitoring
 
 ### FUEL TANK RIGHT MAIN QUANTITY
+
 - **Type**: Float
 - **Description**: Current fuel quantity in the right main tank
 - **Units**: Gallons
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK LEFT MAIN LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in the left main tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK RIGHT MAIN LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in the right main tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK CENTER LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in the center tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK CENTER2 LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in the second center tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK CENTER3 LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in the third center tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK EXTERNAL1 LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in external tank 1
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK EXTERNAL2 LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in external tank 2
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK LEFT AUX LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in left auxiliary tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK LEFT TIP LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in left tip tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK RIGHT AUX LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in right auxiliary tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ### FUEL TANK RIGHT TIP LEVEL
+
 - **Type**: Float
 - **Description**: Fuel level in right tip tank
 - **Units**: Percent (0-100)
 - **Usage**: Fuel level monitoring
 
 ## FUELSYSTEM_TANK_WEIGHT_1
+
 - **Type**: Float
 - **Description**: Fuel weight in tank 1
 - **Units**: Pounds
@@ -213,12 +245,14 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Time Values
 
 ### LOCAL TIME
+
 - **Type**: Float
 - **Description**: Local time at the aircraft's location
 - **Units**: Seconds
 - **Usage**: Used for flight time calculations in combination with TIME ZONE OFFSET
 
 ### TIME ZONE OFFSET
+
 - **Type**: Float
 - **Description**: Time zone offset from local time
 - **Units**: Seconds
@@ -227,6 +261,7 @@ This document describes the Microsoft Flight Simulator simulation variables (Sim
 ## Aircraft Behavior Values
 
 ### PLANE_TOUCHDOWN_NORMAL_VELOCITY
+
 - **Type**: Float
 - **Description**: Normal velocity at touchdown
 - **Units**: Feet per second
