@@ -1,4 +1,3 @@
-import { ipcMain } from 'electron';
 import { stateService } from '../../simconnect/state';
 import {
   clearFlightValues,
@@ -6,6 +5,10 @@ import {
   recordStartValues,
 } from '../../helpers/storeValues';
 import { setFuelWeight } from '../../simconnect/setFuelWeight';
+import {
+  registerValidatedHandler,
+  registerValidatedEvent,
+} from '../../utils/ipcValidation';
 
 const handleStartRecording = () => {
   console.log('🔴 recording in progress...');
@@ -30,9 +33,11 @@ const handleFlightReset = () => {
 };
 
 export const flightHandlers = () => {
-  ipcMain.handle('flightRecord', handleStartRecording);
-  ipcMain.handle('flightSubmit', handleSubmitRecording);
-  ipcMain.handle('flightComplete', handleFlightComplete);
-  ipcMain.handle('flightReset', handleFlightReset);
-  ipcMain.on('setFuelWeight', (_, fuel) => setFuelWeight(fuel));
+  registerValidatedHandler('flightRecord', () => handleStartRecording());
+  registerValidatedHandler('flightSubmit', () => handleSubmitRecording());
+  registerValidatedHandler('flightComplete', () => handleFlightComplete());
+  registerValidatedHandler('flightReset', () => handleFlightReset());
+  registerValidatedEvent('setFuelWeight', (_, fuel: number) =>
+    setFuelWeight(fuel)
+  );
 };

@@ -1,7 +1,9 @@
-import { ipcMain } from 'electron';
-import { store } from '../../store';
-import { Auth } from '../../types/auth';
-import { clearStore } from '../../helpers/storeValues';
+import { store } from '@/store';
+import {
+  registerValidatedHandler,
+  registerValidatedEvent,
+} from '../../utils/ipcValidation';
+import { Auth } from '@/types/auth';
 
 const setIsAuth = (isAuth: boolean) => store.set('isAuth', isAuth);
 const setAccessToken = (token: string) => store.set('accessToken', token);
@@ -22,10 +24,16 @@ const getAuth = (): Auth => {
 };
 
 export const authHandlers = () => {
-  ipcMain.on('setIsAuth', (_, isAuth) => setIsAuth(isAuth));
-  ipcMain.on('setAccessToken', (_, token) => setAccessToken(token));
-  ipcMain.on('setRefreshToken', (_, token) => setRefreshToken(token));
-  ipcMain.on('setUserId', (_, id) => setUserId(id));
-  ipcMain.handle('getAuth', getAuth);
-  ipcMain.handle('clearStore', clearStore);
+  registerValidatedEvent('setIsAuth', (_, isAuth: boolean) =>
+    setIsAuth(isAuth)
+  );
+  registerValidatedEvent('setAccessToken', (_, token: string) =>
+    setAccessToken(token)
+  );
+  registerValidatedEvent('setRefreshToken', (_, token: string) =>
+    setRefreshToken(token)
+  );
+  registerValidatedEvent('setUserId', (_, id: string) => setUserId(id));
+  registerValidatedHandler('getAuth', () => getAuth());
+  registerValidatedHandler('clearStore', () => clearStore());
 };
