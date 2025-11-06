@@ -46,21 +46,33 @@ export const PreFlight = () => {
 
   const planeModel = useQuery({
     queryKey: ['planeModel', preFlightQuery],
-    queryFn: () => getPlaneModelById(preFlightQuery.data.data[0].planeModelId),
-    enabled: !!preFlightQuery,
+    queryFn: () => {
+      const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+      if (firstAssignment) {
+        return getPlaneModelById(firstAssignment.planeModelId);
+      }
+      throw new Error('No valid assignment found');
+    },
+    enabled: !!(preFlightQuery.data?.data && preFlightQuery.data.data.some(assignment => assignment !== null)),
   });
 
   const company = useQuery({
     queryKey: ['company', preFlightQuery],
-    queryFn: () =>
-      getCompanyByBaseId(preFlightQuery.data.data[0].companyBaseId),
-    enabled: !!preFlightQuery,
+    queryFn: () => {
+      const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+      if (firstAssignment) {
+        return getCompanyByBaseId(firstAssignment.companyBaseId);
+      }
+      throw new Error('No valid assignment found');
+    },
+    enabled: !!(preFlightQuery.data?.data && preFlightQuery.data.data.some(assignment => assignment !== null)),
   });
 
   // get the assignment
   useEffect(() => {
     if (preFlightQuery.isLoading || preFlightQuery.isError) return;
-    const id = preFlightQuery.data?.data[0]?.id;
+    const firstAssignment = preFlightQuery.data?.data?.find(assignment => assignment !== null);
+    const id = firstAssignment?.id;
     if (id) {
       dispatch(setAssignment(id));
     }
@@ -110,7 +122,7 @@ export const PreFlight = () => {
   return (
     <Box p={4}>
       <Heading size="md">Your assignments</Heading>
-      {!preFlightQuery.data.data.length ? (
+      {!preFlightQuery.data.data || preFlightQuery.data.data.filter((a: Assignment | null) => a !== null).length === 0 ? (
         <Alert status="info" mt={2}>
           <AlertIcon />
           <AlertTitle>You don&apos;t have any assignments! 😱</AlertTitle>
@@ -124,81 +136,83 @@ export const PreFlight = () => {
         </Alert>
       ) : (
         <>
-          {preFlightQuery.data.data.map((assignment: Assignment, key: Key) => {
-            const expires = dayjs(assignment.expires).fromNow();
+          {preFlightQuery.data.data
+            .filter((assignment: Assignment | null) => assignment !== null) // Filter out null assignments
+            .map((assignment: Assignment, key: Key) => {
+              const expires = dayjs(assignment.expires).fromNow();
 
-            return (
-              <Box key={key} p={4} mt={1} background="#2A4365" borderRadius={8}>
-                <Grid templateColumns="repeat(3, 1fr)" gap={2}>
-                  <GridItem>
-                    <SimpleGrid columns={2}>
-                      <GridItem>
-                        <Text fontSize="xs">From</Text>
-                        <Text>{assignment.originIcao}</Text>
-                      </GridItem>
-                      <GridItem>
-                        <Text fontSize="xs">To</Text>
-                        <Text>{assignment.destinationIcao}</Text>
-                      </GridItem>
-                    </SimpleGrid>
-                  </GridItem>
-                  <GridItem colSpan={2}>
-                    <Button
-                      mt={2}
-                      ml="auto"
-                      onClick={() => handleCancelAssignment(assignment.id)}
-                    >
-                      Cancel assignment
-                    </Button>
-                  </GridItem>
-                  <GridItem colSpan={3}>
-                    <hr />
-                  </GridItem>
-                  {assignment.companyBaseId && company.data && (
+              return (
+                <Box key={key} p={4} mt={1} background="#2A4365" borderRadius={8}>
+                  <Grid templateColumns="repeat(3, 1fr)" gap={2}>
                     <GridItem>
-                      <Text fontSize="xs">Flown for</Text>
-                      <Skeleton isLoaded={company.isFetched}>
-                        <Text>{company.data.data.name}</Text>
-                      </Skeleton>
+                      <SimpleGrid columns={2}>
+                        <GridItem>
+                          <Text fontSize="xs">From</Text>
+                          <Text>{assignment.originIcao}</Text>
+                        </GridItem>
+                        <GridItem>
+                          <Text fontSize="xs">To</Text>
+                          <Text>{assignment.destinationIcao}</Text>
+                        </GridItem>
+                      </SimpleGrid>
                     </GridItem>
-                  )}
-                  {assignment.planeModelId && planeModel.data && (
+                    <GridItem colSpan={2}>
+                      <Button
+                        mt={2}
+                        ml="auto"
+                        onClick={() => handleCancelAssignment(assignment.id)}
+                      >
+                        Cancel assignment
+                      </Button>
+                    </GridItem>
+                    <GridItem colSpan={3}>
+                      <hr />
+                    </GridItem>
+                    {assignment.companyBaseId && company.data && (
+                      <GridItem>
+                        <Text fontSize="xs">Flown for</Text>
+                        <Skeleton isLoaded={company.isFetched}>
+                          <Text>{company.data.data.name}</Text>
+                        </Skeleton>
+                      </GridItem>
+                    )}
+                    {assignment.planeModelId && planeModel.data && (
+                      <GridItem>
+                        <Text fontSize="xs">Booked plane</Text>
+                        <Skeleton isLoaded={planeModel.isFetched}>
+                          <Text>{planeModel.data.data.name}</Text>
+                        </Skeleton>
+                      </GridItem>
+                    )}
+                    <GridItem colSpan={3}>
+                      <hr />
+                    </GridItem>
                     <GridItem>
-                      <Text fontSize="xs">Booked plane</Text>
-                      <Skeleton isLoaded={planeModel.isFetched}>
-                        <Text>{planeModel.data.data.name}</Text>
-                      </Skeleton>
+                      <Text fontSize="xs">Payment</Text>
+                      <Text>v{numberFormat.format(assignment.fee)}</Text>
                     </GridItem>
-                  )}
-                  <GridItem colSpan={3}>
-                    <hr />
-                  </GridItem>
-                  <GridItem>
-                    <Text fontSize="xs">Payment</Text>
-                    <Text>v{numberFormat.format(assignment.fee)}</Text>
-                  </GridItem>
-                  <GridItem>
-                    <Text fontSize="xs">Expires</Text>
-                    <Text>{expires}</Text>
-                  </GridItem>
-                  <GridItem>
-                    <Text fontSize="xs">Distance</Text>
-                    <Text>{assignment.distance.toFixed(1)} nm</Text>
-                  </GridItem>
+                    <GridItem>
+                      <Text fontSize="xs">Expires</Text>
+                      <Text>{expires}</Text>
+                    </GridItem>
+                    <GridItem>
+                      <Text fontSize="xs">Distance</Text>
+                      <Text>{assignment.distance.toFixed(1)} nm</Text>
+                    </GridItem>
 
-                  <GridItem>
-                    <Text fontSize="xs">Pax</Text>
-                    <Text>{assignment.pax}</Text>
-                  </GridItem>
+                    <GridItem>
+                      <Text fontSize="xs">Pax</Text>
+                      <Text>{assignment.pax}</Text>
+                    </GridItem>
 
-                  <GridItem>
-                    <Text fontSize="xs">Cargo</Text>
-                    <Text>{assignment.cargo} lbs</Text>
-                  </GridItem>
-                </Grid>
-              </Box>
-            );
-          })}
+                    <GridItem>
+                      <Text fontSize="xs">Cargo</Text>
+                      <Text>{assignment.cargo} lbs</Text>
+                    </GridItem>
+                  </Grid>
+                </Box>
+              );
+            })}
         </>
       )}
       <LockedPlane />
