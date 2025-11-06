@@ -1,9 +1,10 @@
 import { MSFS_API, MSFS_NOT_CONNECTED } from 'msfs-simconnect-api-wrapper';
 import { stateService } from './state';
+import { SimValues } from '@/front/types/simconnect';
 
 export const api = new MSFS_API();
 
-let simValues: any = {};
+let simValues: SimValues = {};
 // Returns a Promise that resolves after "ms" Milliseconds
 // const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
@@ -31,14 +32,14 @@ export async function tryConnect() {
   });
 }
 
-export const getSimValues = () => simValues;
+export const getSimValues = (): SimValues => simValues;
 export const getSimStatus = () => stateService.getSnapshot().value;
 
 async function connectToSim() {
   stateService.send('CONNECT');
 
   const valuesOff = api.schedule(
-    (values: any) => {
+    (values: SimValues) => {
       const currentValue = stateService.getSnapshot().value;
       // console.log('current state > ', currentValue);
       const {
