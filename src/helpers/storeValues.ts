@@ -173,7 +173,7 @@ export const recordEndValues = async () => {
     fuelstop?: number;
     fstimeoff?: number;
   }
-  
+
   const previousData = store.get('flight') as FlightData;
   console.log('prev > ', previousData);
 
