@@ -61,19 +61,6 @@ const createTimestampFromZulu = (
   return timestampInSeconds + zuluTime; // Add the time of day in seconds
 };
 
-// type AcarsPirep = {
-//   lat1: number
-//   lon1: number
-//   latland: number
-//   lonland: number
-//   fuelstart: number
-//   fuelstop: number
-//   atcModel: string
-//   fstimeoff: number
-//   fstimeon: number
-//   // actualNM: number
-// }
-
 export const recordStartValues = async () => {
   store.reset('flight');
   const values = await api.get(
@@ -104,7 +91,7 @@ export const recordStartValues = async () => {
   });
 
   // Create a UTC timestamp from ZULU time variables
-  const fstimeon = createTimestampFromZulu(
+  const fsTimeStart = createTimestampFromZulu(
     values.ZULU_TIME,
     values.ZULU_DAY_OF_MONTH,
     values.ZULU_MONTH_OF_YEAR,
@@ -119,7 +106,7 @@ export const recordStartValues = async () => {
       lat1: values.GPS_POSITION_LAT,
       lon1: values.GPS_POSITION_LON,
       atcModel: values.ATC_MODEL,
-      fstimeon: fstimeon,
+      fsTimeStart: fsTimeStart,
       systemStartTimestamp, // Add system start time for accurate duration calculation
       fuelstart: values.FUEL_TOTAL_QUANTITY_WEIGHT,
     },
@@ -158,12 +145,12 @@ export const recordEndValues = async () => {
     lat1?: number;
     lon1?: number;
     atcModel?: string;
-    fstimeon?: number;
+    fsTimeStart?: number;
     fuelstart?: number;
     latland?: number;
     lonland?: number;
     fuelstop?: number;
-    fstimeoff?: number;
+    fsTimeStop?: number;
     systemStartTimestamp?: number;
     actualFlightDuration?: number;
   }
@@ -172,7 +159,7 @@ export const recordEndValues = async () => {
   console.log('prev > ', previousData);
 
   // Create a UTC timestamp from ZULU time variables
-  const fstimeoff = createTimestampFromZulu(
+  const fsTimeStop = createTimestampFromZulu(
     values.ZULU_TIME,
     values.ZULU_DAY_OF_MONTH,
     values.ZULU_MONTH_OF_YEAR,
@@ -189,35 +176,35 @@ export const recordEndValues = async () => {
       lat1: previousData.lat1,
       lon1: previousData.lon1,
       atcModel: previousData.atcModel,
-      fstimeon: previousData.fstimeon,
+      fsTimeStart: previousData.fsTimeStart,
       fuelstart: previousData.fuelstart,
       systemStartTimestamp: previousData.systemStartTimestamp,
       latland: radiansToDegrees(values.PLANE_TOUCHDOWN_LATITUDE),
       lonland: radiansToDegrees(values.PLANE_TOUCHDOWN_LONGITUDE),
       fuelstop: values.FUEL_TOTAL_QUANTITY_WEIGHT,
-      fstimeoff: fstimeoff,
+      fsTimeStop: fsTimeStop,
       actualFlightDuration, // Add actual duration as backup measure
     },
   });
   const data = store.get('flight') as FlightData;
 
   // Calculate and log both flight durations for debugging
-  const simFlightDurationHours = (data.fstimeoff! - data.fstimeon!) / 3600; // Convert seconds to hours
+  const simFlightDurationHours = (data.fsTimeStop! - data.fsTimeStart!) / 3600; // Convert seconds to hours
   const actualFlightDurationHours = (data.actualFlightDuration || 0) / 3600;
 
   console.log('DEBUG: Flight duration comparison:', {
-    simStartTimestamp: data.fstimeon,
-    simEndTimestamp: data.fstimeoff,
+    simStartTimestamp: data.fsTimeStart,
+    simEndTimestamp: data.fsTimeStop,
     simDurationHours: simFlightDurationHours,
     simDurationMinutes: simFlightDurationHours * 60,
-    simDurationSeconds: data.fstimeoff! - data.fstimeon!,
+    simDurationSeconds: data.fsTimeStop! - data.fsTimeStart!,
     systemStartTimestamp: data.systemStartTimestamp,
     systemEndTimestamp: systemEndTimestamp,
     actualDurationHours: actualFlightDurationHours,
     actualDurationMinutes: actualFlightDurationHours * 60,
     actualDurationSeconds: data.actualFlightDuration,
     durationDifference: Math.abs(
-      data.fstimeoff! - data.fstimeon! - (data.actualFlightDuration || 0)
+      data.fsTimeStop! - data.fsTimeStart! - (data.actualFlightDuration || 0)
     ),
   });
 
