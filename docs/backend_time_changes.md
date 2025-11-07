@@ -13,31 +13,35 @@ The current backend expects time values in "hours since the day started" format 
 Update the flight data model/schema to expect full Unix timestamps in seconds instead of hours-since-day-start:
 
 **Before:**
+
 ```typescript
 // Time values in hours (0-24 format, representing hours since day start)
-fstimeon: number;  // e.g., 12.5 (12:30 PM as decimal hours)
-fstimeoff: number; // e.g., 14.25 (2:15 PM as decimal hours)
+fsTimeStart: number; // e.g., 12.5 (12:30 PM as decimal hours)
+fsTimeStop: number; // e.g., 14.25 (2:15 PM as decimal hours)
 ```
 
 **After:**
+
 ```typescript
 // Time values as full Unix timestamps in seconds
-fstimeon: number;  // e.g., 1762439721 (full Unix timestamp)
-fstimeoff: number; // e.g., 1762446877 (full Unix timestamp)
+fsTimeStart: number; // e.g., 1762439721 (full Unix timestamp)
+fsTimeStop: number; // e.g., 1762446877 (full Unix timestamp)
 ```
 
 ### 2. Update Duration Validation Logic
 
 **Before:**
+
 ```javascript
 // Old duration calculation (hours since day start)
-const duration = flight.fstimeoff - flight.fstimeon; // Result in hours
+const duration = flight.fsTimeStop - flight.fsTimeStart; // Result in hours
 ```
 
 **After:**
+
 ```javascript
 // New duration calculation (full timestamps to get seconds, then convert to hours)
-const durationInSeconds = flight.fstimeoff - flight.fstimeon;
+const durationInSeconds = flight.fsTimeStop - flight.fsTimeStart;
 const durationInHours = durationInSeconds / 3600; // Convert seconds to hours
 ```
 
@@ -46,10 +50,12 @@ const durationInHours = durationInSeconds / 3600; // Convert seconds to hours
 Update any validation logic that checks for reasonable flight durations:
 
 **Before:**
+
 ```javascript
 function validateFlight(flight) {
-  const duration = flight.fstimeoff - flight.fstimeon;
-  if (duration < 0 || duration > 24) { // Duration in hours
+  const duration = flight.fsTimeStop - flight.fsTimeStart;
+  if (duration < 0 || duration > 24) {
+    // Duration in hours
     throw new Error('Invalid flight duration');
   }
   // other validations...
@@ -57,30 +63,31 @@ function validateFlight(flight) {
 ```
 
 **After:**
+
 ```javascript
 function validateFlight(flight) {
   // Ensure timestamps are valid Unix timestamps (reasonably large numbers)
-  if (flight.fstimeon < 1000000000 || flight.fstimeon > 3000000000) {
+  if (flight.fsTimeStart < 1000000000 || flight.fsTimeStart > 3000000000) {
     throw new Error('Invalid start timestamp');
   }
-  if (flight.fstimeoff < 1000000000 || flight.fstimeoff > 3000000000) {
+  if (flight.fsTimeStop < 1000000000 || flight.fsTimeStop > 3000000000) {
     throw new Error('Invalid end timestamp');
   }
-  
+
   // Check that end time is after start time
-  if (flight.fstimeoff <= flight.fstimeon) {
+  if (flight.fsTimeStop <= flight.fsTimeStart) {
     throw new Error('End time must be after start time');
   }
-  
+
   // Calculate duration in hours
-  const durationInSeconds = flight.fstimeoff - flight.fstimeon;
+  const durationInSeconds = flight.fsTimeStop - flight.fsTimeStart;
   const durationInHours = durationInSeconds / 3600;
-  
+
   // Reasonable flight duration check (e.g., max 24 hours)
   if (durationInHours < 0 || durationInHours > 24) {
     throw new Error('Invalid flight duration');
   }
-  
+
   // other validations...
 }
 ```
@@ -90,15 +97,17 @@ function validateFlight(flight) {
 If you have database queries that were doing time arithmetic assuming the old format, update them:
 
 **Before:**
+
 ```sql
 -- Assuming time values were stored as hours since day
-WHERE fstimeoff - fstimeon BETWEEN 0 AND 24
+WHERE fsTimeStop - fsTimeStart BETWEEN 0 AND 24
 ```
 
 **After:**
+
 ```sql
 -- With full Unix timestamps, time values are in seconds
-WHERE (fstimeoff - fstimeon) / 3600 BETWEEN 0 AND 24  -- Duration in hours
+WHERE (fsTimeStop - fsTimeStart) / 3600 BETWEEN 0 AND 24  -- Duration in hours
 ```
 
 ### 5. Update Response Formatting (if exposing time data)
@@ -112,8 +121,8 @@ Add/update test cases to verify the new time handling:
 ```javascript
 // Test flight with duration crossing midnight (this would fail with old system)
 const testFlight = {
-  fstimeon: createTimestampFromZulu(82800, 5, 12, 2025),  // 23:00 UTC (82800 seconds = 23*3600)
-  fstimeoff: createTimestampFromZulu(1800, 6, 12, 2025),  // 00:30 UTC next day (1800 seconds = 30*60)
+  fsTimeStart: createTimestampFromZulu(82800, 5, 12, 2025), // 23:00 UTC (82800 seconds = 23*3600)
+  fsTimeStop: createTimestampFromZulu(1800, 6, 12, 2025), // 00:30 UTC next day (1800 seconds = 30*60)
   // With new system: this will be handled correctly as full timestamps
   // With old system: duration would be negative (1800 - 82800)
 };
