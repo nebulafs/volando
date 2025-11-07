@@ -3,18 +3,6 @@ import { store } from '../store';
 
 import { radiansToDegrees } from './radians';
 
-interface FlightData {
-  lat1?: number;
-  lon1?: number;
-  atcModel?: string;
-  fstimeon?: number;
-  fuelstart?: number;
-  latland?: number;
-  lonland?: number;
-  fuelstop?: number;
-  fstimeoff?: number;
-}
-
 // Helper function to calculate total seconds from ZULU time variables
 // This creates a UTC timestamp by combining date and time components
 const createTimestampFromZulu = (
@@ -123,12 +111,16 @@ export const recordStartValues = async () => {
     values.ZULU_YEAR
   );
 
+  // Record system time for actual duration tracking (not affected by sim time changes/acceleration)
+  const systemStartTimestamp = Math.floor(Date.now() / 1000);
+
   store.set({
     flight: {
       lat1: values.GPS_POSITION_LAT,
       lon1: values.GPS_POSITION_LON,
       atcModel: values.ATC_MODEL,
       fstimeon: fstimeon,
+      systemStartTimestamp, // Add system start time for accurate duration calculation
       fuelstart: values.FUEL_TOTAL_QUANTITY_WEIGHT,
     },
   });
@@ -172,6 +164,8 @@ export const recordEndValues = async () => {
     lonland?: number;
     fuelstop?: number;
     fstimeoff?: number;
+    systemStartTimestamp?: number;
+    actualFlightDuration?: number;
   }
 
   const previousData = store.get('flight') as FlightData;
@@ -185,6 +179,11 @@ export const recordEndValues = async () => {
     values.ZULU_YEAR
   );
 
+  // Calculate actual flight duration using system time (not affected by sim time changes/acceleration)
+  const systemEndTimestamp = Math.floor(Date.now() / 1000);
+  const actualFlightDuration =
+    systemEndTimestamp - (previousData.systemStartTimestamp || 0);
+
   store.set({
     flight: {
       lat1: previousData.lat1,
@@ -192,22 +191,34 @@ export const recordEndValues = async () => {
       atcModel: previousData.atcModel,
       fstimeon: previousData.fstimeon,
       fuelstart: previousData.fuelstart,
+      systemStartTimestamp: previousData.systemStartTimestamp,
       latland: radiansToDegrees(values.PLANE_TOUCHDOWN_LATITUDE),
       lonland: radiansToDegrees(values.PLANE_TOUCHDOWN_LONGITUDE),
       fuelstop: values.FUEL_TOTAL_QUANTITY_WEIGHT,
       fstimeoff: fstimeoff,
+      actualFlightDuration, // Add actual duration as backup measure
     },
   });
   const data = store.get('flight') as FlightData;
 
-  // Calculate and log the flight duration for debugging
-  const flightDurationHours = (data.fstimeoff! - data.fstimeon!) / 3600; // Convert seconds to hours
-  console.log('DEBUG: Flight duration:', {
-    startTimestamp: data.fstimeon,
-    endTimestamp: data.fstimeoff,
-    durationHours: flightDurationHours,
-    durationMinutes: flightDurationHours * 60,
-    durationSeconds: data.fstimeoff! - data.fstimeon!,
+  // Calculate and log both flight durations for debugging
+  const simFlightDurationHours = (data.fstimeoff! - data.fstimeon!) / 3600; // Convert seconds to hours
+  const actualFlightDurationHours = (data.actualFlightDuration || 0) / 3600;
+
+  console.log('DEBUG: Flight duration comparison:', {
+    simStartTimestamp: data.fstimeon,
+    simEndTimestamp: data.fstimeoff,
+    simDurationHours: simFlightDurationHours,
+    simDurationMinutes: simFlightDurationHours * 60,
+    simDurationSeconds: data.fstimeoff! - data.fstimeon!,
+    systemStartTimestamp: data.systemStartTimestamp,
+    systemEndTimestamp: systemEndTimestamp,
+    actualDurationHours: actualFlightDurationHours,
+    actualDurationMinutes: actualFlightDurationHours * 60,
+    actualDurationSeconds: data.actualFlightDuration,
+    durationDifference: Math.abs(
+      data.fstimeoff! - data.fstimeon! - (data.actualFlightDuration || 0)
+    ),
   });
 
   console.log('final values > ', data);

@@ -57,6 +57,12 @@ const schema = {
       fstimeon: {
         type: 'number',
       },
+      systemStartTimestamp: {
+        type: 'number',
+      },
+      actualFlightDuration: {
+        type: 'number',
+      },
     },
   },
 };
