@@ -1,7 +1,7 @@
 {
   "name": "volando",
-  "version": "0.1.5",
-  "description": "The client for Nebula",
+  "version": "0.2.0",
+  "description": "The client for NebulaFS",
   "main": ".webpack/main",
   "private": true,
   "scripts": {
