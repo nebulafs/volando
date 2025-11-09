@@ -48,14 +48,14 @@ export const PreFlight = () => {
       const firstAssignment = preFlightQuery.data?.data?.find(
         (assignment) => assignment !== null
       );
-      if (firstAssignment) {
+      if (firstAssignment && firstAssignment.planeModelId) {
         return getPlaneModelById(firstAssignment.planeModelId);
       }
-      throw new Error('No valid assignment found');
+      throw new Error('No valid assignment or plane model ID found');
     },
     enabled: !!(
       preFlightQuery.data?.data &&
-      preFlightQuery.data.data.some((assignment) => assignment !== null)
+      preFlightQuery.data.data.some((assignment) => assignment !== null && assignment.planeModelId !== null)
     ),
   });
 
@@ -65,14 +65,14 @@ export const PreFlight = () => {
       const firstAssignment = preFlightQuery.data?.data?.find(
         (assignment) => assignment !== null
       );
-      if (firstAssignment) {
+      if (firstAssignment && firstAssignment.companyBaseId) {
         return getCompanyByBaseId(firstAssignment.companyBaseId);
       }
-      throw new Error('No valid assignment found');
+      throw new Error('No valid assignment or company base ID found');
     },
     enabled: !!(
       preFlightQuery.data?.data &&
-      preFlightQuery.data.data.some((assignment) => assignment !== null)
+      preFlightQuery.data.data.some((assignment) => assignment !== null && assignment.companyBaseId !== null)
     ),
   });
 
