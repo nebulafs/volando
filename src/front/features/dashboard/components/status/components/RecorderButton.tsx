@@ -169,12 +169,17 @@ export const RecorderButton = () => {
     setIsValidating(false);
   };
 
-  // cancel flight if the pilot crashes
+  // cancel flight if the pilot crashes, but only if we're actually recording
   useEffect(() => {
-    if (simValues.CRASH_FLAG !== 0) {
-      handleResetFlight();
+    // console.log('crash flag', simValues.CRASH_FLAG);
+
+    if (connected === 'recording' || connected === 'landed') {
+      // Only reset flight if in recording or landed state (i.e., during an active flight)
+      if (simValues.CRASH_FLAG !== 0) {
+        handleResetFlight();
+      }
     }
-  }, [simValues]);
+  }, [simValues, connected]);
 
   // the states
 
