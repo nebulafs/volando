@@ -26,7 +26,7 @@ const config: ForgeConfig = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: 'Nordicdesign',
+          owner: 'nebulafs',
           name: 'volando',
         },
         draft: false,
