@@ -6,8 +6,9 @@ export type RecordedFlight = {
   fuelstart: number;
   fuelstop: number;
   atcModel: string;
-  fstimeoff: number;
-  fstimeon: number;
+  fsTimeStop: number;
+  fsTimeStart: number;
+  actualFlightDuration?: number; // Actual duration in seconds (not affected by sim time changes/accel)
   aircraftId?: string;
   assignmentId?: string;
 };

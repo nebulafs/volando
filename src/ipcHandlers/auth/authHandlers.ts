@@ -4,6 +4,7 @@ import {
   registerValidatedEvent,
 } from '../../utils/ipcValidation';
 import { Auth } from '@/types/auth';
+import { clearStore } from '@/helpers/storeValues';
 
 const setIsAuth = (isAuth: boolean) => store.set('isAuth', isAuth);
 const setAccessToken = (token: string) => store.set('accessToken', token);
