@@ -132,4 +132,4 @@ GitHub will group these into appropriate sections in the release notes.
 - For macOS publishing, you'll need to setup code signing certificates in your CI environment
 - For Windows, you might want to add the `@electron-forge/maker-appx` maker for Microsoft Store distribution
 
-Remember to replace `your-github-username` and `your-repo-name` in the `forge.config.ts` file with your actual GitHub username and repository name.
+Remember to replace the repository name in the `forge.config.ts` file with the name of your public releases repository (e.g., `volando-releases`).

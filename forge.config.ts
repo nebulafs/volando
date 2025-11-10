@@ -27,7 +27,7 @@ const config: ForgeConfig = {
       config: {
         repository: {
           owner: 'nebulafs',
-          name: 'volando',
+          name: 'volando-releases',  // A new public repository for releases only
         },
         draft: false,
         prerelease: false,
