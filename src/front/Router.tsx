@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Outlet, RouterProvider, createHashRouter } from 'react-router-dom';
 import { useAuth } from './features/auth/authContext/useAuth';
 import { ErrorPage } from './ErrorPage';
@@ -11,6 +12,8 @@ import {
   setSimValues,
 } from './features/app/appSlice';
 import { OfflineCheck } from './features/offline/OfflineCheck';
+import { checkVersion } from './services/versionService';
+import { VersionBanner } from './features/version/components/VersionBanner';
 
 const Root = () => {
   // console.log(window.location.href);
@@ -29,6 +32,11 @@ const Root = () => {
     dispatch(setSimStatus(response));
   };
 
+  // Run version check on startup
+  useEffect(() => {
+    dispatch(checkVersion());
+  }, [dispatch]);
+
   // get the initial status before polling
   getStatus();
 
@@ -39,6 +47,7 @@ const Root = () => {
 
   return (
     <div className="main">
+      <VersionBanner />
       <OfflineCheck />
       <div className="outlet">
         <Outlet />

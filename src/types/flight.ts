@@ -18,4 +18,5 @@ export type ValidateSimDataPayload = {
   lat: number;
   lon: number;
   atcModel: string;
+  clientVersion: string;
 };

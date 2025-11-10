@@ -13,6 +13,8 @@ interface AppState {
   assignment: string | null;
   lockedPlane: Plane | null;
   server: ServerStatus;
+  isVersionOutdated: boolean;
+  requiredVersion?: string;
 }
 
 const initialState: AppState = {
@@ -24,6 +26,7 @@ const initialState: AppState = {
   assignment: null,
   lockedPlane: null,
   server: ServerStatus.ONLINE,
+  isVersionOutdated: false,
 };
 
 export const getThemOutOfHere = (): AppThunk => (dispatch) => {
@@ -73,6 +76,14 @@ export const appSlice = createSlice({
     setServerOnline: (state) => {
       state.server = ServerStatus.ONLINE;
     },
+    setVersionOutdated: (state, action) => {
+      state.isVersionOutdated = true;
+      state.requiredVersion = action.payload;
+    },
+    setVersionUpToDate: (state) => {
+      state.isVersionOutdated = false;
+      state.requiredVersion = undefined;
+    },
   },
 });
 
@@ -89,6 +100,8 @@ export const {
   clearLockedPlane,
   setServerOffline,
   setServerOnline,
+  setVersionOutdated,
+  setVersionUpToDate,
 } = appSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
@@ -100,5 +113,7 @@ export const selectUserId = (state: RootState) => state.app.userId;
 export const selectAssignment = (state: RootState) => state.app.assignment;
 export const selectLockedPlane = (state: RootState) => state.app.lockedPlane;
 export const selectServerStatus = (state: RootState) => state.app.server;
+export const selectIsVersionOutdated = (state: RootState) => state.app.isVersionOutdated;
+export const selectRequiredVersion = (state: RootState) => state.app.requiredVersion;
 
 export default appSlice.reducer;

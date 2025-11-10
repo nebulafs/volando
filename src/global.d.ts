@@ -23,6 +23,7 @@ declare global {
       setFuelWeight: (fuel: number) => void;
       pinToTop: (status: boolean) => void;
       logToFile: (message: string) => void;
+      getAppVersion: () => Promise<string>;
     };
   }
 }

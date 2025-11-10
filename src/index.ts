@@ -68,6 +68,7 @@ app.on('ready', () => {
           process.env.BASE_URL_PROD ||
           'https://api.nebulafs.com';
   }); // Secure base URL access
+  registerValidatedHandler('getAppVersion', () => app.getVersion());
 
   registerValidatedEvent('logToFile', (_, message) => logToFile(message));
 

@@ -22,6 +22,7 @@ const API = {
   setFuelWeight: (fuel: number) => ipcRenderer.send('setFuelWeight', fuel),
   logToFile: (message: string) => ipcRenderer.send('logToFile', message),
   pinToTop: (status: boolean) => ipcRenderer.send('pinToTop', status),
+  getAppVersion: () => ipcRenderer.invoke('getAppVersion'),
 };
 
 contextBridge.exposeInMainWorld('api', API);
