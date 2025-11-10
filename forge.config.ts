@@ -14,8 +14,8 @@ const config: ForgeConfig = {
     {
       name: '@electron-forge/maker-squirrel',
       config: {
-        authors: 'Nebula',
-        description: 'The MSFS client for Nebula',
+        authors: 'Nebula FS',
+        description: 'The MSFS client for Nebula FS',
         setupIcon: './nebula-icon.ico',
       },
     },
@@ -27,9 +27,9 @@ const config: ForgeConfig = {
       config: {
         repository: {
           owner: 'nebulafs',
-          name: 'volando-releases',  // A new public repository for releases only
+          name: 'volando', // A new public repository for releases only
         },
-        draft: false,
+        draft: true,
         prerelease: false,
         generateReleaseNotes: true,
       },

@@ -1,4 +1,6 @@
 export type VersionInfo = {
-  version: string;
-  minRequiredVersion: string;
+  recommendedVersion: string;
+  minimumRequiredVersion: string;
+  message: string;
+  enabled: boolean;
 };

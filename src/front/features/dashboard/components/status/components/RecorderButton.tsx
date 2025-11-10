@@ -45,45 +45,50 @@ export const RecorderButton = () => {
     };
     try {
       const response = await validateSimData(values);
-      if (response.status !== 200) {
-        delay(() => {
-          throw new Error('Values do not match');
-        }, 1000);
+
+      // Handle non-success responses immediately - don't continue if validation fails
+      if (response.status < 200 || response.status >= 300) {
+        // If response has error data, throw it to be caught by the catch block
+        const errorData = response.data?.error
+          ? response.data
+          : { message: `Validation failed with status: ${response.status}` };
+        throw errorData;
       }
+
       window.api.logToFile('CLIENT _ setting fuel');
       if (lockedPlane) {
         await window.api.setFuelWeight(lockedPlane.currentFuel);
       }
     } catch (error: any) {
-      console.log(error);
-      
       // Check if the error is CLIENT_VERSION_OUTDATED
-      if (error?.response?.data?.error === 'CLIENT_VERSION_OUTDATED') {
+      if (error?.error === 'CLIENT_VERSION_OUTDATED') {
         // Update the app state to show the outdated version banner
-        store.dispatch(setVersionOutdated(error.response.data.requiredVersion));
-        
+        store.dispatch(setVersionOutdated(error.requiredVersion));
+
         // Show the toast notification without action button since it might not be supported in this version
         toast({
           title: 'Client Version Outdated',
-          description: error.response.data.message,
+          description: error.data.message || error?.message,
           status: 'error',
           duration: 10000, // Extended duration for this important message
           isClosable: true,
           position: 'top',
         });
-        
-        // Also show an alert for important version updates with download link
-        alert(`Client Version Outdated: ${error.response.data.message}\nPlease update your application to continue.\nDownload: ${DOWNLOAD_URL}`);
       } else {
+        // Handle other errors
+        const errorMessage =
+          error?.message ||
+          error?.data?.message ||
+          'An error occurred during validation';
         toast({
-          title: error?.response?.data?.message || error.message || 'An error occurred',
+          title: errorMessage,
           status: 'error',
           duration: 8000,
           isClosable: true,
           position: 'top',
         });
       }
-      
+
       setIsValidating(false);
       return;
     }
@@ -109,9 +114,9 @@ export const RecorderButton = () => {
         };
       })();
 
-      console.log(data);
+      // console.log(data);
       const response = await reportAssignmentPirep(data);
-      console.log(response);
+      // console.log(response);
       window.api.flightComplete();
 
       toast({
@@ -123,17 +128,39 @@ export const RecorderButton = () => {
       });
       queryClient.invalidateQueries();
       setIsValidating(false);
-    } catch (error) {
-      console.log(error);
-      toast({
-        title: error.data.message,
-        status: 'error',
-        duration: 8000,
-        isClosable: true,
-        position: 'top',
-      });
-      // const e = error as any;
-      // handleError(error.data.code);
+    } catch (error: any) {
+      console.log(error.data);
+      // const err = error.data as AxiosError
+      // Check if the error is CLIENT_VERSION_OUTDATED
+      if (error?.data.error === 'CLIENT_VERSION_OUTDATED') {
+        // Update the app state to show the outdated version banner
+        store.dispatch(setVersionOutdated(error?.data.requiredVersion));
+
+        // Show the toast notification without action button since it might not be supported in this version
+        toast({
+          title: 'Client Version Outdated',
+          description: error?.data.message,
+          status: 'error',
+          duration: 10000, // Extended duration for this important message
+          isClosable: true,
+          position: 'top',
+        });
+
+        // Also show an alert for important version updates with download link
+        alert(
+          `Client Version Outdated: ${error.data.message}\nPlease update your application to continue.\nDownload: ${DOWNLOAD_URL}`
+        );
+      } else {
+        toast({
+          title: error?.data?.message || 'An error occurred',
+          status: 'error',
+          duration: 8000,
+          isClosable: true,
+          position: 'top',
+        });
+      }
+
+      setIsValidating(false);
     }
   };
 
