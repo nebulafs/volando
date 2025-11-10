@@ -26,10 +26,12 @@ const config: ForgeConfig = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: 'Alex Lillo',
-          name: 'nebula',
+          owner: 'Nordicdesign',
+          name: 'volando',
         },
-        prerelease: true,
+        draft: false,
+        prerelease: false,
+        generateReleaseNotes: true,
       },
     },
   ],
