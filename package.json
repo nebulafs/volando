@@ -8,7 +8,7 @@
     "start": "electron-forge start",
     "package": "electron-forge package",
     "make": "electron-forge make",
-    "publish": "electron-forge publish",
+    "publish": "node scripts/publish-with-env.js",
     "lint": "npx eslint src",
     "lint:ci": "npx eslint src && npx tsc --noEmit"
   },
