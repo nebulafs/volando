@@ -20,9 +20,10 @@ type FuelTanks = {
 /**
  *
  * @param fuel Weight of fuel in lbs
+ * @param typeEngines Type of engines ('piston', 'turboprop', 'jet', 'electric')
  */
-export const setFuelWeight = async (fuel: number) => {
-  logToFile(`Setting fuel weight: ${fuel} lbs`);
+export const setFuelWeight = async (fuel: number, typeEngines: string = 'piston') => {
+  logToFile(`Setting fuel weight: ${fuel} lbs, engine type: ${typeEngines}`);
   const fuelTanks: FuelTanks[] = [];
 
   const fuelCapacity = await api.get(
@@ -70,31 +71,15 @@ export const setFuelWeight = async (fuel: number) => {
   const atcModel = fuelCapacity['ATC_MODEL'];
   delete fuelCapacity['ATC_MODEL']; // Remove ATC_MODEL from fuelCapacity object
 
-  // Determine fuel type based on aircraft model
-  // Jet fuel aircraft typically include: 'PC12', 'CL30', 'E55P', 'C510', 'GLID', 'GLF5'
-  // This is a simplified check - in a real implementation you might want a more robust method
-  const useJetFuel = atcModel && (
-    atcModel.includes('PC12') ||
-    atcModel.includes('CL30') ||
-    atcModel.includes('E55P') ||
-    atcModel.includes('C510') ||
-    atcModel.includes('GLID') ||
-    atcModel.includes('GLF5') ||
-    atcModel.includes('737') ||
-    atcModel.includes('747') ||
-    atcModel.includes('757') ||
-    atcModel.includes('767') ||
-    atcModel.includes('777') ||
-    atcModel.includes('787') ||
-    atcModel.includes('A3') // Covers A320, A330, A340, A350, A380
-  );
+  // Determine fuel type based on engine type: piston engines use 100LL, others use Jet-A1
+  const useJetFuel = typeEngines !== 'piston';
 
   /**
    * Iterate all tanks and add to the map those that
    * have some capaticy
    */
   console.log('the tanks', fuelCapacity);
-  logToFile(`Aircraft model: ${atcModel}, uses jet fuel: ${useJetFuel}`);
+  logToFile(`Aircraft model: ${atcModel}, engine type: ${typeEngines}, uses jet fuel: ${useJetFuel}`);
   logToFile('fuel capacity');
   logToFile(JSON.stringify(fuelCapacity));
 

@@ -37,7 +37,7 @@ export const flightHandlers = () => {
   registerValidatedHandler('flightSubmit', () => handleSubmitRecording());
   registerValidatedHandler('flightComplete', () => handleFlightComplete());
   registerValidatedHandler('flightReset', () => handleFlightReset());
-  registerValidatedEvent('setFuelWeight', (_, fuel: number) =>
-    setFuelWeight(fuel)
+  registerValidatedEvent('setFuelWeight', (_, fuel: number, typeEngines: string) =>
+    setFuelWeight(fuel, typeEngines)
   );
 };

@@ -26,7 +26,7 @@ declare global {
       flightComplete: () => void;
       flightReset: () => void;
       clearStore: () => void;
-      setFuelWeight: (fuel: number) => void;
+      setFuelWeight: (fuel: number, typeEngines: string) => void;
       pinToTop: (status: boolean) => void;
       logToFile: (message: string) => void;
       getAppVersion: () => Promise<string>;

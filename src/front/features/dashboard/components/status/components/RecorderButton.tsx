@@ -58,10 +58,15 @@ export const RecorderButton = () => {
       window.api.logToFile('CLIENT _ setting fuel');
       if (lockedPlane) {
         window.api.logToFile(
-          `CLIENT _ fuel to set: ${lockedPlane.currentFuel}`
+          `CLIENT _ fuel to set: ${lockedPlane.currentFuel}, engine type: ${lockedPlane.model.typeEngines}`
         );
-        console.log(`CLIENT _ fuel to set: ${lockedPlane.currentFuel}`);
-        await window.api.setFuelWeight(lockedPlane.currentFuel);
+        console.log(
+          `CLIENT _ fuel to set: ${lockedPlane.currentFuel}, engine type: ${lockedPlane.model.typeEngines}`
+        );
+        await window.api.setFuelWeight(
+          lockedPlane.currentFuel,
+          lockedPlane.model.typeEngines
+        );
 
         // Wait briefly to ensure fuel has been updated in the sim
         // before starting the flight recording
