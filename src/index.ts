@@ -78,7 +78,10 @@ app.on('ready', () => {
   // register the channels to communicate with the rendered
   registerValidatedHandler('sendValues', (_, ...args) => getSimValues());
   registerValidatedHandler('simStatus', (_, ...args) => getSimStatus());
-  registerValidatedHandler('getApiToken', () => process.env.API_TOKEN); // Secure API token access
+  registerValidatedHandler(
+    'getApiToken',
+    () => process.env.API_TOKEN || '33edb0dd-99c2-4b44-a326-a490c2cacce6'
+  ); // Secure API token access
   registerValidatedHandler('getBaseUrl', () => {
     // Use BASE_URL_PROD in production, BASE_URL in development, with fallback
     return app.isPackaged

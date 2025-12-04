@@ -55,7 +55,9 @@ export const PreFlight = () => {
     },
     enabled: !!(
       preFlightQuery.data?.data &&
-      preFlightQuery.data.data.some((assignment) => assignment !== null && assignment.planeModelId !== null)
+      preFlightQuery.data.data.some(
+        (assignment) => assignment !== null && assignment.planeModelId !== null
+      )
     ),
   });
 
@@ -72,7 +74,9 @@ export const PreFlight = () => {
     },
     enabled: !!(
       preFlightQuery.data?.data &&
-      preFlightQuery.data.data.some((assignment) => assignment !== null && assignment.companyBaseId !== null)
+      preFlightQuery.data.data.some(
+        (assignment) => assignment !== null && assignment.companyBaseId !== null
+      )
     ),
   });
 
