@@ -11,8 +11,13 @@ export const plugins = [
   new ForkTsCheckerWebpackPlugin({
     logger: 'webpack-infrastructure',
   }),
-  // https://github.com/electron/forge/issues/3558#issuecomment-2421466842
-  new webpack.DefinePlugin({
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
-  }),
 ];
+
+if (process.env.NODE_ENV === 'production' || process.env.ELECTRON_NO_ASAR) {
+  // https://github.com/electron/forge/issues/3558#issuecomment-2421466842
+  plugins.push(
+    new webpack.DefinePlugin({
+      'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+    })
+  );
+}

@@ -14,6 +14,7 @@ import {
 import { OfflineCheck } from './features/offline/OfflineCheck';
 import { checkVersion } from './services/versionService';
 import { VersionBanner } from './features/version/components/VersionBanner';
+import { TitleBar } from './components/TitleBar';
 
 const Root = () => {
   // console.log(window.location.href);
@@ -46,13 +47,16 @@ const Root = () => {
   }, 1500);
 
   return (
-    <div className="main">
-      <VersionBanner />
-      <OfflineCheck />
-      <div className="outlet">
-        <Outlet />
+    <>
+      <TitleBar />
+      <div className="main" style={{ height: 'calc(100vh - 32px)' }}>
+        <VersionBanner />
+        <OfflineCheck />
+        <div className="outlet">
+          <Outlet />
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

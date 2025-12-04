@@ -4,6 +4,12 @@ import { RecordedFlight } from './types/flight';
 
 declare global {
   module '*.scss';
+
+  // Extend CSSStyleDeclaration to include webkit-specific properties
+  interface CSSStyleDeclaration {
+    webkitAppRegion?: string;
+  }
+
   interface Window {
     api: {
       values: () => Record<string, any>;
@@ -24,6 +30,10 @@ declare global {
       pinToTop: (status: boolean) => void;
       logToFile: (message: string) => void;
       getAppVersion: () => Promise<string>;
+      // Window controls
+      windowMinimize: () => void;
+      windowMaximize: () => void;
+      windowClose: () => void;
     };
   }
 }
