@@ -1,7 +1,7 @@
-// Load environment variables from .env file
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-require('dotenv').config();
-import { app, BrowserWindow } from 'electron';
+import 'dotenv/config';
+import { app, BrowserWindow, ipcMain } from 'electron';
+import installer from 'electron-squirrel-startup';
+
 import { simConnect } from './simconnect/simconnect';
 import { getSimStatus, getSimValues } from './simconnect/connectToSim';
 import { authHandlers } from './ipcHandlers/auth/authHandlers';
@@ -19,37 +19,56 @@ declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if (require('electron-squirrel-startup')) {
+if (installer) {
   app.quit();
 }
 
 const createWindow = () => {
   // Create the browser window.
-  const window = new BrowserWindow({
+  const mainWindow = new BrowserWindow({
     height: 600,
     width: 800,
+    frame: false, // Remove default frame
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
       devTools: !app.isPackaged,
     },
-    // frame: false,
-    fullscreenable: false,
+    resizable: true,
+    fullscreenable: false, // We're disabling fullscreen since we have a custom title bar
+    backgroundColor: '#2d3748', // Default background while loading
+  });
+
+  // Add IPC handlers for window controls
+  ipcMain.on('window-minimize', () => {
+    mainWindow.minimize();
+  });
+
+  ipcMain.on('window-maximize', () => {
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
+      mainWindow.maximize();
+    }
+  });
+
+  ipcMain.on('window-close', () => {
+    mainWindow.close();
   });
 
   // and load the index.html of the app.
-  window.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
+  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 
   // Open the DevTools.
   if (!app.isPackaged) {
-    window.webContents.openDevTools();
+    mainWindow.webContents.openDevTools();
   }
 
   // Connect to MSFS
   simConnect();
 
   // Store reference to main window for IPC validation
-  setMainWindow(window);
-  return window;
+  setMainWindow(mainWindow);
+  return mainWindow;
 };
 
 // This method will be called when Electron has finished

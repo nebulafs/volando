@@ -23,6 +23,10 @@ const API = {
   logToFile: (message: string) => ipcRenderer.send('logToFile', message),
   pinToTop: (status: boolean) => ipcRenderer.send('pinToTop', status),
   getAppVersion: () => ipcRenderer.invoke('getAppVersion'),
+  // Window controls
+  windowMinimize: () => ipcRenderer.send('window-minimize'),
+  windowMaximize: () => ipcRenderer.send('window-maximize'),
+  windowClose: () => ipcRenderer.send('window-close'),
 };
 
 contextBridge.exposeInMainWorld('api', API);
