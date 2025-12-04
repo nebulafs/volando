@@ -57,7 +57,15 @@ export const RecorderButton = () => {
 
       window.api.logToFile('CLIENT _ setting fuel');
       if (lockedPlane) {
+        window.api.logToFile(
+          `CLIENT _ fuel to set: ${lockedPlane.currentFuel}`
+        );
+        console.log(`CLIENT _ fuel to set: ${lockedPlane.currentFuel}`);
         await window.api.setFuelWeight(lockedPlane.currentFuel);
+
+        // Wait briefly to ensure fuel has been updated in the sim
+        // before starting the flight recording
+        await new Promise((resolve) => setTimeout(resolve, 1000));
       }
     } catch (error: any) {
       // Check if the error is CLIENT_VERSION_OUTDATED

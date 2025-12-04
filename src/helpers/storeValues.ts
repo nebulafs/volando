@@ -63,6 +63,11 @@ const createTimestampFromZulu = (
 
 export const recordStartValues = async () => {
   store.reset('flight');
+  // Add a small delay to ensure we get the most up-to-date fuel values
+  // This allows time for any fuel adjustments made in the sim to be reflected
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  console.log('About to get fuel value from sim');
   const values = await api.get(
     'GPS_POSITION_LAT',
     'GPS_POSITION_LON',
@@ -73,6 +78,7 @@ export const recordStartValues = async () => {
     'ZULU_YEAR',
     'FUEL_TOTAL_QUANTITY_WEIGHT'
   );
+  console.log('Fuel value from sim:', values.FUEL_TOTAL_QUANTITY_WEIGHT);
 
   // Log the raw time values to verify they're working correctly
   console.log('DEBUG: ZULU time values at start:', {
@@ -112,6 +118,7 @@ export const recordStartValues = async () => {
     },
   });
   console.log('recorded values > ', store.get('flight'));
+  console.log(`Fuel recorded for flight: ${values.FUEL_TOTAL_QUANTITY_WEIGHT}`);
 };
 
 export const recordEndValues = async () => {
