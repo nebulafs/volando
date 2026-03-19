@@ -5,9 +5,11 @@ This document explains how to set up automated GitHub Releases for your Electron
 ## 1. Create a GitHub Personal Access Token
 
 To publish releases, you'll need a GitHub Personal Access Token (PAT) with the following permissions:
+
 - `repo` - to create releases and upload assets
 
 ### Steps to create a PAT:
+
 1. Go to GitHub Settings > Developer settings > Personal access tokens > Tokens (classic)
 2. Click "Generate new token"
 3. Select the `repo` scope
@@ -129,7 +131,6 @@ GitHub will group these into appropriate sections in the release notes.
 ## 8. Notes
 
 - The first time you run this, you might need to install additional dependencies depending on your target platforms
-- For macOS publishing, you'll need to setup code signing certificates in your CI environment
 - For Windows, you might want to add the `@electron-forge/maker-appx` maker for Microsoft Store distribution
 
 Remember to replace the repository name in the `forge.config.ts` file with the name of your public releases repository (e.g., `volando-releases`).
